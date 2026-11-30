@@ -41,9 +41,9 @@ let fullText="",quickText="",lineText="";
 async function loadDocs(){const [a,b,c]=await Promise.all([fetch("EXAM_METHOD/02_HW3_problem_map.md"),fetch("EXAM_METHOD/03_exam_quick_sheets.md"),fetch("EXAM_METHOD/04_line_by_line_solutions.md")]);if(!a.ok||!b.ok||!c.ok)throw Error("학습 문서를 불러오지 못했습니다.");fullText=await a.text();quickText=await b.text();lineText=await c.text();}
 function getQ(n){
   const detailed=lineText.split("\n");
-  const detailedStart=detailed.findIndex(x=>new RegExp("^# Q"+n+"(?:\\b|\\s)").test(x));
+  const detailedStart=detailed.findIndex(x=>new RegExp("^#{1,2} Q"+n+"(?:\\b|\\s)").test(x));
   if(detailedStart>=0){
-    let detailedEnd=detailed.findIndex((x,i)=>i>detailedStart&&/^# Q[1-8](?:\\b|\\s)/.test(x));
+    let detailedEnd=detailed.findIndex((x,i)=>i>detailedStart&&/^#{1,2} Q[1-8](?:\\b|\\s)/.test(x));
     return detailed.slice(detailedStart,detailedEnd<0?detailed.length:detailedEnd).join("\n");
   }
   const lines=fullText.split("\n"),start=lines.findIndex(x=>new RegExp("^## Q"+n+"\\b").test(x));

@@ -72,10 +72,9 @@ SOC는
 
 유형별 비용을 대입한다.
 
-- Low type: (c_2^L=1)
-- High type: (c_2^H=2)가 아니라, **원문 해설에서 도출된 유형별 BR은 아래와 같다.** 원문 과제의 유형 비용 숫자는 수식 개체로 저장되어 텍스트 추출본에서 누락되었으므로, 숫자 자체는 이미지/원본 수식으로 확인해야 한다.
+- 원문 payoff에서 (c_2^L=1), (c_2^H=2)이다. 따라서 (i_2^L=(10-i_1)/(2\cdot1)), (i_2^H=(10-i_1)/(2\cdot2))이다.
 
-제공된 해설 이미지가 확정해 주는 유형별 BR:
+원문 해설의 유형별 BR:
 
 [
 i_2^L=10-i_1
@@ -355,6 +354,8 @@ Partner 1은 유형을 관찰하고 Partner 2는 단일 유형만 가진다. Par
 
 ## 3. Payoff 식은 왜 이렇게 만들어지는가?
 
+원문은 “Here α is the same for both partners”라고 명시한다. 즉 두 파트너에게 공통인 하나의 상태변수 α가 적용된다. α는 High일 확률 p, Low일 확률 1−p이며, Partner 1만 그 실현값을 관찰한다. 따라서 Partner 2가 계산하는 기대 단위수익은 \(\bar\alpha=p\alpha_H+(1-p)\alpha_L\)이다.
+
 문제는 수익과 비용을 각각 제공했다. 경제적 이익은 수익에서 비용을 차감하므로
 
 [
@@ -418,7 +419,7 @@ Low 상태라면
 
 ## 5. Step 2 — Partner 1의 Best Response (유형별)
 
-Partner 1은 자기 유형을 안다. 그러므로 High와 Low를 각각 최적화한다.
+원문은 \(\pi_i=\alpha x_i-x_i^2-x_ix_j\)로 정의한다. 여기서 Partner 1의 실제 유형별 수익률을 \(\alpha_H\) 또는 \(\alpha_L\)로 넣는다. Partner 1은 자기 유형을 안다. 그러므로 High와 Low를 각각 최적화한다.
 
 ### High type
 
@@ -490,7 +491,13 @@ x_1^t(x_2)=\max\left\{0,\frac{\alpha_t-x_2}{2}\right\}
 
 ## 6. Step 3 — Partner 2의 Best Response
 
-Partner 2는 상태를 관찰하지 못한다. 따라서 자신의 payoff를 상태별 확률로 가중한 기대값으로 최대화한다.
+원문에서 \(\alpha=p\alpha_H+(1-p)\alpha_L\)로 정의한다. Partner 2는 상태를 관찰하지 못하므로 평균 단위수익 α를 사용한다. 또한 Partner 2는 Partner 1이 High/Low 상태에 따라 각각 \(x_1^H,x_1^L\)을 선택할 것이라고 예상한다. 원문 payoff는 다음과 같다.
+
+\[
+\pi_2=p\alpha_Hx_2-x_2^2-x_2x_1^H+(1-p)\alpha_Lx_2-x_2^2-x_2x_1^L
+\]
+
+따라서 자신의 payoff를 상태별 확률로 가중한 기대값으로 최대화한다.
 
 [
 E[\pi_2]

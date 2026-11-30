@@ -247,6 +247,114 @@ i_2^{H*}=\frac{10-i_1^*}{2}
 
 **시험용 압축:** 유형별 BR → 기대 투자량 가중평균 → Firm 1 FOC 대입 → (i_1^*) → 유형별 BR에 재대입.
 
+
+
+## Q1(a) Normal form — action spaces, type spaces, beliefs, payoffs
+
+**Original command:** “Identify the game's action spaces, type spaces, beliefs, and payoffs.”
+
+- Identify: 균형을 계산하라는 말이 아니라 게임을 구성하는 요소를 빠짐없이 정의하라는 뜻이다.
+- Action space: 각 기업이 선택할 수 있는 투자량.
+- Type space: 비용 유형이 어떤 값들을 가질 수 있는가.
+- Belief: 상대의 유형에 대해 각 기업이 가진 확률.
+- Payoff: 투자량과 비용 유형에 따라 얻는 효용.
+
+행동집합:
+
+\[
+A_1=A_2=[0,\infty)
+\]
+
+유형집합:
+
+\[
+T_1=\{c_1\},\qquad T_2=\{c_2^L,c_2^H\}
+\]
+
+원문 수식에서 Firm 2의 비용 유형은 (c_2^L=1), (c_2^H=2)이며 Firm 1은 자기 비용 (c_1=1)을 안다.
+
+믿음:
+
+\[
+P_1(c_2^L)=p,\qquad P_1(c_2^H)=1-p
+\]
+
+Firm 2는 Firm 1의 단일 유형을 알고 있으므로
+
+\[
+P_2(c_1\mid c_2^L)=P_2(c_1\mid c_2^H)=1
+\]
+
+원문 payoff:
+
+\[
+\pi_1(i_1,i_2^L,i_2^H;c_1)
+=p i_1(10-i_2^L-i_1)
++(1-p)i_1(10-i_2^H-i_1)
+\]
+
+\[
+\pi_2(i_2,i_1;c_2)
+=i_2(10-i_1-c_2i_2)
+\]
+
+**Payoff 항의 의미:** Firm 1의 투자 (i_1)에 대한 단위 순수익은 (10-i_2-i_1)이다. 여기에 자기 투자량 (i_1)을 곱해 총 payoff를 만든다. Firm 2도 동일한 구조지만 자기 비용계수 (c_2)가 유형에 따라 달라진다. Firm 1은 두 유형 중 어떤 것이 실현됐는지 모르므로 두 payoff에 (p), (1-p)를 곱해 기대값을 만든다.
+
+## Q1(c) Comparative statics — p 변화가 Firm 1 투자에 미치는 영향
+
+**Original:** “In going from (p=1/3) to (p=1/2), does (i_1) increase or decrease? Please explain about your answer.”
+
+- In going from: 확률을 (1/3)에서 (1/2)로 바꿨을 때 비교하라는 뜻이다.
+- Increase or decrease: 수치 비교와 도함수 부호를 이용해 방향을 설명한다.
+- Explain: 결과뿐 아니라 경제적 원인을 말해야 한다.
+
+Q1(b)에서 구한 식을 가져온다.
+
+\[
+i_1^*(p)=\frac{10(1-p)}{3-p}
+\]
+
+먼저 (p=1/3):
+
+\[
+i_1^*\left(\frac13\right)
+=\frac{10(1-1/3)}{3-1/3}
+=\frac{10\cdot(2/3)}{8/3}
+=\frac{20/3}{8/3}
+=\frac{20}{8}=2.5
+\]
+
+다음 (p=1/2):
+
+\[
+i_1^*\left(\frac12\right)
+=\frac{10(1-1/2)}{3-1/2}
+=\frac{10\cdot(1/2)}{5/2}
+=\frac{5}{2.5}=2
+\]
+
+도함수로도 확인한다. 몫의 미분법을 적용한다.
+
+\[
+\frac{di_1^*}{dp}
+=10\frac{(-1)(3-p)-(1-p)(-1)}{(3-p)^2}
+\]
+
+분자를 정리한다.
+
+\[
+=10\frac{-3+p+1-p}{(3-p)^2}
+=10\frac{-2}{(3-p)^2}
+\]
+
+\[
+\boxed{\frac{di_1^*}{dp}=-\frac{20}{(3-p)^2}<0}
+\]
+
+따라서 p가 (1/3)에서 (1/2)로 증가하면 Firm 1 투자는 2.5에서 2로 감소한다.
+
+**경제적 설명:** p는 Firm 2가 low-cost 유형일 확률이다. p가 커지면 더 많이 투자하는 low-cost 유형의 가능성이 커져 Firm 2의 기대 투자량이 증가한다. 두 기업의 투자는 strategic substitutes 관계이므로 Firm 1은 자기 투자를 줄인다.
+
 ---
 
 # Q2 — Two partners invest in a project

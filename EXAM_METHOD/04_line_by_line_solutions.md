@@ -800,295 +800,856 @@ x_1^{t*}=\frac{\alpha_t-x_2^*}{2}
 
 ---
 
-# Q3–Q8 — 나머지 문제에 적용할 line-by-line 해설 기준
+# Q3 — Public good: pure/mixed NE와 private cost의 BNE
 
-이하 문제는 원문 문제 문장과 텍스트로 판독 가능한 풀이를 기준으로 설명한다. Word 수식 개체가 빈칸으로 추출된 부분은 수치·기호를 추측해서 채우지 않는다. 이 항목들은 원본 수식이 확인되면 같은 깊이로 보강한다.
+## Q3(a) 문장별 해석과 풀이
 
-## Q3 — Public good: pure and mixed Bayesian Nash equilibrium
+“Each of two agents simultaneously decides whether to pay for the provision of a public good.” 두 명이 공공재 제공 비용을 낼지 동시에 결정한다. 행동은 Pay와 Free-ride다. 동시에 결정하므로 상대의 선택을 관찰한 뒤 움직이는 순차게임이 아니다.
 
-### Q3(a) English statement
+“The good is said to be public because ... an agent who free-rides by paying nothing gets just as much pleasure ... as an agent who paid for it.” 공공재가 제공되면 비용을 내지 않은 사람도 같은 혜택을 얻는다. Free-ride는 비용을 부담하지 않고 혜택을 얻는 무임승차다.
 
-“Each of two agents simultaneously decides whether to pay for the provision of a public good.”
+“In the payoff table, ci represents the cost to player i of ensuring that the public good is available.” \(c_i\)는 경기자 \(i\)가 공공재를 제공하기 위해 부담하는 비용이다.
 
-두 사람은 동시에 공공재 비용을 지불할지 결정한다. 따라서 행동은 Pay / Free-ride 두 가지다.
+“Find all Nash Equilibria in the case c1=c2=1.” 두 비용이 1일 때 순수전략과 혼합전략 NE를 모두 찾는다.
 
-“The good is said to be public because ... an agent who free-rides by paying nothing gets just as much pleasure ...”
+### Step 1) Payoff matrix
 
-무임승차자도 공공재의 혜택을 동일하게 누린다. 즉 Pay 여부가 혜택을 배제하지 못한다.
-
-“Find all Nash Equilibria in the case ...”
-
-모든 순수전략 균형과 혼합전략 균형을 구하라는 뜻이다.
-
-### Payoff matrix 읽기
-
-원문에 제시된 (c=1)의 보수행렬:
-
-| Player 1 / Player 2 | Pay | Free-ride |
+| Player 1 \ Player 2 | Pay | Free-ride |
 |---|---:|---:|
 | Pay | (3,3) | (3,4) |
 | Free-ride | (4,3) | (0,0) |
 
-각 칸의 첫 번째 숫자는 Player 1, 두 번째 숫자는 Player 2의 payoff다.
+첫 숫자는 Player 1, 둘째 숫자는 Player 2의 payoff다. (Pay, Free-ride)에서 (3,4)는 1번이 비용을 내고 3, 2번은 비용을 내지 않고 혜택을 얻어 4라는 뜻이다.
 
-### 순수전략 NE
+### Step 2) Pure-strategy NE
 
-- (Pay, Pay): 한 명이 Free-ride로 바꾸면 3에서 4로 증가한다. 따라서 NE가 아니다.
-- (Free-ride, Free-ride): 한 명이 Pay로 바꾸면 0에서 4로 증가한다. 따라서 NE가 아니다.
-- (Pay, Free-ride): Player 1은 상대가 Free-ride일 때 3을 얻고, Free-ride로 바꾸면 0이다. Player 2는 상대가 Pay일 때 Free-ride로 4를 얻고, Pay하면 3이다. 둘 다 일탈할 이유가 없다.
-- (Free-ride, Pay): 대칭적으로 같은 논리가 성립한다.
+- (Pay, Pay): 각자 3. 한 명이 Free-ride로 바꾸면 4를 얻는다. \(4>3\)이므로 NE가 아니다.
+- (Free-ride, Free-ride): 각자 0. 한 명이 Pay로 바꾸면 3을 얻는다. \(3>0\)이므로 NE가 아니다.
+- (Pay, Free-ride): 2번이 Free-ride일 때 1번은 Pay의 3이 Free-ride의 0보다 크다. 1번이 Pay일 때 2번은 Free-ride의 4가 Pay의 3보다 크다. 서로 일탈하지 않으므로 NE다.
+- (Free-ride, Pay): 위와 대칭이므로 NE다.
 
-### 혼합전략
+\[
+NE^{pure}=\{(Pay,Free\text{-}ride),(Free\text{-}ride,Pay)\}
+\]
 
-상대가 Pay할 확률을 (s)라고 둔다.
+### Step 3) Mixed-strategy NE
 
-- 내가 Pay하면 상대 행동과 무관하게 payoff가 3이다.
-- 내가 Free-ride하면 상대가 Pay할 때 4, 상대도 Free-ride하면 0이다.
+“Let s be the probability that the opponent pays.” 상대가 Pay할 확률을 \(s\)라고 둔다. 혼합전략에서 두 행동을 모두 사용할 때는 두 행동의 기대 payoff가 같아야 한다.
 
-따라서
+Pay는 상대 행동과 무관하게 payoff 3:
 
-[
+\[
 EU(Pay)=3
-]
+\]
 
-[
-EU(Free	ext{-}ride)=4s+0(1-s)=4s
-]
+Free-ride는 상대가 Pay할 때 4, 상대도 Free-ride할 때 0:
 
-두 행동을 모두 섞으려면 무차별이어야 한다.
+\[
+EU(Free\text{-}ride)=4s+0(1-s)=4s
+\]
 
-[
-3=4s\Rightarrow s=\frac34
-]
+무차별 조건:
 
-상대의 Pay 확률을 (3/4)로 만들어야 내가 두 행동 사이에서 무차별하다. 대칭 균형에서는 각자가 Pay할 확률이 (3/4)다.
+\[
+3=4s\Rightarrow\boxed{s=\frac34}
+\]
 
-## Q3(b) Private cost types
+대칭게임이므로 각자 Pay를 \(3/4\), Free-ride를 \(1/4\) 확률로 선택한다. 기대 payoff는 3이다.
 
-원문 조건은 각 플레이어의 비용이 High/Low이고 서로 독립적으로 결정된다는 것이다.
+## Q3(b) Private cost
 
-- 독립성: 상대가 Low인지 여부는 내 유형을 조건으로 해도 확률이 바뀌지 않는다.
-- 후보 전략: Low-cost는 Pay, High-cost는 Free-ride.
-- 검증: Low 유형은 Pay의 기대 payoff가 Free-ride보다 작지 않아야 한다.
-- 검증: High 유형은 Free-ride의 기대 payoff가 Pay보다 작지 않아야 한다.
-- 두 유형의 조건이 동시에 성립하는 확률 구간이 BNE 존재 조건이다.
+각자의 비용은 독립적으로 High \(c_i=3\) 또는 Low \(c_i=1\)이며 High일 확률은 \(p\), Low일 확률은 \(1-p\)다. 문제는 Low-cost가 Pay, High-cost가 Free-ride하는 전략이 \(1/4\le p\le3/4\)에서 BNE임을 보이라는 것이다.
 
-원문 Word에서 이 두 기대 payoff의 수식 개체와 정확한 비용 숫자가 텍스트 추출에서 누락되었다. 따라서 임의의 (p) 경계값을 채우지 않는다.
+### Step 1) 검증할 전략과 상대 행동확률
 
-## Q4 — Signaling game and PBE
+\[
+s_i(1)=Pay,\qquad s_i(3)=Free\text{-}ride
+\]
 
-### 문제 문장 해석
+유형이 독립이므로 내 유형과 관계없이 상대가 Pay할 확률은 상대가 Low일 확률이다.
 
-- Signaling game: Sender가 자신의 유형을 알고 메시지를 보내고 Receiver가 메시지를 본 뒤 행동한다.
-- Pooling: 모든 유형이 같은 메시지를 보낸다.
-- Separating: 유형마다 다른 메시지를 보낸다.
-- PBE: Receiver는 belief에 비추어 최적 행동을 하고, Sender는 일탈할 유인이 없어야 한다. 경로 위 belief는 Bayes rule과 일치해야 한다.
+\[
+P(\text{opponent pays})=1-p
+\]
 
-### 반드시 확인할 순서
+### Step 2) 기대 payoff 식
 
-1. 게임 트리의 각 말단 보수를 (Sender, Receiver) 순서로 옮긴다.
-2. 메시지별 Receiver의 기대 payoff를 계산한다.
-3. Receiver의 최적 행동을 정한다.
-4. Pooling 후보를 하나씩 검토한다.
-5. Separating 후보를 하나씩 검토한다.
-6. 각 Sender type의 on-path payoff와 deviation payoff를 비교한다.
-7. 모든 조건을 만족한 후보만 PBE로 남긴다.
+Pay하면 공공재 혜택 4에서 자기 비용을 뺀다.
 
-**주의:** 원문 payoff tree의 일부 숫자와 belief 조건이 Word 수식 개체로만 저장되어 추출본에서 빠져 있다. 원문 tree를 확인하지 않고 pooling/separating 균형을 새로 단정하지 않는다.
+\[
+\pi_i(Pay;c_i)=4-c_i
+\]
 
-## Q5 — Sequential first-price auction
+Free-ride는 상대가 Pay할 확률 \(1-p\)에 혜택 4, 상대도 Free-ride할 확률 \(p\)에 payoff 0이다.
 
-### 문장별 핵심 의미
+\[
+\pi_i(Free\text{-}ride;c_i)=4(1-p)+0p=4(1-p)
+\]
 
-- “Each bidder privately observes his valuation”: 각 입찰자는 자기 가치만 안다.
-- “uniform distribution ... common knowledge”: 가치의 분포는 모두 알지만 상대의 실현 가치는 모른다.
-- “Bidder 1 submits his bid”: 1번이 먼저 입찰한다.
-- “Bidder 2 observes ... responds”: 2번은 1번 입찰을 관찰하고 Buy / Step out을 선택한다.
-- “risk-neutral”: 기대 금전 payoff를 최대화한다.
+### Step 3) Low-cost type은 Pay
 
-### 풀이 순서
+\(c_i=1\)이므로 Pay payoff는 3이다.
 
-1. 후발자인 Bidder 2의 최적반응을 먼저 구한다.
-2. Bidder 2가 Buy하는 임계조건을 구한다.
-3. Bidder 1은 그 반응을 예상해 자신의 기대 payoff를 작성한다.
-4. FOC로 최적 입찰을 구한다.
-5. SOC로 최대 여부를 확인한다.
-6. 효율성은 더 높은 valuation을 가진 사람이 물건을 받는지 확인한다.
+\[
+3\ge4(1-p)
+\Rightarrow3\ge4-4p
+\Rightarrow\boxed{p\ge\frac14}
+\]
 
-### 효율성에서 꼭 구분할 것
+### Step 4) High-cost type은 Free-ride
 
-원문 표:
+\(c_i=3\)이므로 Pay payoff는 1이다.
 
-| 항목 | Sealed-bid | Sequential |
-|---|---:|---:|
-| Bidder 1 payoff | 1/6 | 1/12 |
-| Bidder 2 payoff | 1/6 | 7/24 |
-| Bidder payoff 합 | 1/3 | 3/8 |
-| Seller revenue | 1/3 | 1/4 |
-| Total surplus | 2/3 | 5/8 |
+\[
+4(1-p)\ge1
+\Rightarrow4-4p\ge1
+\Rightarrow\boxed{p\le\frac34}
+\]
 
-Bidder payoff 합은 증가하지만 seller revenue가 감소한다. 이는 잉여의 이전(transfer)이다. 반면 total surplus는 감소한다. 더 높은 valuation을 가진 bidder가 항상 이기는 배분이 아니기 때문이다. 따라서 bidder payoff 합 증가만으로 auction efficiency가 개선됐다고 말할 수 없다.
+### Step 5) 두 조건을 함께 만족
 
-## Q6 — Principal-agent and moral hazard
+\[
+\boxed{\frac14\le p\le\frac34}
+\]
 
-### Q6(a) Symmetric information
-
-“Under symmetric information the effort is observable”의 의미는 Principal이 Agent의 노력을 관찰할 수 있다는 것이다.
-
-- 각 노력 수준의 결과 확률을 표에서 읽는다.
-- 기대 산출은 (E[Y|e]=\sum_y P(y|e)y)로 계산한다.
-- Agent의 참여제약(IR)을 만족시키는 최소 임금을 구한다.
-- 각 노력 수준의 Principal 이윤을 비교한다.
-
-기대 산출 계산 예시의 구조:
-
-[
-E[Y|e]
-=P(25{,}000|e)\cdot25{,}000
-+P(50{,}000|e)\cdot50{,}000
-]
-
-### Q6(b) Moral hazard
-
-노력을 관찰할 수 없으므로 결과에 따라 임금을 다르게 지급한다.
-
-- (w_L): 낮은 결과에서 지급하는 임금.
-- (w_H): 높은 결과에서 지급하는 임금.
-- IR: Agent가 계약을 수락할 조건.
-- IC: Agent가 목표 노력 수준을 실제로 선택할 조건.
-
-풀이 순서:
-
-1. 목표 effort를 고정한다.
-2. (w_L,w_H)를 정의한다.
-3. IR을 작성한다.
-4. 다른 effort와 비교한 IC를 각각 작성한다.
-5. 어떤 IC가 더 강한 조건인지 비교한다.
-6. binding constraint를 이용해 임금을 푼다.
-7. 기대임금과 Principal 이윤을 계산한다.
-8. 대칭정보 이윤과 차이를 비교한다.
-
-원문 Word의 효용함수, 노력별 확률표 일부 기호 및 IR/IC 수식이 수식 개체로 빠져 있으므로, 정확한 임금 숫자와 정보비대칭 손실액은 원본 수식 확인 전까지 확정하지 않는다.
-
-## Q7 — Hidden type and screening contract
-
-### Q7(a) Type observable
-
-- Slow: 시간당 1페이지 → (n)페이지에 (n)시간 필요.
-- Fast: 시간당 2페이지 → (n)페이지에 (n/2)시간 필요.
-- 시간당 노력 불효용이 $10이므로 페이지당 비용은 Slow $10, Fast $5다.
-- 예약효용은 0이다.
-
-페이지당 비용을 (c_i)라고 하면 Agent의 효용은
-
-[
-U_i=w-c_i n
-]
-
-Principal의 목적함수는
-
-[
-\max_n R(n)-w
-]
-
-참여제약 (w-c_i n\ge0)에서 최소 지급 임금은
-
-[
-w=c_i n
-]
-
-따라서 문제는
-
-[
-\max_n R(n)-c_i n
-]
-
-FOC:
-
-[
-R'(n)-c_i=0
-\Rightarrow R'(n)=c_i
-]
-
-SOC는
-
-[
-R''(n)<0
-]
-
-일 때 최대점이다.
-
-### Q7(b) Type hidden
-
-Principal은 Slow/Fast를 구별할 수 없으므로 계약 메뉴를 제시한다.
-
-[
-(n_s,w_s),\qquad(n_f,w_f)
-]
-
-필요한 제약은 네 개다.
-
-- (IR_s): Slow가 자기 계약을 수락.
-- (IR_f): Fast가 자기 계약을 수락.
-- (IC_s): Slow가 Fast 계약으로 이탈하지 않음.
-- (IC_f): Fast가 Slow 계약으로 이탈하지 않음.
-
-원문 해설은 Fast type의 정보지대가 남고, Slow type의 배정량이 first-best보다 감소한다는 결론을 제시한다. 그러나 reduced objective와 FOC의 원래 수식은 Word 수식 개체에서 빠져 있으므로, 수식 이미지 확인 후 완전한 전개를 보강해야 한다.
-
-## Q8 — Promotion tournament
-
-### 문제 문장 해석
-
-- Owner cannot observe effort: 노력은 직접 관찰할 수 없다.
-- Can observe output: 산출은 관찰할 수 있다.
-- Higher output is promoted: 산출이 높은 사람이 승진한다.
-- Equal output → fair coin: 동률이면 각자 승진확률이 (1/2)다.
-- Show probability: 가능한 산출 조합을 나누고 각 조합의 확률 × 승진확률을 더하라는 뜻이다.
-
-### 기대 승진확률
-
-[
-P(1\text{ promoted})
-=\sum_{o_1,o_2}
-P(o_1,o_2)P(1\text{ promoted}|o_1,o_2)
-]
-
-동률이면 조건부 승진확률이 (1/2), 1번이 더 높으면 1, 낮으면 0이다.
-
-### Q8(d) 노력 유인
-
-기대임금은
-
-[
-E[w_1]
-=P(1\text{ promoted})w_P
-+[1-P(1\text{ promoted})]w_N
-]
-
-여기서 (w_P)는 승진자의 임금, (w_N)은 비승진자의 임금이다.
-
-Work hard의 순효용과 Shirk의 순효용을 각각 계산하고
-
-[
-U_1(Work\ hard)\ge U_1(Shirk)
-]
-
-를 요구한다. 이 부등식이 노력 유인조건이다. 양쪽 대칭성을 이용하면 Worker 2에도 같은 조건을 적용할 수 있다.
-
-원문에서 effort별 산출확률 기호와 최종 임금 차이 부등식이 수식 개체로 누락되어 정확한 숫자 조건은 확인 후 반영한다.
+독립성과 대칭성 때문에 두 플레이어 모두 같은 조건을 만족한다. 따라서 이 구간에서 Low-cost는 Pay, High-cost는 Free-ride를 선택하는 전략이 BNE다.
 
 ---
 
-## 원문 수식 확인이 필요한 항목
+# Q4 — Signaling game and Perfect Bayesian Equilibrium
 
-현재 제공된 Word의 텍스트 추출본은 일부 수식 개체를 빈칸으로 반환한다. 따라서 다음은 임의로 복원하지 않았다.
+## Q4(a) x=2: pooling 및 separating PBE
 
-- Q1(a): 원래 payoff 함수 및 비용 유형의 숫자 정의.
-- Q2: (alpha_H,alpha_L,p)의 구체적 수치/범위와 원문이 제시한 최종 내부해 유효 범위.
-- Q3(b): High/Low cost의 정확한 값과 최종 (p) 구간.
-- Q4: 게임 트리의 모든 payoff와 belief 조건.
-- Q6: Agent utility, effort별 확률과 최적 계약 숫자.
-- Q7(b): 원문 reduced objective와 두 FOC의 정확한 수식.
-- Q8: effort별 output 확률 및 최종 wage spread 조건.
+문제: “Find all pure-strategy pooling and separating perfect Bayesian Equilibrium.” Sender는 유형 \(t_1,t_2\)를 알고 메시지 L/R을 보내고, Receiver는 메시지를 본 뒤 u/d를 선택한다. Pooling은 두 유형이 같은 메시지를 보내는 것, Separating은 서로 다른 메시지를 보내는 것이다. PBE는 Receiver의 belief와 최적행동, Sender의 이탈 유인 부재가 모두 성립해야 한다.
 
-**원칙:** 수식이 보이지 않는 부분은 일반 이론으로 임의 대체하지 않는다. 원본 페이지의 수식 이미지를 확인해 문제의 표기와 정확히 일치시킨 뒤 보강한다.
+### Step 1) Beliefs와 원문 payoff
+
+\[
+p=Pr(t_1|L),\qquad q=Pr(t_1|R)
+\]
+
+p는 L을 본 뒤 t1일 확률, q는 R을 본 뒤 t1일 확률이다. 원문 payoff는 (Sender, Receiver) 순서다.
+
+| Sender type | Message | Receiver u | Receiver d |
+|---|---|---:|---:|
+| \(t_1\) | L | (2,1) | (2,0) |
+| \(t_1\) | R | (5,4) | (3,1) |
+| \(t_2\) | L | (4,0) | (2,1) |
+| \(t_2\) | R | (x,0) | (3,1) |
+
+Receiver는 각 쌍의 두 번째 숫자로 행동을 고르고, Sender는 첫 번째 숫자로 메시지를 고른다.
+
+### Step 2) Receiver의 L 이후 best response
+
+원문: \(\pi_u=p,\ \pi_d=1-p\).
+
+\[
+EU(u|L)=p(1)+(1-p)0=p
+\]
+\[
+EU(d|L)=p0+(1-p)1=1-p
+\]
+
+따라서 \(p>1/2\)이면 u, \(p<1/2\)이면 d가 최적이다. \(p=1/2\)이면 무차별이다.
+
+### Step 3) Receiver의 R 이후 best response
+
+원문: \(\pi_u=4q,\ \pi_d=q+(1-q)=1\).
+
+\[
+EU(u|R)=4q,\qquad EU(d|R)=1
+\]
+
+따라서 \(q>1/4\)이면 u, \(q<1/4\)이면 d가 최적이다.
+
+### Step 4) t1은 항상 R을 보낸다
+
+t1이 L을 보내면 Receiver가 u/d 중 무엇을 선택해도 Sender payoff는 2다. R을 보내면 u일 때 5, d일 때 3이므로 최소 3이다.
+
+\[
+U_{t_1}(R)\ge3>2=U_{t_1}(L)
+\]
+
+따라서 t1은 항상 R을 보낸다. Pooling on L과 \(t_1:L,t_2:R\) separating은 불가능하다.
+
+### Step 5) Pooling on R
+
+두 유형 모두 R을 보내면 Bayes rule에 따라
+
+\[
+q=Pr(t_1|R)=\frac12
+\]
+
+\(q=1/2>1/4\)이므로 Receiver는 R 뒤 u를 선택한다. 경로상 t1 payoff는 5, t2 payoff는 \(x=2\)다.
+
+t2가 L로 이탈하면 L 뒤 u에서 4, d에서 2를 얻는다. 이탈을 막으려면 Receiver가 L 뒤 d를 선택해야 한다. d가 최적이려면
+
+\[
+p\le\frac12
+\]
+
+이어야 한다. 이때 t2의 이탈 payoff는 2, pooling payoff도 2이므로 이탈하지 않는다. 따라서
+
+\[
+\boxed{(R,R),\ u\text{ after }R,\ d\text{ after }L,\ q=\frac12,\ p\le\frac12}
+\]
+
+가 pooling PBE다.
+
+### Step 6) Separating \(t_1:R,t_2:L\)
+
+\[
+q=1,\qquad p=0
+\]
+
+따라서 Receiver는 R 뒤 u, L 뒤 d를 선택한다. 경로상 payoff는 t1이 5, t2가 2다.
+
+- t2가 R로 이탈하면 R 뒤 u를 만나 \(x=2\). 기존 payoff와 같아 이탈하지 않는다.
+- t1이 L로 이탈하면 L 뒤 d를 만나 2. 기존 payoff 5보다 낮아 이탈하지 않는다.
+
+따라서
+
+\[
+\boxed{t_1:R,\ t_2:L,\ u\text{ after }R,\ d\text{ after }L,\ q=1,\ p=0}
+\]
+
+가 separating PBE다.
+
+## Q4(b) x=4일 때 separating PBE가 없는 이유
+
+t1은 항상 R이므로 가능한 separating 후보는 \(t_1:R,t_2:L\)뿐이다. 이때 \(q=1,p=0\), Receiver는 R 뒤 u, L 뒤 d를 선택한다.
+
+t2의 경로 payoff는 L 뒤 d의 2다. R로 이탈하면 Receiver가 u를 선택하므로 payoff \(x=4\)를 얻는다.
+
+\[
+4>2
+\]
+
+t2가 이탈하므로 separating PBE는 존재하지 않는다.
+
+## Q4(c) pooling PBE가 존재하지 않는 x
+
+Pooling on L은 t1이 항상 R을 보내므로 불가능하다. Pooling on R이면 \(q=1/2\), Receiver는 R 뒤 u를 선택하고 t2 payoff는 x다.
+
+t2가 L로 이탈하면 Receiver가 u를 선택할 경우 4, d를 선택할 경우 2를 얻는다. 즉 이탈 payoff는 어떤 경우에도 최소 2다.
+
+- \(x<2\): pooling payoff가 이탈 payoff보다 작으므로 t2가 이탈한다.
+- \(x\ge2\): off-path belief \(p\le1/2\)를 선택해 L 뒤 d를 유도하면 이탈 payoff는 2이고, pooling payoff x가 2 이상이므로 이탈하지 않는다.
+
+\[
+\boxed{\text{No pure-strategy pooling PBE iff }x<2}
+\]
+
+---
+
+# Q5 — Sequential first-price auction
+
+문제 문장: 각 입찰자는 자기 가치평가 \(v_i\)만 알고, 가치는 \(U[0,1]\)에서 나온다. 1번이 먼저 \(b_1\)을 제출하고 2번은 \(b_1\)을 관찰한 뒤 구매 또는 포기한다. 위험중립이므로 기대 payoff를 최대화한다.
+
+## Step 1) Bidder 2의 best response
+
+2번이 \(b_1+\epsilon\)에 입찰하면 낙찰되고 지불액은 거의 \(b_1\)이다. 낙찰 payoff:
+
+\[
+v_2-b_1
+\]
+
+양수일 때만 구매하므로
+
+\[
+\boxed{v_2>b_1\Rightarrow Buy,\quad v_2\le b_1\Rightarrow Step\ out}
+\]
+
+## Step 2) Bidder 1이 이기는 확률과 기대 payoff
+
+\(v_2\sim U[0,1]\)이므로
+
+\[
+P(v_2<b_1)=F(b_1)=b_1
+\]
+
+2번이 포기하면 1번 payoff는 \(v_1-b_1\), 2번이 사면 1번 payoff는 0이다.
+
+\[
+E[\pi_1]=b_1(v_1-b_1)+(1-b_1)0
+\]
+
+\[
+\boxed{E[\pi_1]=(v_1-b_1)b_1}
+\]
+
+## Step 3) FOC와 SOC
+
+\[
+\frac{\partial E\pi_1}{\partial b_1}=v_1-2b_1=0
+\Rightarrow\boxed{b_1^*=\frac{v_1}{2}}
+\]
+
+\[
+\frac{\partial^2E\pi_1}{\partial b_1^2}=-2<0
+\]
+
+따라서 최대점이다. 2번은 \(v_2>b_1\)이면 \(b_2=b_1+\epsilon\)으로 구매하고, 아니면 포기한다.
+
+## Q5(b) 효율성 비교
+
+1번은 \(b_1=v_1/2\)를 제출한다. 2번은 \(v_2>v_1/2\)이면 낙찰받는다. 그런데
+
+\[
+\frac{v_1}{2}<v_2<v_1
+\]
+
+이면 2번이 이기지만 1번의 가치가 더 높다. 따라서 배분이 비효율적이다.
+
+### Sealed-bid
+
+원문 결과:
+
+\[
+\pi_1=\pi_2=\frac16,\quad
+\text{bidder payoff sum}=\frac13
+\]
+
+\[
+\text{Seller revenue}=E[\max(v_1,v_2)/2]=\frac13
+\]
+
+\[
+\text{Total surplus}=\frac13+\frac13=\frac23
+\]
+
+### Sequential: Bidder 1
+
+2번이 포기할 확률은 \(b_1=v_1/2\), 1번 이익은 \(v_1-b_1=v_1/2\)다.
+
+\[
+E[\pi_1|v_1]=\frac{v_1}{2}\frac{v_1}{2}=\frac{v_1^2}{4}
+\]
+
+\[
+E[\pi_1]=\int_0^1\frac{v_1^2}{4}dv_1
+=\frac14\cdot\frac13=\boxed{\frac1{12}}
+\]
+
+### Sequential: Bidder 2
+
+2번은 \(v_2>v_1/2\)에서 \(v_2-v_1/2\)를 얻는다. 결합밀도는 1이다.
+
+\[
+E[\pi_2]=\int_0^1\int_{v_1/2}^1(v_2-v_1/2)\,dv_2\,dv_1
+\]
+
+안쪽 적분:
+
+\[
+=\int_0^1\left[\frac{v_2^2}{2}-\frac{v_1v_2}{2}\right]_{v_1/2}^{1}dv_1
+\]
+
+\[
+=\int_0^1\left(\frac12-\frac{v_1}{2}+\frac{v_1^2}{8}\right)dv_1
+\]
+
+\[
+=\frac12-\frac14+\frac1{24}=\boxed{\frac7{24}}
+\]
+
+판매자 수익은 승자가 누구든 \(b_1\)을 지불하므로
+
+\[
+E[b_1]=E[v_1/2]=\frac14
+\]
+
+입찰자 payoff 합:
+
+\[
+\frac1{12}+\frac7{24}=\frac38
+\]
+
+총잉여:
+
+\[
+\frac38+\frac14=\frac58
+\]
+
+| 항목 | Sealed-bid | Sequential |
+|---|---:|---:|
+| Bidder 1 payoff | \(1/6\) | \(1/12\) |
+| Bidder 2 payoff | \(1/6\) | \(7/24\) |
+| Bidder payoff sum | \(1/3\) | \(3/8\) |
+| Seller revenue | \(1/3\) | \(1/4\) |
+| Total surplus | \(2/3\) | \(5/8\) |
+
+입찰자 합산 payoff의 증가는 판매자 수익 감소로부터 일부 이전된 것이다. 총잉여는 감소하고 낮은 가치평가자가 낙찰받을 수 있으므로 sequential auction은 효율적이지 않다.
+
+---
+
+# Q6 — Principal-agent: symmetric information and moral hazard
+
+문제의 원문 효용은 Principal \(\pi(x,w)=x-w\), Agent \(U(w,e)=\sqrt w-v(e)\)다. 노력비용은 \(v(e_1)=40,v(e_2)=20,v(e_3)=5\), 유보효용은 120이다. 결과는 25,000 또는 50,000이다.
+
+| Effort | P(25,000) | P(50,000) |
+|---|---:|---:|
+| \(e_1\) | \(1/4\) | \(3/4\) |
+| \(e_2\) | \(1/2\) | \(1/2\) |
+| \(e_3\) | \(3/4\) | \(1/4\) |
+
+## Q6(a) Symmetric information
+
+문제는 각 노력 수준의 최적 계약과 Principal 이익을 구하고 선호 노력을 고르라는 뜻이다.
+
+### Step 1) IR이 binding하는 이유
+
+노력이 관찰되므로 Principal은 성과별 보상을 쓸 필요 없이 고정임금을 줄 수 있다. 임금은 낮출수록 Principal 이익이 증가하므로 Agent의 참여제약을 딱 만족시킨다.
+
+\[
+\sqrt w-v(e)=120
+\Rightarrow\sqrt w=120+v(e)
+\Rightarrow\boxed{w=(120+v(e))^2}
+\]
+
+### Step 2) 기대 산출
+
+\[
+E[x|e_1]=\frac14(25,000)+\frac34(50,000)=43,750
+\]
+
+\[
+E[x|e_2]=\frac12(25,000)+\frac12(50,000)=37,500
+\]
+
+\[
+E[x|e_3]=\frac34(25,000)+\frac14(50,000)=31,250
+\]
+
+### Step 3) 고정임금
+
+\[
+w_1=(120+40)^2=160^2=25,600
+\]
+
+\[
+w_2=(120+20)^2=140^2=19,600
+\]
+
+\[
+w_3=(120+5)^2=125^2=15,625
+\]
+
+### Step 4) Principal profit
+
+\[
+\pi(e_1)=43,750-25,600=18,150
+\]
+
+\[
+\pi(e_2)=37,500-19,600=17,900
+\]
+
+\[
+\pi(e_3)=31,250-15,625=15,625
+\]
+
+따라서 \(e_1\)을 선호하고 이익은 18,150이다.
+
+## Q6(b) Moral hazard
+
+노력을 관찰할 수 없으므로 결과별 임금 \(w_L,w_H\)로 \(e_1\)을 유도한다.
+
+### Step 1) 임금효용 치환
+
+\[
+u_L=\sqrt{w_L},\qquad u_H=\sqrt{w_H}
+\]
+
+따라서 실제 임금은 마지막에 \(w_L=u_L^2,w_H=u_H^2\)로 계산한다.
+
+### Step 2) Participation (IR)
+
+\(e_1\)에서 낮은 결과 확률 \(1/4\), 높은 결과 확률 \(3/4\), 노력비용 40이다.
+
+\[
+\boxed{\frac14u_L+\frac34u_H-40\ge120}
+\]
+
+### Step 3) IC against \(e_2\)
+
+\[
+\frac14u_L+\frac34u_H-40
+\ge\frac12u_L+\frac12u_H-20
+\]
+
+\[
+\frac14(u_H-u_L)\ge20
+\Rightarrow\boxed{u_H-u_L\ge80}
+\]
+
+### Step 4) IC against \(e_3\)
+
+\[
+\frac14u_L+\frac34u_H-40
+\ge\frac34u_L+\frac14u_H-5
+\]
+
+\[
+\frac12(u_H-u_L)\ge35
+\Rightarrow\boxed{u_H-u_L\ge70}
+\]
+
+IC2의 80이 IC3의 70보다 강하다. 따라서 원문처럼 IR과 IC2가 binding한다.
+
+### Step 5) Solve
+
+\[
+u_H=u_L+80
+\]
+
+이를 IR 등식에 대입한다.
+
+\[
+\frac14u_L+\frac34(u_L+80)-40=120
+\]
+
+\[
+\frac14u_L+\frac34u_L+60-40=120
+\]
+
+\[
+u_L+20=120\Rightarrow u_L=100
+\]
+
+\[
+u_H=180
+\]
+
+### Step 6) 실제 임금
+
+\[
+w_L=100^2=10,000,\qquad w_H=180^2=32,400
+\]
+
+### Step 7) 기대임금과 Principal 이익
+
+\[
+E[w]=\frac14(10,000)+\frac34(32,400)=26,800
+\]
+
+\[
+E[\pi]=43,750-26,800=16,950
+\]
+
+### Step 8) 정보비대칭 손실
+
+\[
+Loss=18,150-16,950=\boxed{1,200}
+\]
+
+원문 Remark에서 \(e_2\) 유도 시 이익 17,000이 가능하다고 덧붙이지만, 문제는 Q6(a)의 \(e_1\)을 유도하라고 하므로 답은 1,200이다.
+
+---
+
+# Q7 — Optimal contract and screening
+
+Slow는 시간당 1페이지, Fast는 시간당 2페이지를 번역한다. 시간당 노력 불효용은 10이다. Principal의 가치함수는 \(R(n)\), \(R'(n)>0,R''(n)<0\), 번역가 유보효용은 0이다.
+
+페이지당 불효용:
+
+\[
+c_s=10,\qquad c_f=10/2=5
+\]
+
+## Q7(a) 유형을 관찰할 수 있는 경우
+
+계약은 \((n_i,w_i)\)다. Principal 이익은 \(R(n_i)-w_i\), 번역가 효용은 \(w_i-c_in_i\)다.
+
+### Step 1) 문제 구성
+
+\[
+\max_{n_i,w_i}R(n_i)-w_i
+\quad s.t.\quad w_i-c_in_i\ge0
+\]
+
+### Step 2) IR binding
+
+Principal은 임금을 최소화하므로
+
+\[
+w_i-c_in_i=0\Rightarrow w_i=c_in_i
+\]
+
+목적함수:
+
+\[
+\max_{n_i}R(n_i)-c_in_i
+\]
+
+### Step 3) FOC/SOC
+
+\[
+R'(n_i)-c_i=0\Rightarrow\boxed{R'(n_i)=c_i}
+\]
+
+\[
+R''(n_i)<0
+\]
+
+따라서
+
+\[
+R'(n_s^{FB})=10,\quad w_s^{FB}=10n_s^{FB}
+\]
+
+\[
+R'(n_f^{FB})=5,\quad w_f^{FB}=5n_f^{FB}
+\]
+
+한계가치 \(R'\)가 감소하므로 비용이 더 낮은 Fast가 더 많이 번역한다.
+
+\[
+\boxed{n_f^{FB}>n_s^{FB}}
+\]
+
+## Q7(b) 유형을 관찰할 수 없는 경우: screening
+
+Slow일 확률은 \(\lambda\), Fast일 확률은 \(1-\lambda\). Principal은 메뉴 \((n_s,w_s),(n_f,w_f)\)를 제시한다.
+
+### Step 1) 목적함수와 네 제약조건
+
+\[
+\max\lambda[R(n_s)-w_s]+(1-\lambda)[R(n_f)-w_f]
+\]
+
+IR Slow:
+
+\[
+w_s-10n_s\ge0
+\]
+
+IR Fast:
+
+\[
+w_f-5n_f\ge0
+\]
+
+IC Slow:
+
+\[
+w_s-10n_s\ge w_f-10n_f
+\]
+
+IC Fast:
+
+\[
+w_f-5n_f\ge w_s-5n_s
+\]
+
+IR은 참여조건, IC는 자기 유형에 맞는 계약을 선택할 유인조건이다.
+
+### Step 2) Binding constraints
+
+원문에서는 IRs와 ICf가 binding한다.
+
+\[
+w_s-10n_s=0\Rightarrow\boxed{w_s=10n_s}
+\]
+
+\[
+w_f-5n_f=w_s-5n_s
+\]
+
+\[
+w_f-5n_f=10n_s-5n_s=5n_s
+\]
+
+\[
+\boxed{w_f=5n_f+5n_s}
+\]
+
+Fast의 정보지대:
+
+\[
+w_f-5n_f=5n_s
+\]
+
+IRf는 \(5n_s\ge0\)이므로 자동으로 만족한다.
+
+### Step 3) Reduced problem
+
+\[
+\boxed{
+\max_{n_s,n_f}
+\lambda[R(n_s)-10n_s]
++(1-\lambda)[R(n_f)-5n_f-5n_s]
+}
+\]
+
+### Step 4) Fast의 FOC
+
+\[
+(1-\lambda)[R'(n_f)-5]=0
+\Rightarrow R'(n_f)=5
+\]
+
+Q7(a)의 Fast first-best 조건과 같으므로
+
+\[
+\boxed{n_f^{SB}=n_f^{FB}}
+\]
+
+### Step 5) Slow의 FOC
+
+\[
+\lambda R'(n_s)-10\lambda-5(1-\lambda)=0
+\]
+
+\[
+\boxed{R'(n_s)=10+\frac{5(1-\lambda)}{\lambda}>10}
+\]
+
+\(R'\)는 감소하므로 한계수익이 더 큰 지점은 더 작은 생산량이다.
+
+\[
+\boxed{n_s^{SB}<n_s^{FB}}
+\]
+
+### Step 6) 남은 ICs 검증
+
+\[
+w_s-10n_s\ge w_f-10n_f
+\]
+
+왼쪽은 IRs가 binding하므로 0이다. 오른쪽은
+
+\[
+w_f-10n_f=5n_f+5n_s-10n_f=5n_s-5n_f
+\]
+
+따라서
+
+\[
+0\ge5n_s-5n_f\Rightarrow\boxed{n_s\le n_f}
+\]
+
+앞서 \(n_s^{SB}<n_s^{FB}<n_f^{FB}=n_f^{SB}\)를 얻었으므로 성립한다.
+
+**결론:** Fast의 번역량은 first-best와 같고, Slow의 번역량은 정보지대 때문에 first-best보다 작다.
+
+---
+
+# Q8 — Promotion tournament and effort incentives
+
+두 명 중 한 명이 승진한다. 회사는 노력은 관찰하지 못하지만 산출 \(q_i\)는 관찰한다. Shirk \(e_i=0\)이면 \(q_i=0\) 확률 1. Work hard \(e_i=e\)이면 \(q_i=H\) 확률 \(1/2\), \(q_i=0\) 확률 \(1/2\). 승진자 임금은 \(w_M\), 비승진자 임금은 \(w\), \(w_M>w\). 동률이면 동전 던지기다. \(P\)는 Worker 1의 승진확률이다.
+
+## Q8(a) 둘 다 Work hard
+
+각 직원이 H 또는 0을 \(1/2\) 확률로 얻으므로 가능한 조합은 4개다.
+
+| Worker 1 | Worker 2 | 확률 | Worker 1 승진확률 |
+|---|---|---:|---:|
+| H | H | \(1/4\) | \(1/2\) |
+| H | 0 | \(1/4\) | 1 |
+| 0 | H | \(1/4\) | 0 |
+| 0 | 0 | \(1/4\) | \(1/2\) |
+
+각 사건의 확률과 조건부 승진확률을 곱해 더한다.
+
+\[
+P=\frac14\frac12+\frac14(1)+\frac14(0)+\frac14\frac12
+\]
+
+\[
+=\frac18+\frac14+0+\frac18
+=\boxed{\frac12=0.5}
+\]
+
+## Q8(b) 둘 다 Shirk
+
+두 사람 모두 산출이 0이므로 동률이다. 동전 던지기에서 Worker 1이 승진할 확률은
+
+\[
+\boxed{P=\frac12=0.5}
+\]
+
+## Q8(c) Worker 1 Work hard, Worker 2 Shirk
+
+Worker 2는 확실히 \(q_2=0\)이다.
+
+- Worker 1이 H를 얻을 확률 \(1/2\): 무조건 승진.
+- Worker 1이 0일 확률 \(1/2\): 동률이므로 승진확률 \(1/2\).
+
+\[
+P=\frac12(1)+\frac12\left(\frac12\right)
+=\boxed{\frac34=0.75}
+\]
+
+## Q8(d) Work hard를 유도하는 임금조건
+
+기대 순효용은
+
+\[
+U_i(e_i)=E[w_i]-e_i
+\]
+
+Worker 1의 승진확률이 \(P\)라면
+
+\[
+E[w_1]=Pw_M+(1-P)w
+=w+P(w_M-w)
+\]
+
+### Step 1) Worker 1이 Work hard
+
+상대도 Work hard이면 Q8(a)에서 \(P=1/2\)다.
+
+\[
+U_1(e)=w+\frac12(w_M-w)-e
+\]
+
+### Step 2) Worker 1이 Shirk
+
+상대는 Work hard다. Q8(c)에서 상대가 승진할 확률이 \(3/4\)이므로 Worker 1 승진확률은 \(1/4\)다.
+
+\[
+U_1(0)=w+\frac14(w_M-w)
+\]
+
+### Step 3) Incentive constraint
+
+Work hard를 선택하게 하려면
+
+\[
+U_1(e)>U_1(0)
+\]
+
+\[
+w+\frac12(w_M-w)-e>w+\frac14(w_M-w)
+\]
+
+\[
+\frac12(w_M-w)-e>\frac14(w_M-w)
+\]
+
+\[
+\frac14(w_M-w)>e
+\]
+
+\[
+\boxed{w_M>4e+w}
+\]
+
+대칭적으로 Worker 2에도 같은 조건이 적용된다.
+
+---
+
+# HW3 풀이를 재현하는 공통 체크리스트
+
+| 단계 | 확인 질문 | 대표 문제 |
+|---|---|---|
+| Information | 누가 무엇을 아는가? | Q1, Q2, Q4, Q7 |
+| Strategy | 행동인가, 유형별 전략인가? | Q1~Q4 |
+| Payoff | 수익·비용·확률이 왜 이 항에 들어가는가? | Q1~Q3, Q5~Q8 |
+| Optimization | 어떤 변수를 최대화하는가? | Q1, Q2, Q5~Q7 |
+| Constraints | IR, IC, 비음수 조건 중 무엇이 필요한가? | Q2, Q6, Q7 |
+| Equilibrium | 상대의 최적반응과 내 전략이 일치하는가? | Q1~Q5 |
+| Verification | 일탈, SOC, 남은 제약조건을 확인했는가? | Q3~Q8 |
+
+시험에서는 최종식만 외우지 말고 각 식의 출처를 설명해야 한다. Q4는 Receiver belief와 Sender deviation을 분리하고, Q6~Q7은 IR/IC의 경제적 의미와 binding 이유를 설명해야 한다.

@@ -37,8 +37,8 @@ function renderMath(root=document.body){
 }
 function loadProgress(){try{return JSON.parse(localStorage.getItem("gtlab-progress")||'{"done":[],"phraseCorrect":0,"phraseTotal":0,"blind":{}}')}catch{return {done:[],phraseCorrect:0,phraseTotal:0,blind:{}}}}
 function saveProgress(p){localStorage.setItem("gtlab-progress",JSON.stringify(p))}
-let fullText="",quickText="";
-async function loadDocs(){const [a,b]=await Promise.all([fetch("EXAM_METHOD/02_HW3_problem_map.md"),fetch("EXAM_METHOD/03_exam_quick_sheets.md")]);if(!a.ok||!b.ok)throw Error("학습 문서를 불러오지 못했습니다.");fullText=await a.text();quickText=await b.text();}
+let fullText="",quickText="",lineText="";
+async function loadDocs(){const [a,b,c]=await Promise.all([fetch("EXAM_METHOD/02_HW3_problem_map.md"),fetch("EXAM_METHOD/03_exam_quick_sheets.md"),fetch("EXAM_METHOD/04_line_by_line_solutions.md")]);if(!a.ok||!b.ok||!c.ok)throw Error("학습 문서를 불러오지 못했습니다.");fullText=await a.text();quickText=await b.text();lineText=await c.text();}
 function getQ(n){
   const lines=fullText.split("\n"),start=lines.findIndex(x=>new RegExp("^## Q"+n+"\\b").test(x));
   if(start<0)return "해당 문제의 원문을 찾지 못했습니다.";

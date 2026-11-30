@@ -40,9 +40,15 @@ function saveProgress(p){localStorage.setItem("gtlab-progress",JSON.stringify(p)
 let fullText="",quickText="",lineText="";
 async function loadDocs(){const [a,b,c]=await Promise.all([fetch("EXAM_METHOD/02_HW3_problem_map.md"),fetch("EXAM_METHOD/03_exam_quick_sheets.md"),fetch("EXAM_METHOD/04_line_by_line_solutions.md")]);if(!a.ok||!b.ok||!c.ok)throw Error("학습 문서를 불러오지 못했습니다.");fullText=await a.text();quickText=await b.text();lineText=await c.text();}
 function getQ(n){
+  const detailed=lineText.split("\n");
+  const detailedStart=detailed.findIndex(x=>new RegExp("^# Q"+n+"(?:\\b|\\s)").test(x));
+  if(detailedStart>=0){
+    let detailedEnd=detailed.findIndex((x,i)=>i>detailedStart&&/^# Q[1-8](?:\\b|\\s)/.test(x));
+    return detailed.slice(detailedStart,detailedEnd<0?detailed.length:detailedEnd).join("\n");
+  }
   const lines=fullText.split("\n"),start=lines.findIndex(x=>new RegExp("^## Q"+n+"\\b").test(x));
   if(start<0)return "해당 문제의 원문을 찾지 못했습니다.";
-  let end=lines.findIndex((x,i)=>i>start&&/^## Q[1-8]\b/.test(x));
+  let end=lines.findIndex((x,i)=>i>start&&/^## Q[1-8]\\b/.test(x));
   return lines.slice(start,end<0?lines.length:end).join("\n");
 }
 function markdown(source){

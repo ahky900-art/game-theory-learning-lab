@@ -740,28 +740,87 @@ q<\frac14
 
 ### Step 4 — Pooling on R
 
-두 유형이 모두 R을 보내면 on-path belief는
+두 유형이 모두 R을 보내는 pooling 전략을 가정한다.
+
+**1) 사후확률 q 계산: Bayes' Rule**
+
+Receiver가 R을 관찰한 후 유형이 \(t_1\)일 사후확률은
 
 \[
-q=P(t_1\mid R)=\frac12
+q=P(t_1\mid R)
+=\frac{P(t_1)P(R\mid t_1)}
+{P(t_1)P(R\mid t_1)+P(t_2)P(R\mid t_2)}
 \]
 
-이다. \(\frac12>\frac14\)이므로 Receiver는 R 뒤에서 u를 선택한다.
-
-균형 payoff:
-
-- \(t_1=5\)
-- \(t_2=x=2\)
-
-\(t_2\)가 L로 이탈하면 Receiver가 u를 할 때 4, d를 할 때 2를 얻는다. 이탈을 막으려면 Receiver가 L 뒤에서 d를 선택해야 한다.
-
-L 뒤 d가 최적인 조건은
+Pooling on R에서는 두 유형 모두 반드시 R을 보내므로
 
 \[
-p\le\frac12
+P(R\mid t_1)=1,\qquad P(R\mid t_2)=1
 \]
 
-이다. 이 off-path belief를 선택하면 \(t_2\)의 이탈 payoff는 2다. pooling payoff도 2이므로 더 좋아지지 않는다. \(t_1\)도 R에서 5를 얻으므로 L로 이탈하지 않는다.
+문제에서 두 유형의 사전확률은 각각 \(1/2\)이므로
+
+\[
+q=\frac{\frac12\times1}
+{\frac12\times1+\frac12\times1}
+=\frac{\frac12}{\frac12+\frac12}
+=\frac{\frac12}{1}
+=\boxed{\frac12}
+\]
+
+즉, Receiver가 R을 관찰한 후에도 두 유형의 가능성은 각각 1/2이다. R이라는 메시지가 두 유형 모두에게 똑같이 발생하므로 사전확률이 바뀌지 않는다.
+
+**2) Receiver의 최적 행동 after R**
+
+원문에서 Receiver의 기대 payoff는
+
+\[
+\pi_R(u)=4q,\qquad \pi_R(d)=q+(1-q)=1
+\]
+
+이다. 따라서 u를 선택하는 조건은
+
+\[
+4q>1
+\iff q>\frac14
+\]
+
+방금 계산한 사후확률 \(q=1/2\)를 대입하면
+
+\[
+4\left(\frac12\right)=2>1
+\]
+
+이므로 Receiver는 **after R에서 u**를 선택한다. 여기서 \(1/4\)는 u가 d보다 높은 기대 payoff를 주기 시작하는 무차별 기준선이다.
+
+**3) Pooling payoff와 이탈 유인 확인**
+
+균형 경로에서 두 유형 모두 R을 보낸다. Receiver는 after R에서 u를 선택하므로 Sender의 payoff는
+
+- \(t_1\): 5
+- \(t_2\): \(x=2\)
+
+이다.
+
+이제 \(t_2\)가 L로 이탈하는 경우를 확인한다. 원문 payoff tree에 따르면 after L에서 Receiver가 u를 선택하면 \(t_2\)의 payoff는 4, d를 선택하면 2다. 따라서 이탈을 막으려면 Receiver가 after L에서 d를 선택하도록 해야 한다.
+
+**4) Off-path belief p의 조건**
+
+Receiver가 after L에서 얻는 기대 payoff는
+
+\[
+\pi_R(u)=p,\qquad \pi_R(d)=1-p
+\]
+
+이므로 d가 최적일 조건은
+
+\[
+1-p\ge p
+\iff 1\ge2p
+\iff \boxed{p\le\frac12}
+\]
+
+이 조건을 만족하는 off-path belief를 선택하면 Receiver는 after L에서 d를 선택한다. 이때 \(t_2\)가 L로 이탈해도 payoff는 2로, pooling payoff \(x=2\)보다 높지 않다. \(t_1\)도 R에서 5를 얻으므로 L로 이탈하지 않는다. 따라서 이 belief 조건 아래 pooling on R은 PBE가 된다.
 
 ### Step 5 — Separating \(t_1:R,\;t_2:L\)
 
@@ -845,11 +904,63 @@ b_2=b_1+\varepsilon,\qquad \varepsilon\to0
 
 ### Step 2 — Bidder 1’s bid
 
-Bidder 2가 포기하면 Bidder 1이 이긴다. \(v_2\sim U[0,1]\)이므로
+Bidder 2가 포기하면 Bidder 1이 이긴다. Bidder 2의 가치 \(v_2\)는 \(U[0,1]\) 균등분포를 따른다. 따라서 \(v_2\)가 0과 1 사이에서 어느 구간에 속할 확률은 그 구간의 길이와 같다.
+
+**1) 균등분포의 확률밀도함수(PDF)**
 
 \[
-P(v_2<b_1)=b_1
+v_2\sim U[0,1]
+\quad\Rightarrow\quad
+f(v_2)=
+\begin{cases}
+1,&0\le v_2\le1,\\
+0,&\text{otherwise.}
+\end{cases}
 \]
+
+전체 구간의 길이는 \(1-0=1\)이고, 확률밀도는 전체 구간에서 1이다.
+
+**2) 누적분포함수(CDF) 계산**
+
+CDF는 가치가 특정 값 \(b_1\) 이하일 확률이다.
+
+\[
+F(b_1)=P(v_2\le b_1)
+=\int_{-\infty}^{b_1}f(v_2)\,dv_2
+\]
+
+밀도가 0이 아닌 구간만 남기면, \(0\le b_1\le1\)에서
+
+\[
+F(b_1)=\int_0^{b_1}1\,dv_2
+=[v_2]_0^{b_1}
+=b_1-0
+=\boxed{b_1}
+\]
+
+같은 결과를 구간 길이의 비율로 계산해도 된다.
+
+\[
+P(v_2<b_1)
+=\frac{b_1-0}{1-0}
+=\frac{b_1}{1}
+=\boxed{b_1}
+\]
+
+연속분포에서는 특정 한 점에 놓일 확률이 0이므로 \(P(v_2<b_1)=P(v_2\le b_1)\)이다.
+
+**3) Bidder 1이 이길 확률**
+
+Bidder 2는 \(v_2>b_1\)이면 구매하고, \(v_2<b_1\)이면 포기한다. 따라서 Bidder 1이 이길 확률은
+
+\[
+P(\text{Bidder 1 wins})
+=P(v_2<b_1)
+=F(b_1)
+=b_1
+\]
+
+즉, Bidder 1이 입찰가 \(b_1\)를 높이면 이길 확률은 커진다. 다만 이기더라도 자신의 가치에서 입찰가를 뺀 \(v_1-b_1\)만큼의 payoff를 얻으므로, 이 확률과 낙찰 payoff를 곱해 기대 payoff를 계산한다.
 
 Bidder 1의 낙찰 시 payoff는 \(v_1-b_1\). 따라서 기대 payoff는
 

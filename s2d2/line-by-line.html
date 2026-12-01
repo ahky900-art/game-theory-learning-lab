@@ -58,7 +58,7 @@
 <div class="step"><span class="num">문장 1</span><span><b>Sequential, multi-target attacks.</b> 각 공격 드론은 길이 B의 경로를 이동하며 최대 P개 표적을 공격합니다. 따라서 공격은 단발성이 아니라 시간에 따라 이어집니다.</span></div>
 <div class="step"><span class="num">문장 2</span><span><b>Reactive defense.</b> 방어자는 공격 드론이 첫 공격을 한 뒤 위치를 파악하고 추격합니다. 따라서 방어전략은 고정된 목적지 하나가 아니라 현재 상태에 따라 다음 행동을 정하는 policy입니다.</span></div>
 <div class="step"><span class="num">문장 3</span><span><b>NP-hard problem.</b> B와 P가 커지면 가능한 경로·공격시점 조합이 급증합니다. 공격 드론이 여러 대이면 공격자 자원 배분까지 결합되어 SSE 계산이 NP-hard가 됩니다.</span></div>
-<div class="formula">S2D2: (1) Coarsen → (2) Local 1-vs-1 games → (3) Meta-game allocation</div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>D</dt><dd>방어 드론 수</dd></dl></div>
+<div class="formula">S2D2: (1) Coarsen → (2) Local 1-vs-1 games → (3) Meta-game allocation<div class="formula-annotation">\[\underbrace{\text{Coarsen}}_{\text{도시 그래프를 neighborhood로 축소}}\rightarrow\underbrace{\text{Local 1-vs-1 games}}_{\text{구역별 1대1 하위게임 계산}}\rightarrow\underbrace{\text{Meta-game allocation}}_{\text{전체 방어자원 배분}}\]</div></div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>D</dt><dd>방어 드론 수</dd></dl></div>
 <p>Step 1은 도시를 구역으로 나눕니다. Step 2는 각 구역의 방어확률 λ에 따른 공격자·도시 보수곡선을 계산합니다. Step 3은 그 곡선을 사용해 한정된 방어 드론을 구역에 배분합니다.</p>
 <div class="explain good"><b>핵심 질문 세 가지:</b> 어느 구역으로 나눌 것인가? 구역 안에서 어떻게 방어할 것인가? 전체 방어자원을 구역 사이에 어떻게 배분할 것인가?</div>
 <p class="source">원문 §1.3, §2, §3, §4 Algorithm 1.</p></article>
@@ -260,7 +260,7 @@
 <p><b>Coarsening.</b> 수천~수십만 노드인 도시 그래프를 neighborhood로 축소합니다. 각 neighborhood는 원래 그래프에서 연결된 노드 집합입니다.</p>
 <p><b>Single-defender, single-attacker game per neighborhood.</b> 각 구역에서 공격자 1대와 방어자 1대가 있을 때의 전략과 효용을 계산합니다. 구역화가 부적절하면 지역게임의 결과가 전역 최적 배분을 왜곡할 수 있으므로, coarsening은 단순한 군집화가 아니라 전략적 유인을 반영해야 합니다.</p>
 <p><b>Meta-game.</b> 지역게임의 효용을 알고 나면 각 구역을 하나의 meta-target처럼 보고, 방어 드론의 구역 배분을 결정합니다.</p>
-<div class="formula">Graph → Neighborhoods → Local SSG utility curves → Meta-game allocation</div><div class="term-notes"><b>수식 항별 해설</b><dl></dl></div>
+<div class="formula">Graph → Neighborhoods → Local SSG utility curves → Meta-game allocation<div class="formula-annotation">\[\underbrace{\text{Graph}}_{\text{도시 노드·간선}}\rightarrow\underbrace{\text{Neighborhoods}}_{\text{축소 구역}}\rightarrow\underbrace{\text{Local SSG utility curves}}_{\text{구역별 효용곡선}}\rightarrow\underbrace{\text{Meta-game allocation}}_{\text{전체 자원 배분}}\]</div></div><div class="term-notes"><b>수식 항별 해설</b><dl></dl></div>
 <div class="explain good">§2는 뒤의 §4를 읽기 위한 설계도입니다. §4.1은 구역화, §4.2는 지역 게임, §4.3–4.4는 메타게임을 수학적으로 전개합니다.</div>
 <p class="source">원문 pp. 3–4, Fig. 1.</p></article>
 
@@ -454,7 +454,7 @@ S^a=(T_{P,B}\times P_B)^A
 \[
 \underbrace{(T_{P,B}\times P_B)^A}_{\text{이 조합을 A대의 드론 각각에 지정}}
 \]
-</div>
+<div class="formula-annotation">\[\underbrace{I\in T_{P,B}}_{\text{언제 공격하는가}}\quad+\quad\underbrace{p\in P_B}_{\text{어떤 경로로 이동하는가}}\]\[\underbrace{(T_{P,B}\times P_B)^A}_{\text{공격 시점·경로 조합을 A대에 각각 지정}}\]</div></div>
 <p>각 수식 아래에는 전체 의미와 게임 안에서의 역할을 간결하게 설명합니다. 세부 기호 설명은 수식 이해에 꼭 필요한 경우에만 덧붙입니다.</p></div>
 <div class="card"><h2>핵심 수식 line-by-line · 계산을 직접 따라가기</h2><p>발표에서 가장 중요한 네 가지 숫자 q=3/7, λ=1/2, Σλᵢ=D, ε=1을 포함해 논문의 원식과 발표자 예제를 구분합니다.</p></div>
 <article class="card"><h3>1. Local LP: 왜 q=3/7인가?</h3>

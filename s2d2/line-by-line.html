@@ -194,7 +194,7 @@
 <article class="card slide"><div class="slidehead"><h3>18장 · Robustness & limits</h3><span class="tag">강건성·한계</span></div>
 <p><b>More defenders:</b> 방어 드론 수가 늘어날수록 도시 효용이 개선됩니다.</p>
 <p><b>ADR:</b> 공격자/방어자 드론 비율과 S2D2의 상대적 개선 사이에는 뚜렷한 상관관계가 관찰되지 않았습니다.</p>
-<p><b>Reward errors:</b> 전문가 효용을 ±10% 교란했을 때 6개 도시 중 5개에서 S2D2가 baseline보다 나았고, 평균 개선은 41%로 보고됩니다.</p>
+<p><b>Reward errors:</b> 전문가 효용을 ±10% 교란했을 때 6개 도시 모두에서 S2D2가 baseline보다 나았고, 평균 개선은 41%로 보고됩니다.</p>
 <p><b>Payload/Battery:</b> payload 증가는 runtime을 대체로 선형적으로 증가시키고, battery 증가는 가능한 경로 수를 지수적으로 증가시켜 계산시간을 크게 늘립니다. 논문 사례에서는 B=7일 때 약 16–17분, B=8일 때 약 66분입니다.</p>
 <p><b>Static attacker:</b> 공격자는 출발 전에 경로를 고정합니다. 실제 공격자가 방어 위치를 관측하고 중간에 경로를 바꾸는 closed-loop adaptivity는 모델에 포함되지 않습니다.</p>
 <p><b>Attacker knows the mix:</b> 공격자가 방어자의 혼합전략을 안다고 가정합니다. 저자들은 이를 강한 공격자 가정으로 선택했지만, state-dependent policy의 전체 분포를 실제 공격자가 추정하기 어렵다는 점도 인정합니다.</p>
@@ -371,7 +371,7 @@
 <h4>Baseline</h4>
 <p>Greedy baseline은 neighborhood 가치에 비례해 방어 드론을 배분하고, 구역 안에서 무작위 시작점으로 출발해 가장 가까운 공격자를 추격합니다. S2D2와 baseline 모두 S2D2 attacker를 상대로 평가해 강한 공격자 best response를 근사합니다.</p>
 <h4>결과</h4>
-<ul><li>80개 합성 도시에서 S2D2는 baseline보다 기대 도시 손실을 평균 2.84배 개선했다고 보고합니다.</li><li>대도시에서는 실행시간이 baseline의 약 15배에 접근하며, 최대 도시는 단일 CPU에서 약 3.5시간입니다.</li><li>전문가 평가 6개 도시에서는 λ 3-point grid에서 baseline이 1개 도시에서 우수했지만, λ 10-point grid에서는 S2D2가 모두 우수했습니다.</li><li>전문가 효용 ±10% 오차 실험에서 평균 개선은 41%로 보고됩니다.</li><li>배터리 B가 7에서 8로 증가하면 한 도시 사례에서 실행시간이 약 16–17분에서 66분으로 증가합니다.</li></ul>
+<ul><li>80개 합성 도시에서 S2D2는 baseline보다 기대 도시 손실을 평균 2.84배 개선했다고 보고합니다.</li><li>대도시에서는 실행시간이 baseline의 약 15배에 접근하며, 최대 도시는 단일 CPU에서 약 3.5시간입니다.</li><li>전문가 평가 6개 도시에서는 λ 3-point grid에서 baseline이 1개 도시에서 우수했지만, λ 10-point grid에서는 S2D2가 모두 우수했습니다.</li><li>전문가 효용 ±10% 오차 실험에서는 6개 도시 모두 S2D2가 우수했고, 평균 개선은 41%로 보고됩니다.</li><li>배터리 B가 7에서 8로 증가하면 한 도시 사례에서 실행시간이 약 16–17분에서 66분으로 증가합니다.</li></ul>
 <div class="explain warn"><b>해석 한계:</b> 실제 도로망을 사용했다는 사실과 실제 공격사건·피해 데이터로 검증했다는 사실은 다릅니다. 보상은 합성분포 또는 전문가 평가에서 왔습니다.</div>
 <p class="source">원문 pp. 19–24, §6.1–6.2, Figs. 5–10.</p></article>
 

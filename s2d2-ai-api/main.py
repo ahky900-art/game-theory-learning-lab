@@ -79,7 +79,6 @@ def ask(req: AskRequest):
     ))
 
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
-    # Automatically fall back when the preferred Gemini model is temporarily overloaded.
     fallback_models = [
         item.strip()
         for item in os.getenv(
@@ -88,11 +87,10 @@ def ask(req: AskRequest):
         ).split(",")
         if item.strip() and item.strip() != model
     ]
-    client = genai.Client(api_key=api_key)
-    tried_models = []
+    candidates = [model] + fallback_models
     try:
-        for candidate in [model] + fallback_models:
-            tried_models.append(candidate)
+        client = genai.Client(api_key=api_key)
+        for index, candidate in enumerate(candidates):
             try:
                 response = client.models.generate_content(
                     model=candidate,
@@ -120,16 +118,12 @@ def ask(req: AskRequest):
                     or "high demand" in message
                     or "resource_exhausted" in message
                 )
-                # Quota exhaustion and authentication errors cannot be fixed by switching models.
-                if not overloaded or candidate == [model] + fallback_models[-1:][-1:][0] if False else False:
+                # Authentication and exhausted-quota errors are not model-overload errors.
+                if not overloaded or index == len(candidates) - 1:
                     raise
                 logger.warning("Gemini model %s unavailable (%s); trying fallback", candidate, status)
-                if candidate == ( [model] + fallback_models )[-1]:
-                    raise
                 continue
         raise RuntimeError("No Gemini model returned a response")
-    finally:
-        client.close()
     except Exception as exc:
         logger.exception("S2D2 Gemini provider request failed")
         status_code = getattr(exc, "code", None)

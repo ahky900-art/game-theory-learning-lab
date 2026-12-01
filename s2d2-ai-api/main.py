@@ -37,10 +37,10 @@ def load_corpus() -> str:
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         for node in soup(["script", "style", "noscript"]):
             node.decompose()
-        page_text = soup.get_text("\\n", strip=True)
-        page_text = re.sub(r"\\n{3,}", "\\n\\n", page_text)
-        parts.append(f"SOURCE: {path.name}\\n{page_text}")
-    return "\\n\\n".join(parts)[:90000]
+        page_text = soup.get_text("\n", strip=True)
+        page_text = re.sub(r"\n{3,}", "\n\n", page_text)
+        parts.append(f"SOURCE: {path.name}\n{page_text}")
+    return "\n\n".join(parts)[:90000]
 
 @app.get("/health")
 def health():
@@ -62,7 +62,7 @@ def ask(req: AskRequest):
         raise HTTPException(status_code=503, detail="S2D2 paper/dashboard corpus is unavailable")
 
     system = """너는 S2D2 드론 방어 Stackelberg Security Game 논문 전용 튜터다. 제공된 SOURCE 자료를 최우선 근거로 답한다. 질문에 직접 관련된 내용만 골라 설명하고, 수식은 원문 기호를 유지하며 LaTeX로 표시한다. 설명 순서는 1) 결론 2) 관련 수식과 구성요소의 관계 3) 게임에서 실제로 작동하는 방식 4) 자료 근거(섹션/수식/알고리즘)다. 사용자가 쉽게 이해하도록 한국어로 명확히 답한다. 자료에 없는 주장은 만들어내지 말고 '제공된 논문/대시보드 자료에서 확인되지 않는다'고 밝힌다. 자료에 명시된 사실, 수학적 해석, 추가적인 일반 설명을 구분한다. q와 λ, marginal coverage와 실제 배치, open-loop attacker와 closed-loop defender 등 자료의 구분을 엄격히 지킨다. 공격 또는 방어의 현실적 위해 실행지침을 제공하지 말고 논문의 추상적 게임이론 수준에서만 설명한다."""
-    system_with_source = system + "\\n\\nSOURCE MATERIAL:\\n" + corpus
+    system_with_source = system + "\n\nSOURCE MATERIAL:\n" + corpus
 
     contents = []
     for item in req.history[-10:]:

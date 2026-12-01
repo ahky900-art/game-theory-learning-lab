@@ -94,7 +94,27 @@
 
 <article class="card slide"><div class="slidehead"><h3>8장 · Attacker's strategy</h3><span class="tag">공격자의 순수전략</span></div>
 <p>공격자는 시작 전에 각 드론의 비행경로와 공격 시점을 고정합니다. 즉 공격자 전략은 open-loop 계획입니다.</p>
-<div class="formula">P_B={(v₁,…,v_B)∈Vᴮ : 매 단계 인접 이동 또는 체공}<br>T_{P,B}={I⊆{1,…,B}: |I|≤P}<br>Sᵃ=(T_{P,B}×P_B)^A</div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>P_B={(v₁,…,v_B)∈Vᴮ : 매 단계 인접 이동 또는 체공}</dt><dd>이 줄은 위 수식에서 해당 조건·정의·계산을 나타냅니다.</dd><dt>T_{P,B}={I⊆{1,…,B}: |I|≤P}</dt><dd>이 줄은 위 수식에서 해당 조건·정의·계산을 나타냅니다.</dd><dt>Sᵃ=(T_{P,B}×P_B)^A</dt><dd>이 줄은 위 수식에서 해당 조건·정의·계산을 나타냅니다.</dd><dt>V</dt><dd>도시의 위치·표적 노드 집합</dd><dt>B</dt><dd>배터리로 허용되는 시간 단계 수</dd><dt>P</dt><dd>드론 한 대가 수행할 수 있는 최대 공격 횟수(payload)</dd><dt>A</dt><dd>공격 드론 수</dd><dt>v₁,…,v_B</dt><dd>시간 순서대로 나열한 드론의 경로</dd><dt>P_B</dt><dd>가능한 길이 B의 합법적 경로 전체</dd><dt>T_{P,B}</dt><dd>최대 P개의 공격 시점을 고르는 집합</dd><dt>I</dt><dd>공격을 실행할 시간 단계들의 집합</dd><dt>Sᵃ</dt><dd>A대 공격 드론의 순수전략 조합 전체</dd><dt>∈</dt><dd>집합에 속함</dd><dt>≤</dt><dd>작거나 같음</dd><dt>×</dt><dd>두 집합의 원소를 짝지은 Cartesian product</dd><dt>^A</dt><dd>A개의 드론 각각에 대한 조합</dd></dl></div>
+<div class="formula">
+\[
+\underbrace{P_B=\{(v_1,\ldots,v_B)\in V^B:\ \forall t<B,\ \{v_t,v_{t+1}\}\in E\ \text{or}\ v_t=v_{t+1}\}}_{\text{가능한 이동 경로의 집합}}
+\]
+\[
+\underbrace{T_{P,B}=\{I\subseteq\{1,\ldots,B\}:|I|\le P\}}_{\text{선택 가능한 공격 시점 집합}}
+\]
+\[
+\underbrace{S^a=(T_{P,B}\times P_B)^A}_{\text{A대 드론 각각의 (공격 시점, 이동 경로) 조합 전체}}
+\]
+</div>
+<div class="term-notes"><b>기호별 설명</b><dl>
+<dt>v_t</dt><dd>t번째 시점에 드론이 위치한 노드</dd>
+<dt>V</dt><dd>도시의 전체 노드 집합</dd>
+<dt>E</dt><dd>이동 가능한 노드 간 연결(간선) 집합</dd>
+<dt>v_t=v_{t+1}</dt><dd>다음 시점에도 같은 노드에 머무르는 체공·대기</dd>
+<dt>I</dt><dd>실제로 공격을 실행할 시점들의 집합</dd>
+<dt>|I|≤P</dt><dd>공격 시점의 개수는 드론 한 대의 최대 공격 횟수 P를 넘지 않음</dd>
+<dt>T_{P,B}×P_B</dt><dd>한 드론의 전략: 공격 시점 선택과 이동 경로 선택을 결합</dd>
+<dt>^A</dt><dd>위 조합을 공격 드론 A대 각각에 하나씩 지정</dd>
+</dl></div>
 <p><b>경로 P_B:</b> B개 시점의 위치를 나열한 경로입니다. 인접 노드로 이동하거나 같은 노드에 머무를 수 있습니다.</p>
 <p><b>공격시점 집합 T_{P,B}:</b> 전체 B개 시점 중 최대 P개 시점을 골라 공격합니다. 따라서 공격 경로와 실제 공격 시점은 별도 정보입니다.</p>
 <p><b>전체 공격자 전략 Sᵃ:</b> 한 드론의 (공격시점 집합, 경로) 조합을 A대의 드론에 대해 묶은 것입니다.</p>

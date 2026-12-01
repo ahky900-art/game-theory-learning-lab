@@ -273,11 +273,43 @@
 <h4>3.1 Defender strategy · 방어전략</h4>
 <div class="formula">sᵈ=(sᵈ₁,…,sᵈ_B),　sᵈ₁∈Vᴰ<div class="formula-annotation">\[\underbrace{V}_{\text{도시의 노드·표적 집합}}\]</div></div></div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>V</dt><dd>도시의 위치·표적 노드 집합</dd><dt>B</dt><dd>배터리로 허용되는 시간 단계 수</dd><dt>sᵈ</dt><dd>방어자의 순수전략</dd><dt>∈</dt><dd>집합에 속함</dd></dl></div>
 <p>첫 번째 정책은 방어 드론들의 시작 위치를 지정합니다. 이후 정책은 매 시점의 상태를 받아 다음 위치를 결정합니다.</p>
-<div class="formula">State=(방어자 마지막 위치, 관측된 공격자 마지막 위치, 파괴된 표적 집합)<br>vᵃᵢ∈V∪{⊥,†}<br>N[v]={v}∪{v':{v,v'}∈E}<div class="formula-annotation">\[\underbrace{N[v]}_{\text{노드 v와 인접 노드의 닫힌 이웃}}\qquad \underbrace{V}_{\text{도시의 노드·표적 집합}}\qquad \underbrace{E}_{\text{이동 가능한 간선 집합}}\]</div></div></div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>V</dt><dd>도시의 위치·표적 노드 집합</dd><dt>E</dt><dd>노드 사이의 이동 가능 연결 집합</dd><dt>⊥</dt><dd>공격 드론의 위치가 아직 관측되지 않은 상태</dd><dt>†</dt><dd>공격 드론이 제거된 상태</dd><dt>N[v]</dt><dd>노드 v와 바로 연결된 이웃 노드의 집합</dd><dt>∈</dt><dd>집합에 속함</dd></dl></div>
-<p>⊥는 미관측, †는 제거된 드론입니다. 방어 드론은 현재 위치의 이웃 또는 현재 노드로 한 단계 이동합니다.</p>
+<div class="formula">
+\[
+\underbrace{State_t}_{\text{시점 }t\text{의 게임 상태}}
+=
+\left(
+\underbrace{D_t}_{\text{방어 드론들의 현재 위치}},
+\underbrace{A_t^{obs}}_{\text{관측된 공격 드론 위치}},
+\underbrace{I_{t-1}}_{\text{이미 파괴된 표적 집합}}
+\right)
+\]
+\[
+\underbrace{v_i^a\in V\cup\{\bot,\dagger\}}_{\text{공격 드론의 위치·관측·제거 상태}}
+\qquad
+\underbrace{N[v]=\{v\}\cup\{v':\{v,v'\}\in E\}}_{\text{현재 노드와 한 번에 이동 가능한 인접 노드}}
+\]
+</div>
+<p>이 수식은 방어자가 다음 행동을 정할 때 참고하는 <b>현재 상황</b>과 <b>이동 가능한 범위</b>를 정의합니다. 공격 드론은 특정 도시 노드에 있거나(\(V\)), 아직 관측되지 않았거나(\(\bot\)), 제거된 상태(\(\dagger\))입니다. 방어 드론은 \(N[v]\) 안에서 다음 위치를 선택하므로 현재 위치에 머무르거나 직접 연결된 노드로 이동할 수 있습니다.</p>
 <h4>3.1 Attacker strategy · 공격전략</h4>
-<div class="formula">P_B={(v₁,…,v_B)∈Vᴮ : ∀t&lt;B, {vₜ,vₜ₊₁}∈E or vₜ=vₜ₊₁}<br>T_{P,B}={I⊆{1,…,B}:|I|≤P}<br>Sᵃ=(T_{P,B}×P_B)^A<div class="formula-annotation">\[\underbrace{P_B}_{\text{배터리 시간 안에 가능한 이동 경로 집합}}\qquad \underbrace{T_{P,B}}_{\text{최대 P회까지의 공격 시점 조합}}\qquad \underbrace{S^a}_{\text{A대 공격 드론의 전략 조합 전체}}\qquad \underbrace{A}_{\text{공격 드론 수}}\qquad \underbrace{B}_{\text{배터리 시간 단계 수}}\qquad \underbrace{P}_{\text{드론 1대의 최대 공격 횟수(payload)}}\qquad \underbrace{V}_{\text{도시의 노드·표적 집합}}\qquad \underbrace{E}_{\text{이동 가능한 간선 집합}}\]</div></div></div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>V</dt><dd>도시의 위치·표적 노드 집합</dd><dt>E</dt><dd>노드 사이의 이동 가능 연결 집합</dd><dt>B</dt><dd>배터리로 허용되는 시간 단계 수</dd><dt>P</dt><dd>드론 한 대가 수행할 수 있는 최대 공격 횟수(payload)</dd><dt>A</dt><dd>공격 드론 수</dd><dt>vₜ</dt><dd>시간 t에서의 노드 위치</dd><dt>v₁,…,v_B</dt><dd>시간 순서대로 나열한 드론의 경로</dd><dt>P_B</dt><dd>가능한 길이 B의 합법적 경로 전체</dd><dt>T_{P,B}</dt><dd>최대 P개의 공격 시점을 고르는 집합</dd><dt>I</dt><dd>공격을 실행할 시간 단계들의 집합</dd><dt>Sᵃ</dt><dd>A대 공격 드론의 순수전략 조합 전체</dd><dt>∀</dt><dd>모든 경우에 대해 조건이 성립해야 함</dd><dt>∈</dt><dd>집합에 속함</dd><dt>≤</dt><dd>작거나 같음</dd><dt>×</dt><dd>두 집합의 원소를 짝지은 Cartesian product</dd><dt>^A</dt><dd>A개의 드론 각각에 대한 조합</dd></dl></div>
-<p>경로와 공격시점의 조합이 한 공격 드론의 순수전략입니다. A대의 드론 각각에 이 조합을 지정하므로 전체 공격자 전략공간이 커집니다.</p>
+<div class="formula">
+\[
+\underbrace{
+P_B=\{(v_1,\ldots,v_B)\in V^B:\ \forall t<B,\ \{v_t,v_{t+1}\}\in E\ \text{or}\ v_t=v_{t+1}\}
+}_{\text{공격 드론 한 대가 이동할 수 있는 전체 경로}}
+\]
+\[
+\underbrace{
+T_{P,B}=\{I\subseteq\{1,\ldots,B\}:|I|\le P\}
+}_{\text{그 경로에서 선택할 수 있는 공격 시점 조합}}
+\]
+\[
+\underbrace{
+S^a=(T_{P,B}\times P_B)^A
+}_{\text{A대의 공격 드론 각각에 경로와 공격 시점을 지정한 전체 전략}}
+\]
+</div>
+<p>공격 드론 한 대의 순수전략은 <b>언제 공격할지</b>(\(I\))와 <b>어떤 경로로 이동할지</b>(\(p\))를 함께 정한 것입니다. 마지막 식은 이 조합을 공격 드론 A대 각각에 지정해 전체 공격자 전략을 구성합니다.</p>
+<div class="explain good"><b>수식의 구조:</b> 가능한 이동 경로 집합 \(P_B\)와 가능한 공격 시점 집합 \(T_{P,B}\)를 먼저 만들고, 두 집합의 조합을 드론 한 대의 전략으로 정의한 뒤, 이를 A대에 대해 조합합니다. 따라서 \(S^a\)는 개별 경로 하나가 아니라 공격자 전체의 전략공간입니다.</div>
 <h4>Utility recursion · 보수의 누적</h4>
 <div class="formula">uᵃ₀=uᵈ₀=0<br>uᵃₜ=uᵃₜ₋₁+rᵃₜ<br>uᵈₜ=uᵈₜ₋₁+pᵈₜ<div class="formula-annotation">\[\underbrace{u^a}_{\text{공격자의 기대효용}}\qquad \underbrace{u^d}_{\text{도시(방어자)의 기대효용}}\]</div></div></div><div class="term-notes"><b>수식 항별 해설</b><dl><dt>uᵃ</dt><dd>공격자의 효용</dd><dt>uᵈ</dt><dd>도시(방어자)의 효용</dd><dt>rᵃₜ</dt><dd>시간 t에 발생한 공격자 신규 보상</dd><dt>pᵈₜ</dt><dd>시간 t에 발생한 도시의 신규 효용(피해는 음수)</dd><dt>uᵃₜ</dt><dd>시간 t까지 누적된 공격자 효용</dd><dt>uᵈₜ</dt><dd>시간 t까지 누적된 도시 효용</dd></dl></div>
 <p>각 시점에 생존 드론의 위치를 갱신하고, 성공한 공격에서 발생한 보상·피해를 더합니다. 공격된 표적은 이후 보상을 0으로 만들고, 포획되거나 payload가 소진된 공격 드론을 제거합니다. 마지막 B시점 누적값이 최종 보수입니다.</p>
@@ -410,7 +442,20 @@
 <p class="source">원문 §8.</p></article>
 </section>
 
-<section id="math" class="section">
+<section id="math" class="section">\n<div class="card"><h2>수식 읽는 방식 · 구조와 구성요소 중심</h2>
+<p>기호를 사전처럼 하나씩 외우기보다, <b>수식 전체가 무엇을 정의하는지</b> 먼저 보고 그 안에서 역할이 연결되는 구성요소를 묶어 읽습니다.</p>
+<div class="formula">
+\[
+\underbrace{I\in T_{P,B}}_{\text{언제 공격하는가}}
+\qquad+
+\qquad
+\underbrace{p\in P_B}_{\text{어떤 경로로 이동하는가}}
+\]
+\[
+\underbrace{(T_{P,B}\times P_B)^A}_{\text{이 조합을 A대의 드론 각각에 지정}}
+\]
+</div>
+<p>각 수식 아래에는 전체 의미와 게임 안에서의 역할을 간결하게 설명합니다. 세부 기호 설명은 수식 이해에 꼭 필요한 경우에만 덧붙입니다.</p></div>
 <div class="card"><h2>핵심 수식 line-by-line · 계산을 직접 따라가기</h2><p>발표에서 가장 중요한 네 가지 숫자 q=3/7, λ=1/2, Σλᵢ=D, ε=1을 포함해 논문의 원식과 발표자 예제를 구분합니다.</p></div>
 <article class="card"><h3>1. Local LP: 왜 q=3/7인가?</h3>
 <p>방어전략의 확률벡터를 (x=(q,1-q))로 둡니다. 순서가 d₁,d₃이므로 q는 d₁(노드 1 방어) 확률이고, 1−q는 d₃(노드 3 방어) 확률입니다.</p>

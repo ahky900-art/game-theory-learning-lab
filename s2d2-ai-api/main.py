@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "s2d2" / "line-by-line.html", ROOT / "s2d2" / "index.html"]
 logger = logging.getLogger("uvicorn.error")
 
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 
 app = FastAPI(title="S2D2 Paper Tutor API", version="2.0.0")
 app.add_middleware(

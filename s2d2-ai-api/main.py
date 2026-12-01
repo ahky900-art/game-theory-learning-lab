@@ -1,4 +1,4 @@
-import os, re
+import os, re, logging
 from pathlib import Path
 from typing import List, Dict, Any
 from fastapi import FastAPI, HTTPException
@@ -9,6 +9,8 @@ from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "s2d2" / "line-by-line.html", ROOT / "s2d2" / "index.html"]
+logger = logging.getLogger('uvicorn.error')
+
 app = FastAPI(title="S2D2 Paper Tutor API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["https://ahky900-art.github.io", "https://game-theory-exam-lab.onrender.com"], allow_credentials=False, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"])
 
@@ -26,10 +28,10 @@ def load_corpus() -> str:
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         for node in soup(["script", "style", "noscript"]):
             node.decompose()
-        text = soup.get_text("\\n", strip=True)
-        text = re.sub(r"\\n{3,}", "\\n\\n", text)
+        text = soup.get_text("\n", strip=True)
+        text = re.sub(r"\n{3,}", "\n\n", text)
         parts.append(f"SOURCE: {path.name}\\n{text}")
-    return "\\n\\n".join(parts)[:90000]
+    return "\n\n".join(parts)[:90000]
 
 @app.get("/health")
 def health():
@@ -57,4 +59,5 @@ def ask(req: AskRequest):
         answer = response.choices[0].message.content or "답변을 생성하지 못했습니다."
         return {"answer": answer, "citations": ["s2d2/line-by-line.html", "s2d2/index.html"], "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini")}
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"AI provider error: {str(exc)[:300]}")
+        logger.exception("S2D2 AI provider request failed")
+        raise HTTPException(status_code=502, detail=f"{type(exc).__name__}: {str(exc)[:500]}")

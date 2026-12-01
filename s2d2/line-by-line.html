@@ -524,7 +524,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 </script>
 <script>
 (()=>{
- const API_URL=window.S2D2_AI_API||'';
+ const API_URL=window.S2D2_AI_API||'https://s2d2-paper-ai.onrender.com';
  const sidebar=document.getElementById('s2d2AiSidebar'),chat=document.getElementById('aiChat'),form=document.getElementById('aiForm'),input=document.getElementById('aiQuestion'),send=document.getElementById('aiSend'),status=document.getElementById('aiStatus');
  const history=[];
  const add=(role,content,citations=[])=>{const el=document.createElement('div');el.className='ai-msg '+(role==='user'?'user':'bot');el.textContent=content;if(citations.length){const cite=document.createElement('span');cite.className='ai-cite';cite.textContent='근거: '+citations.map(c=>typeof c==='string'?c:(c.section||c.title||c.ref||'논문 자료')).join(' · ');el.appendChild(cite)}chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el};

@@ -15,7 +15,7 @@ A_1=A_2=[0,\infty),\quad T_1=\{1\},\quad T_2=\{L,H\}
 Pr_1(L)=p,\quad Pr_1(H)=1-p,\quad Pr_2(c_1=1)=1
 \]
 \[
-\pi_1=pi_1(10-i_{2L})+(1-p)i_1(10-i_{2H})-i_1^2
+\pi_1=i_1(10-i_{2L})+(1-p)i_1(10-i_{2H})-i_1^2
 \]
 \[
 \pi_{2L}=i_{2L}(10-i_1)-\frac12i_{2L}^2,\quad
@@ -148,7 +148,7 @@ P_f=154-8Q_f\approx56.7833,\quad P_r=154-8Q_r\approx55.7833
 \[
 \pi_1=(P-9)q_1,\quad\pi_{2f}=(P-7)q_{2f},\quad\pi_{2r}=(P-5)q_{2r}
 \]
-Insert the type-specific quantities and matching market price. The PDF's printed price/profit figures are OCR-damaged; the equations above allow direct recalculation.
+Using equilibrium prices gives \(\pi_{1f}\approx283.32,\pi_{2f}\approx309.80\), and \(\pi_{1r}\approx277.39,\pi_{2r}\approx322.37\). Firm 1's ex-ante expected profit is \(0.65(283.32)+0.35(277.39)\approx281.24\). The PDF's printed price/profit figures are OCR-damaged; these values are recalculated from its stated demand and equilibrium quantities.
 
 ### Exam Solution
 \[
@@ -220,11 +220,14 @@ c=3:\ 4(1-p)\ge1\Rightarrow p\le3/4
 ## Q4. Signaling game: pooling and separating PBE
 
 ### Problem interpretation
-Sender type \(t_1,t_2\) sends L or R. Receiver observes the message and chooses u or d. Beliefs are \(p=P(t_1|L)\), \(q=P(t_1|R)\). Receiver's payoff:
+Sender type \(t_1,t_2\) sends L or R. Receiver observes the message and chooses u or d. Beliefs are \(p=P(t_1|L)\), \(q=P(t_1|R)\). Receiver's payoff differs after L and R in the original game tree (HW5 PDF, page 6):
 \[
-EU_R(u|m)=2\mu_m,\quad EU_R(d|m)=1-\mu_m
+EU_R(u|L)=2p,\quad EU_R(d|L)=1-p
 \]
-Thus \(u\) is optimal iff \(2\mu_m\ge1-\mu_m\), or \(\mu_m\ge1/3\).
+\[
+EU_R(u|R)=q,\quad EU_R(d|R)=2(1-q)
+\]
+Thus after L, u is optimal iff \(p\ge1/3\). After R, u is optimal iff \(q\ge2/3\).
 
 Sender payoff table from the supplied solution:
 | Message | Receiver | \(t_1\) | \(t_2\) |
@@ -235,7 +238,7 @@ Sender payoff table from the supplied solution:
 | R | d | 3 | 2 |
 
 - Pooling L: on-path \(p=1/2\), Receiver chooses u. Type \(t_2\) gets 0 but deviates to R and gets 1 or 2. Not PBE.
-- Pooling R: on-path \(q=1/2\). The Receiver payoff formula implies u is optimal because \(1/2>1/3\). However, the supplied student's written answer reports d after R and concludes \([(R,R),(d,u),q=1/2]\), which contradicts that payoff comparison. This source inconsistency must be checked against the original lecture payoff tree before treating the pooling-R answer as final.
+- Pooling R: on-path \(q=1/2\). Since \(q<2/3\), Receiver chooses d. The sender payoff is (3,2). To deter type t2 from deviating to L and obtaining 3, Receiver must choose u after L; this is optimal when off-path belief \(p>1/3\). Thus \([(R,R),(d,u),q=1/2]\) is a PBE for \(p>1/3\).
 - Separating (L,R): beliefs \(p=1,q=0\), Receiver plays u after L and d after R. Type \(t_1\) gets 1 on path but deviates to R for 3. Not PBE.
 - Separating (R,L): beliefs \(q=1,p=0\), Receiver plays u after R and d after L. Type \(t_1\) gets 0 on path but deviates to L for 2. Not PBE.
 
@@ -257,7 +260,7 @@ u\iff\mu_m\ge1/3
 \underbrace{U_{t_1}(R,u)}_0<\underbrace{U_{t_1}(L,d)}_2
 \Rightarrow\text{deviation}
 \]
-Pooling R: confirm the original tree because the provided action and best-response calculation disagree.
+Pooling R: \(q=1/2<2/3\Rightarrow d\); off-path \(p>1/3\Rightarrow u\).
 
 ## Q5. Settlement signaling by a plaintiff
 

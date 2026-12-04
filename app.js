@@ -1,14 +1,132 @@
 const $=s=>document.querySelector(s), app=$("#app");
 const state={tab:"learn",q:1,mode:"full",phrase:0,blindReveal:false,answer:"",timer:180,interval:null,quizDone:0,correct:0};
 const exam={
-1:{type:"Static Bayesian game · continuous action",steps:["Firm 2는 자신의 비용 유형을 아니까 L/H 유형별 payoff를 각각 극대화한다.","각 유형의 FOC로 i₂ᴸ(i₁), i₂ᴴ(i₁)를 구하고 SOC로 최대임을 확인한다.","Firm 1은 유형을 모르므로 p·π₁(L)+(1−p)·π₁(H)를 극대화한다.","Firm 1의 FOC와 유형별 BR을 대입해 연립한다.","균형값을 BR에 대입해 검산한다."],equations:"FOC₂: ∂π₂/∂i₂ = 10 − i₁ − 2c₂i₂ = 0\n i₂ᴸ = 10 − i₁,  i₂ᴴ = (10 − i₁)/2\nFOC₁: ∂E[π₁]/∂i₁ = 0\nBNE: i₁* = 10(1−p)/(3−p), i₂ᴸ* = 20/(3−p), i₂ᴴ* = 10/(3−p)",check:"유형별 FOC와 Firm 1의 기대 payoff FOC를 혼동하지 않는다. 각 SOC < 0, 투자량 ≥ 0 확인."},
-2:{type:"Bayesian Nash equilibrium · two partners",steps:["행동공간은 두 파트너 모두 비음수 실수 투자량이다.","Partner 1은 고/저 revenue type을 관찰하므로 유형별 BR을 구한다.","Partner 2는 type을 모르므로 prior로 가중한 기대 payoff를 최대화한다.","두 유형별 BR과 Partner 2의 기대 payoff FOC를 함께 푼다.","투자량이 음수가 되는 영역에서는 내부해가 아니라 corner solution을 계산한다."],equations:"Partner 1: FOCᴴ = 0, FOCᴸ = 0\nPartner 2: ∂E[π₂]/∂i₂ = 0\nSolve the three best-response conditions jointly.",check:"해설은 비음수 제약이 유효한 parameter 범위를 별도로 둔다. 범위 밖에서는 corner solution을 다시 계산해야 한다."},
-3:{type:"Public good · pure and mixed NE",steps:["공통지식 비용 c=1을 payoff matrix에 대입한다.","각 상대 행동에 대한 두 Player의 최적반응을 표시한다.","상호 최적반응 칸을 pure NE로 판별한다.","혼합전략에서는 상대가 Pay할 확률 s를 두고 Pay와 Free-ride의 기대보수를 같게 둔다.","불완전정보 소문항은 low/high type별 payoff 부등식을 각각 세워 parameter 범위의 교집합을 구한다."],equations:"Pure NE: (Pay, Free-ride), (Free-ride, Pay)\nMixed: EU(Pay)=3, EU(Free-ride)=4s\n3=4s ⇒ s=3/4\nPrivate cost: 1/4 ≤ p ≤ 3/4",check:"혼합확률은 상대의 혼합확률을 무차별하게 만드는 값이다. 자기 행동의 확률을 바로 구하는 것이 아니다."},
-4:{type:"Signaling game · PBE",steps:["Sender의 type, message, Receiver의 action과 terminal payoff를 게임 트리에서 분리한다.","각 message 이후 Receiver의 sequential best response를 구한다.","Pooling 또는 separating 후보 전략을 세운다.","경로 위 belief는 Bayes rule과 일치시킨다.","각 Sender type의 균형 메시지와 deviation payoff를 비교한다.","Receiver sequential rationality와 Sender no-profitable-deviation을 모두 만족해야 PBE다."],equations:"PBE conditions:\n(1) Receiver action is optimal given beliefs.\n(2) Beliefs are Bayes-consistent on path.\n(3) Each Sender type has no profitable deviation.",check:"Receiver의 최적반응만 확인하고 PBE라고 결론 내리면 안 된다. Sender의 일탈 검증이 필수."},
-5:{type:"Sequential first-price auction",steps:["Bidder 2는 Bidder 1의 bid를 관찰하므로 후발자부터 푼다.","관찰한 bid에 대해 Bidder 2가 buy할지 step out할지 임계조건을 구한다.","Bidder 1은 Bidder 2의 반응을 예상해 expected payoff를 작성한다.","Bidder 1의 FOC와 SOC로 최적 bid를 구한다.","효율성은 높은 valuation bidder가 항상 배분받는지로 판정하고 seller revenue와 total surplus를 구분한다."],equations:"Backward induction: Bidder 2 response first.\nBidder 1: maximize expected payoff anticipating Bidder 2's threshold response.\nEfficiency: compare allocation with highest-valuation allocation.",check:"Bidder payoff 합의 증가가 사회적 효율성 증가를 뜻하지 않는다. Seller revenue와 total surplus를 따로 비교한다."},
-6:{type:"Principal-agent · moral hazard",steps:["대칭정보에서는 effort가 관찰되므로 각 effort의 기대 산출을 계산한다.","참여제약(IR)이 binding하는 최소 고정임금을 구한다.","Principal의 effort별 기대이윤을 비교해 목표 effort를 고른다.","도덕적 해이에서는 outcome-contingent wage를 설정한다.","IR(계약 수락)과 IC(목표 노력 선택)를 작성하고 binding constraint를 이용해 임금을 푼다.","대칭정보 이윤과 비대칭정보 이윤의 차이를 계산한다."],equations:"IR: U_A(w,e*) ≥ Ū\nIC: U_A(e*) ≥ U_A(e'), for every alternative e'\nProfit = expected output − expected wage",check:"IR과 IC는 서로 다른 조건이다. 계약 수락만으로 목표 effort가 유도되는 것은 아니다."},
-7:{type:"Screening · hidden type contract",steps:["완전정보에서는 유형별 effort cost를 적용하고 IR을 binding시킨다.","R'(n)=cᵢ 형태의 FOC로 유형별 first-best output을 구한다.","숨은 유형에서는 두 유형에 대한 계약 메뉴를 제시한다.","두 IR과 두 IC를 작성하고 어떤 제약이 binding하는지 확인한다.","Binding constraints를 목적함수에 대입한 뒤 n_f, n_s의 FOC를 구한다.","fast type의 배정량이 first-best와 같은지, slow type의 배정량이 감소하는지 비교하고 나머지 제약을 검산한다."],equations:"Observable type: R'(nᵢ*) = cᵢ\nHidden type: menu {(n_s,w_s),(n_f,w_f)}\nConstraints: IR_s, IR_f, IC_s, IC_f",check:"유형별 계약의 IR/IC를 임의로 삭제하지 않는다. Binding 논리는 유형 순서와 문제의 모형 가정으로 정당화한다."},
-8:{type:"Promotion tournament · effort incentives",steps:["가능한 output 조합을 나열하고 각 조합에서 Worker 1의 승진확률을 정한다.","각 조합의 확률을 곱해 기대 승진확률을 계산한다.","Hard와 Shirk 각각의 기대임금에서 effort cost를 차감한다.","Hard의 기대 순효용이 Shirk 이상이어야 하므로 임금차이 조건을 도출한다.","대칭적으로 Worker 2에도 같은 조건이 성립하는지 확인한다."],equations:"P(promoted) = Σ P(outcome) × P(promoted | outcome)\nIncentive condition: U(Hard) ≥ U(Shirk)",check:"동률 output에서는 공정한 동전 던지기이므로 승진확률은 1/2이다."}
+1:{type:"Static Bayesian game · continuous action",steps:["Firm 2는 자신의 비용 유형을 아니까 L/H 유형별 payoff를 각각 극대화한다.","각 유형의 FOC로 i₂ᴸ(i₁), i₂ᴴ(i₁)를 구하고 SOC로 최대임을 확인한다.","Firm 1은 유형을 모르므로 p·π₁(L)+(1−p)·π₁(H)를 극대화한다.","Firm 1의 FOC와 유형별 BR을 대입해 연립한다.","균형값을 BR에 대입해 검산한다."],equations:String.raw\`Step 1 — Firm 2's type-specific best response
+\\pi_2=\\underbrace{i_2(10-i_1)}_{\\text{revenue}}-\\underbrace{c_2i_2^2}_{\\text{own investment cost}}
+\\frac{\\partial\\pi_2}{\\partial i_2}=\\underbrace{(10-i_1)}_{\\text{marginal benefit}}-\\underbrace{2c_2i_2}_{\\text{marginal cost}}=0
+\\Rightarrow i_2^L=10-i_1,\\quad i_2^H=\\frac{10-i_1}{2}
+Step 2 — Firm 1 maximizes expected payoff
+E[\\pi_1]=\\underbrace{p\\pi_1^L}_{\\text{Low type, probability }p}+\\underbrace{(1-p)\\pi_1^H}_{\\text{High type, probability }1-p}
+\\underbrace{p(10-i_2^L-2i_1)}_{\\text{weighted Low marginal payoff}}+\\underbrace{(1-p)(10-i_2^H-2i_1)}_{\\text{weighted High marginal payoff}}=0
+\\Rightarrow 2i_1=10-\\underbrace{[pi_2^L+(1-p)i_2^H]}_{\\text{expected investment by Firm 2}}
+Step 3 — Substitute and solve
+\\underbrace{pi_2^L+(1-p)i_2^H}_{E[i_2]}=p(10-i_1)+(1-p)\\frac{10-i_1}{2}
+=(10-i_1)\\underbrace{\\left(p+\\frac{1-p}{2}\\right)}_{(1+p)/2}
+2i_1=10-(10-i_1)\\frac{1+p}{2}
+\\Rightarrow 4i_1=20-(10-i_1)(1+p)
+\\Rightarrow \\underbrace{(3-p)i_1}_{\\text{collect }i_1\\text{ terms}}=\\underbrace{10(1-p)}_{\\text{constant terms}}
+\\Rightarrow i_1^*=\\frac{10(1-p)}{3-p},\\quad i_2^{L*}=\\frac{20}{3-p},\\quad i_2^{H*}=\\frac{10}{3-p}\`,
+check:"유형별 FOC와 Firm 1의 기대 payoff FOC를 혼동하지 않는다. 각 SOC < 0, 투자량 ≥ 0 확인."},
+2:{type:"Bayesian Nash equilibrium · two partners",steps:["행동공간은 두 파트너 모두 비음수 실수 투자량이다.","Partner 1은 고/저 revenue type을 관찰하므로 유형별 BR을 구한다.","Partner 2는 type을 모르므로 prior로 가중한 기대 payoff를 최대화한다.","두 유형별 BR과 Partner 2의 기대 payoff FOC를 함께 푼다.","투자량이 음수가 되는 영역에서는 내부해가 아니라 corner solution을 계산한다."],equations:String.raw\`Step 1 — Construct each partner's payoff
+\\pi_i=\\underbrace{\\alpha x_i}_{\\text{revenue}}-\\underbrace{(x_i^2+x_ix_j)}_{\\text{own cost + interaction cost}}
+Step 2 — Partner 1 observes the state
+\\frac{\\partial\\pi_1}{\\partial x_1}=\\underbrace{\\alpha_t}_{\\text{marginal revenue}}-\\underbrace{2x_1}_{\\text{own marginal cost}}-\\underbrace{x_2}_{\\text{interaction cost}}=0
+\\Rightarrow x_1^H=\\frac{\\alpha_H-x_2}{2},\\quad x_1^L=\\frac{\\alpha_L-x_2}{2}
+Step 3 — Partner 2 does not observe the state
+E[\\pi_2]=\\underbrace{p\\alpha_H+(1-p)\\alpha_L}_{\\alpha=E[\\alpha]}x_2-x_2^2-x_2\\underbrace{[px_1^H+(1-p)x_1^L]}_{E[x_1]}
+\\frac{\\partial E[\\pi_2]}{\\partial x_2}=\\alpha-2x_2-E[x_1]=0
+Step 4 — Substitute the type-contingent actions
+E[x_1]=p\\frac{\\alpha_H-x_2}{2}+(1-p)\\frac{\\alpha_L-x_2}{2}
+=\\frac{\\underbrace{p\\alpha_H+(1-p)\\alpha_L}_{\\alpha}-x_2}{2}
+x_2=\\frac12\\left(\\alpha-\\frac{\\alpha-x_2}{2}\\right)
+\\Rightarrow 4x_2=\\alpha+x_2\\Rightarrow 3x_2=\\alpha
+\\Rightarrow x_2^*=\\frac{\\alpha}{3},\\quad x_1^{H*}=\\frac{\\alpha_H}{2}-\\frac{\\alpha}{6},\\quad x_1^{L*}=\\frac{\\alpha_L}{2}-\\frac{\\alpha}{6}\`,
+check:"해설은 비음수 제약이 유효한 parameter 범위를 별도로 둔다. 범위 밖에서는 corner solution을 다시 계산해야 한다."},
+3:{type:"Public good · pure and mixed NE",steps:["공통지식 비용 c=1을 payoff matrix에 대입한다.","각 상대 행동에 대한 두 Player의 최적반응을 표시한다.","상호 최적반응 칸을 pure NE로 판별한다.","혼합전략에서는 상대가 Pay할 확률 s를 두고 Pay와 Free-ride의 기대보수를 같게 둔다.","불완전정보 소문항은 low/high type별 payoff 부등식을 각각 세워 parameter 범위의 교집합을 구한다."],equations:String.raw\`Step 1 — Pure-strategy best-response check
+\\underbrace{(Pay,Free\\text{-}ride)}_{\\text{both are best responses}},\\quad
+\\underbrace{(Free\\text{-}ride,Pay)}_{\\text{both are best responses}}
+Step 2 — Mixed strategy: make the opponent indifferent
+EU(Pay)=\\underbrace{3}_{\\text{payoff regardless of opponent}}
+EU(Free\\text{-}ride)=\\underbrace{4s}_{\\text{benefit if opponent pays}}+\\underbrace{0(1-s)}_{\\text{no public good}}
+\\underbrace{3}_{EU(Pay)}=\\underbrace{4s}_{EU(Free\\text{-}ride)}\\Rightarrow s=\\frac34
+Step 3 — Private types: Low type's incentive
+\\underbrace{4-1}_{Pay,\\ c=1}\\ge\\underbrace{4(1-p)}_{Free\\text{-}ride}
+\\Rightarrow 3\\ge4-4p\\Rightarrow p\\ge\\frac14
+Step 4 — High type's incentive
+\\underbrace{4(1-p)}_{Free\\text{-}ride}\\ge\\underbrace{4-3}_{Pay,\\ c=3}
+\\Rightarrow 4-4p\\ge1\\Rightarrow p\\le\\frac34
+\\Rightarrow \\boxed{\\frac14\\le p\\le\\frac34}\`,
+check:"혼합확률은 상대의 혼합확률을 무차별하게 만드는 값이다. 자기 행동의 확률을 바로 구하는 것이 아니다."},
+4:{type:"Signaling game · PBE",steps:["Sender의 type, message, Receiver의 action과 terminal payoff를 게임 트리에서 분리한다.","각 message 이후 Receiver의 sequential best response를 구한다.","Pooling 또는 separating 후보 전략을 세운다.","경로 위 belief는 Bayes rule과 일치시킨다.","각 Sender type의 균형 메시지와 deviation payoff를 비교한다.","Receiver sequential rationality와 Sender no-profitable-deviation을 모두 만족해야 PBE다."],equations:String.raw\`Step 1 — Receiver's expected payoff after each message
+\\pi_R(u\\mid L)=\\underbrace{p}_{P(t_1\\mid L)},\\quad \\pi_R(d\\mid L)=\\underbrace{1-p}_{P(t_2\\mid L)}
+\\pi_R(u\\mid R)=\\underbrace{4q}_{\\text{payoff }4\\text{ if }t_1},\\quad \\pi_R(d\\mid R)=\\underbrace{q+(1-q)}_{\\text{payoff }1\\text{ in either type}}=1
+Step 2 — Bayes' rule under pooling on R
+q=P(t_1\\mid R)=\\frac{\\underbrace{P(t_1)}_{1/2}\\underbrace{P(R\\mid t_1)}_{1}}{\\underbrace{P(t_1)P(R\\mid t_1)}_{1/2}+\\underbrace{P(t_2)P(R\\mid t_2)}_{1/2}}=\\frac12
+Step 3 — Receiver's action after R
+\\underbrace{4q}_{EU(u)}\\mathrel{>}\\underbrace{1}_{EU(d)}
+\\Rightarrow q>\\frac14;\\quad q=\\frac12\\Rightarrow u\\text{ after R}
+Step 4 — Off-path belief after L and deviation check
+\\underbrace{1-p}_{EU(d)}\\ge\\underbrace{p}_{EU(u)}
+\\Rightarrow p\\le\\frac12
+\\underbrace{U_{t_2}(R)}_{x=2}\\ge\\underbrace{U_{t_2}(L\\mid d)}_{2};\\quad \\underbrace{U_{t_1}(R)}_{5}>\\underbrace{U_{t_1}(L)}_{2}\`,
+check:"Receiver의 최적반응만 확인하고 PBE라고 결론 내리면 안 된다. Sender의 일탈 검증이 필수."},
+5:{type:"Sequential first-price auction",steps:["Bidder 2는 Bidder 1의 bid를 관찰하므로 후발자부터 푼다.","관찰한 bid에 대해 Bidder 2가 buy할지 step out할지 임계조건을 구한다.","Bidder 1은 Bidder 2의 반응을 예상해 expected payoff를 작성한다.","Bidder 1의 FOC와 SOC로 최적 bid를 구한다.","효율성은 높은 valuation bidder가 항상 배분받는지로 판정하고 seller revenue와 total surplus를 구분한다."],equations:String.raw\`Step 1 — Bidder 2's threshold response
+\\underbrace{v_2-b_1}_{\\text{gain from buying}}\\ge0
+\\Rightarrow \\text{Buy iff }v_2>b_1;\\quad \\text{otherwise step out}
+Step 2 — Uniform distribution and CDF
+v_2\\sim U[0,1],\\quad f(v_2)=\\underbrace{1}_{\\text{constant density}},\\ 0\\le v_2\\le1
+F(b_1)=P(v_2\\le b_1)=\\int_0^{b_1}\\underbrace{1}_{\\text{density}}\\,dv_2
+=\\underbrace{b_1-0}_{\\text{interval length}}=b_1
+P(\\text{Bidder 1 wins})=\\underbrace{P(v_2<b_1)}_{\\text{Bidder 2 steps out}}=b_1
+Step 3 — Bidder 1's expected payoff
+E[\\pi_1]=\\underbrace{P(\\text{win})}_{b_1}\\times\\underbrace{(v_1-b_1)}_{\\text{surplus if win}}
+=b_1(v_1-b_1)
+Step 4 — First-order condition
+\\frac{dE[\\pi_1]}{db_1}=\\underbrace{v_1}_{\\text{marginal gain}}-\\underbrace{2b_1}_{\\text{marginal cost}}=0
+\\Rightarrow b_1^*=\\frac{v_1}{2},\\quad \\frac{d^2E[\\pi_1]}{db_1^2}=-2<0\`,
+check:"Bidder payoff 합의 증가가 사회적 효율성 증가를 뜻하지 않는다. Seller revenue와 total surplus를 따로 비교한다."},
+6:{type:"Principal-agent · moral hazard",steps:["대칭정보에서는 effort가 관찰되므로 각 effort의 기대 산출을 계산한다.","참여제약(IR)이 binding하는 최소 고정임금을 구한다.","Principal의 effort별 기대이윤을 비교해 목표 effort를 고른다.","도덕적 해이에서는 outcome-contingent wage를 설정한다.","IR(계약 수락)과 IC(목표 노력 선택)를 작성하고 binding constraint를 이용해 임금을 푼다.","대칭정보 이윤과 비대칭정보 이윤의 차이를 계산한다."],equations:String.raw\`Step 1 — Participation constraint (symmetric information)
+\\underbrace{\\sqrt{w}-v(e)}_{\\text{Agent's utility}}\\ge\\underbrace{120}_{\\text{reservation utility}}
+\\Rightarrow \\sqrt{w}=120+v(e)\\Rightarrow w=(120+v(e))^2
+Step 2 — Expected output and principal's profit
+\\underbrace{E[x\\mid e]}_{\\text{probability-weighted output}}-\\underbrace{w}_{\\text{wage}}=\\text{Principal's expected profit}
+Step 3 — Moral hazard: transform wages
+u_L=\\underbrace{\\sqrt{w_L}}_{\\text{utility from low-output wage}},\\quad u_H=\\underbrace{\\sqrt{w_H}}_{\\text{utility from high-output wage}}
+Step 4 — IR and IC for inducing e_1
+\\underbrace{\\frac14u_L+\\frac34u_H-40}_{\\text{expected utility under }e_1}\\ge\\underbrace{120}_{IR}
+\\underbrace{\\frac14u_L+\\frac34u_H-40}_{U(e_1)}\\ge\\underbrace{\\frac12u_L+\\frac12u_H-20}_{U(e_2)}
+\\Rightarrow u_H-u_L\\ge80
+Step 5 — Binding constraints and wages
+\\underbrace{\\frac14u_L+\\frac34u_H-40}_{IR}=120,\\quad
+\\underbrace{u_H-u_L}_{IC_{e_2}}=80
+\\Rightarrow u_L=100,\\ u_H=180
+\\Rightarrow w_L=u_L^2=10{,}000,\\quad w_H=u_H^2=32{,}400\`,
+check:"IR과 IC는 서로 다른 조건이다. 계약 수락만으로 목표 effort가 유도되는 것은 아니다."},
+7:{type:"Screening · hidden type contract",steps:["완전정보에서는 유형별 effort cost를 적용하고 IR을 binding시킨다.","R'(n)=cᵢ 형태의 FOC로 유형별 first-best output을 구한다.","숨은 유형에서는 두 유형에 대한 계약 메뉴를 제시한다.","두 IR과 두 IC를 작성하고 어떤 제약이 binding하는지 확인한다.","Binding constraints를 목적함수에 대입한 뒤 n_f, n_s의 FOC를 구한다.","fast type의 배정량이 first-best와 같은지, slow type의 배정량이 감소하는지 비교하고 나머지 제약을 검산한다."],equations:String.raw\`Step 1 — Observable type: participation binds
+\\underbrace{w_i-c_in_i}_{\\text{Agent's utility}}\\ge0
+\\Rightarrow w_i=c_in_i
+Step 2 — First-best output
+\\max_{n_i}\\underbrace{[R(n_i)-c_in_i]}_{\\text{Principal's profit}}
+\\Rightarrow \\underbrace{R'(n_i)}_{\\text{marginal revenue}}=\\underbrace{c_i}_{\\text{marginal effort cost}}
+Step 3 — Hidden type: menu and constraints
+IR_s:\\ \\underbrace{w_s-10n_s}_{U_s(\\text{slow contract})}\\ge0
+IR_f:\\ \\underbrace{w_f-5n_f}_{U_f(\\text{fast contract})}\\ge0
+IC_s:\\ w_s-10n_s\\ge w_f-10n_f
+IC_f:\\ w_f-5n_f\\ge w_s-5n_s
+Step 4 — Binding constraints and information rent
+\\underbrace{w_s-10n_s}_{IR_s}=0\\Rightarrow w_s=10n_s
+\\underbrace{w_f-5n_f}_{\\text{Fast type's rent}}=\\underbrace{w_s-5n_s}_{IC_f\\text{ equality}}=5n_s
+\\Rightarrow w_f=5n_f+5n_s
+Step 5 — Reduced problem and FOCs
+\\max\\ \\underbrace{\\lambda[R(n_s)-10n_s]}_{\\text{Slow type contribution}}+
+\\underbrace{(1-\\lambda)[R(n_f)-5n_f-5n_s]}_{\\text{Fast type contribution minus rent}}
+\\Rightarrow R'(n_f)=5,\\quad R'(n_s)=10+\\frac{5(1-\\lambda)}{\\lambda}\`,
+check:"유형별 계약의 IR/IC를 임의로 삭제하지 않는다. Binding 논리는 유형 순서와 문제의 모형 가정으로 정당화한다."},
+8:{type:"Promotion tournament · effort incentives",steps:["가능한 output 조합을 나열하고 각 조합에서 Worker 1의 승진확률을 정한다.","각 조합의 확률을 곱해 기대 승진확률을 계산한다.","Hard와 Shirk 각각의 기대임금에서 effort cost를 차감한다.","Hard의 기대 순효용이 Shirk 이상이어야 하므로 임금차이 조건을 도출한다.","대칭적으로 Worker 2에도 같은 조건이 성립하는지 확인한다."],equations:String.raw\`Step 1 — Expected promotion probability
+P=\\sum_{(q_1,q_2)}\\underbrace{P(q_1,q_2)}_{\\text{probability of output pair}}\\times
+\\underbrace{P(\\text{Worker 1 promoted}\\mid q_1,q_2)}_{\\text{promotion rule}}
+Step 2 — Expected wage
+E[w_1]=\\underbrace{Pw_M}_{\\text{promoted}}+\\underbrace{(1-P)w}_{\\text{not promoted}}
+=w+P(w_M-w)
+Step 3 — Work hard versus shirk
+U_1(Work)=\\underbrace{w+\\frac12(w_M-w)}_{\\text{expected wage if hard}}-\\underbrace{e}_{\\text{effort cost}}
+U_1(Shirk)=\\underbrace{w+\\frac14(w_M-w)}_{\\text{expected wage if shirk}}-\\underbrace{0}_{\\text{no effort cost}}
+Step 4 — Incentive compatibility
+\\underbrace{w+\\frac12(w_M-w)-e}_{U_1(Work)}\\ge
+\\underbrace{w+\\frac14(w_M-w)}_{U_1(Shirk)}
+\\Rightarrow \\frac14(w_M-w)\\ge e
+\\Rightarrow w_M-w\\ge4e\`,
+check:"동률 output에서는 공정한 동전 던지기이므로 승진확률은 1/2이다."}
 };
 const phraseItems=[
 ["Find the best response of Player 1","Fix Player 2's action; maximize u₁ with respect to a₁.","∂u₁/∂a₁ = 0 (interior solution)","상대 행동을 고정하고 자기 행동으로 미분한다."],

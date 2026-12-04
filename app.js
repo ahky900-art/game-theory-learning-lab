@@ -246,7 +246,7 @@ function renderLearn(){const p=loadProgress(),q=state.q,e=exam[q];app.innerHTML=
 function examHTML(e){
   const formulaLines=e.equations.split("\n").map(line=>{
     const raw=line.trim();
-    const looksMath=/[=<>∂πΣ≥≤→]|FOC|BNE|IR:|IC:|EU|P\(|R'|i[₁₂]/.test(raw);
+    const looksMath=/[=<>∂πΣ≥≤→]|FOC|BNE|IR:|IC:|EU|P\(|R'|i[₁₂]|\\[a-zA-Z]/.test(raw);
     if(!looksMath) return '<div class="equation-caption">'+esc(raw)+'</div>';
     const latex=esc(raw)
       .replace(/FOC₁/g,"\\mathrm{FOC}_1").replace(/FOC₂/g,"\\mathrm{FOC}_2")

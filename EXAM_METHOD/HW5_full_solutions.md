@@ -73,17 +73,17 @@ Thus Firm 1's investment decreases. A higher \(p\) makes Firm 2 more likely low-
 
 ### Exam Solution
 \[
-\\underbrace{i_2(10-i_1)}_{\text{revenue}}-
-\\underbrace{c_2i_2^2}_{\text{cost}},\quad FOC_2:\ 10-i_1=2c_2i_2
+\underbrace{i_2(10-i_1)}_{\text{revenue}}-
+\underbrace{c_2i_2^2}_{\text{cost}},\quad FOC_2:\ 10-i_1=2c_2i_2
 \]
 \[
 i_{2L}=10-i_1,\quad i_{2H}=(10-i_1)/2
 \]
 \[
-FOC_1:\ 10-\\underbrace{[pi_{2L}+(1-p)i_{2H}]}_{\text{expected rival investment}}-2i_1=0
+FOC_1:\ 10-\underbrace{[pi_{2L}+(1-p)i_{2H}]}_{\text{expected rival investment}}-2i_1=0
 \]
 \[
-E[i_2]=(10-i_1)\\underbrace{\left(p+\frac{1-p}{2}\right)}_{(1+p)/2}
+E[i_2]=(10-i_1)\underbrace{\left(p+\frac{1-p}{2}\right)}_{(1+p)/2}
 \]
 \[
 (3-p)i_1=10(1-p)\Rightarrow
@@ -152,7 +152,7 @@ Insert the type-specific quantities and matching market price. The PDF's printed
 
 ### Exam Solution
 \[
-\\underbrace{(P-c_2)q_2}_{\text{Firm 2 profit}}
+\underbrace{(P-c_2)q_2}_{\text{Firm 2 profit}}
 =(154-8q_1-8q_2-c_2)q_2
 \]
 \[
@@ -162,8 +162,8 @@ FOC_2:\ -16q_2+154-8q_1-c_2=0
 q_{2f}=(147-8q_1)/16,\quad q_{2r}=(149-8q_1)/16
 \]
 \[
-E[\pi_1]=\\underbrace{.65\pi_1(q_{2f})}_{\text{flexible type}}
-+\\underbrace{.35\pi_1(q_{2r})}_{\text{responsive type}}
+E[\pi_1]=\underbrace{.65\pi_1(q_{2f})}_{\text{flexible type}}
++\underbrace{.35\pi_1(q_{2r})}_{\text{responsive type}}
 \]
 \[
 FOC_1:\ -16q_1+145-5.2q_{2f}-2.8q_{2r}=0
@@ -206,8 +206,8 @@ High type free-rides if:
 
 ### Exam Solution
 \[
-\\underbrace{E[\pi(Pay)]}_{\text{benefit less own cost}}=4-c_i,\quad
-\\underbrace{E[\pi(Free)]}_{\text{benefit if opponent pays}}=4(1-p)
+\underbrace{E[\pi(Pay)]}_{\text{benefit less own cost}}=4-c_i,\quad
+\underbrace{E[\pi(Free)]}_{\text{benefit if opponent pays}}=4(1-p)
 \]
 \[
 c=1:\ 3\ge4(1-p)\Rightarrow p\ge1/4
@@ -241,20 +241,20 @@ Sender payoff table from the supplied solution:
 
 ### Exam Solution
 \[
-EU_R(u|m)=\\underbrace{2\mu_m}_{\text{u payoff if }t_1},\quad
-EU_R(d|m)=\\underbrace{1-\mu_m}_{\text{d payoff if }t_2}
+EU_R(u|m)=\underbrace{2\mu_m}_{\text{u payoff if }t_1},\quad
+EU_R(d|m)=\underbrace{1-\mu_m}_{\text{d payoff if }t_2}
 \]
 \[
 u\iff\mu_m\ge1/3
 \]
 \[
 (L,R):\ (p,q)=(1,0),\quad
-\\underbrace{U_{t_1}(L,u)}_1<\\underbrace{U_{t_1}(R,d)}_3
+\underbrace{U_{t_1}(L,u)}_1<\underbrace{U_{t_1}(R,d)}_3
 \Rightarrow\text{deviation}
 \]
 \[
 (R,L):\ (q,p)=(1,0),\quad
-\\underbrace{U_{t_1}(R,u)}_0<\\underbrace{U_{t_1}(L,d)}_2
+\underbrace{U_{t_1}(R,u)}_0<\underbrace{U_{t_1}(L,d)}_2
 \Rightarrow\text{deviation}
 \]
 Pooling R: confirm the original tree because the provided action and best-response calculation disagree.
@@ -286,8 +286,8 @@ Pooling High gives on-path posterior \(\mu_H=1/3\). Since \(1/3<1/2\), Defendant
 
 ### Exam Solution
 \[
-\\underbrace{EU_D(Accept)}_{-m}\ge\\underbrace{EU_D(Reject)}_{-4\mu}
-\iff\\underbrace{\mu}_{P(Strong|offer)}\ge m/4
+\underbrace{EU_D(Accept)}_{-m}\ge\underbrace{EU_D(Reject)}_{-4\mu}
+\iff\underbrace{\mu}_{P(Strong|offer)}\ge m/4
 \]
 \[
 Low:\mu\ge1/4,\quad High:\mu\ge1/2

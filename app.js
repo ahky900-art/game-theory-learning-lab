@@ -244,7 +244,9 @@ function markdown(source){
 function nav(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));}
 function renderLearn(){const p=loadProgress(),q=state.q,e=exam[q];app.innerHTML='<div class="grid"><aside><div class="muted">HOMEWORK 3 · 문제 선택</div>'+Array.from({length:8},(_,i)=>'<button data-q="'+(i+1)+'" class="'+(q===i+1?'active':'')+'">Q'+(i+1)+' · '+esc(exam[i+1].type.split(" · ")[0])+'</button>').join("")+'<hr><label class="check"><input id="done" type="checkbox" '+(p.done.includes(q)?'checked':'')+'> 이 문제 학습 완료</label></aside><section class="panel"><div class="qtitle"><div><span class="tag">Q'+q+'</span> <span class="muted">'+esc(e.type)+'</span></div><div class="mode"><button class="btn '+(state.mode==="full"?"active":"")+'" data-mode="full">Full Solution</button><button class="btn '+(state.mode==="exam"?"active":"")+'" data-mode="exam">Exam Solution</button></div></div><div class="warning">학습 순서: 영문 조건 판독 → 풀이 구조 결정 → 수식 도출 → 검산. Exam Solution은 최종 암기용이 아니라 Full Solution을 이해한 뒤 재현하는 용도입니다.</div><div class="doc" id="lesson">'+(state.mode==="full"?markdown(getQ(q)):examHTML(e))+'</div></section></div>';app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{state.q=+b.dataset.q;render()});app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});$("#done").onchange=ev=>{let x=loadProgress();x.done=ev.target.checked?[...new Set([...x.done,q])]:x.done.filter(v=>v!==q);saveProgress(x)};renderMath($("#lesson"));}
 function examHTML(e){
-  const formulaLines=e.equations.split("\n").map(line=>{
+  const slash=String.fromCharCode(92);
+  const equationText=e.equations.split(slash+"n").join("\n").split(slash+slash).join(slash);
+  const formulaLines=equationText.split("\n").map(line=>{
     const raw=line.trim();
     const looksMath=/[=<>∂πΣ≥≤→]|FOC|BNE|IR:|IC:|EU|P\(|R'|i[₁₂]|\\[a-zA-Z]/.test(raw);
     if(!looksMath) return '<div class="equation-caption">'+esc(raw)+'</div>';

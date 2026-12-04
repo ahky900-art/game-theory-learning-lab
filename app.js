@@ -245,7 +245,7 @@ function nav(){document.querySelectorAll("nav button").forEach(b=>b.classList.to
 function getExtraSection(hw,q,mode){
   const source=hw==="HW5"?hw5Text:hw6Text;
   const parts=source.split(/(?=^## Q\\d+\\.)/m);
-  const part=parts.find(x=>new RegExp("^## Q"+q+"\\\\.").test(x.trim()));
+  const part=parts.find(x=>x.trimStart().startsWith("## Q"+q+"."));
   if(!part)return "해당 문제를 찾을 수 없습니다.";
   const examAt=part.search(/^### Exam Solution\\s*$/m);
   if(mode==="exam")return examAt>=0?part.slice(examAt):"이 문제의 Exam Solution이 아직 없습니다.";

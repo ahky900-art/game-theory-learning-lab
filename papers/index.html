@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Theory Learning Lab · 11 Papers</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{--bg:#f5f7fa;--fg:#202733;--muted:#687586;--card:#fff;--line:#dce3eb;--blue:#24549b;--soft:#edf3fb;--amber:#fff4dd;--green:#eaf6ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:20px max(18px,calc((100vw - 1180px)/2))}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);max-width:900px}
+main{max-width:1180px;margin:auto;padding:22px 18px 50px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}a.btn,button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--fg);text-decoration:none;font:inherit;cursor:pointer}a.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.card,.section{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{font-size:24px;display:block}.muted{color:var(--muted);font-size:13px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.controls input{min-width:220px;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card h3{font-size:16px;line-height:1.45;margin:8px 0}.meta{font-size:13px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:var(--blue);padding:3px 9px;font-size:12px;margin:0 4px 4px 0}.status{display:inline-block;border-radius:20px;background:var(--amber);padding:3px 9px;font-size:12px}.card p{margin:8px 0}.card details{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}.card summary{cursor:pointer;font-weight:650;color:var(--blue)}
+.section{margin:18px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px}.step b{display:block;margin-bottom:5px}
+.warning{background:var(--amber);border-radius:10px;padding:13px;margin:14px 0}.formula{overflow-x:auto;background:#f7f9fc;border:1px solid var(--line);padding:12px;border-radius:9px}
+footer{color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:760px){.cards,.stats,.steps{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Game Theory Learning Lab · 11 Research Papers</h1><div class="sub">S2D2 드론 방어 논문에서 사용한 학습 방식으로 확장하는 논문 분석실입니다. 기존 시험 문제 학습과 S2D2 메뉴는 그대로 두고, 논문별 분석을 별도 메뉴로 연결합니다.</div>
+<nav><a class="btn" href="../">← 기존 Game Theory Exam Lab</a><a class="btn" href="../s2d2/">드론 방어 · S2D2 분석</a></nav></header>
+<main>
+<div class="stats"><div class="stat"><b>11편</b><span class="muted">분석 대상 논문</span></div><div class="stat"><b>6단계</b><span class="muted">공통 분석 구조</span></div><div class="stat"><b>원문 우선</b><span class="muted">논문 공식과 설명용 전개 구분</span></div></div>
+<div class="warning"><b>분석 상태 안내</b><br>현재 화면은 11편의 논문 목록과 공통 분석 구조를 등록한 1차 대시보드입니다. 상세 수식·underbrace·유도 과정은 원문 PDF와 부록을 대조한 뒤 논문별로 채워야 합니다. 서지정보나 초록만 확인된 논문을 완성 분석으로 표시하지 않습니다.</div>
+<div class="controls"><input id="search" placeholder="논문 제목·저자·키워드 검색"><button data-filter="all" class="active">전체 11편</button><button data-filter="supply">공급망·계약</button><button data-filter="llm">AI·LLM 게임</button><button data-filter="security">보안·금융</button><button data-filter="social">사회적 딜레마</button><button data-filter="optimization">네트워크·최적화</button></div>
+<div id="cards" class="cards"></div>
+<section class="section"><h2>논문별 공통 분석 구조</h2><div class="steps">
+<div class="step"><b>01 · 연구 문제와 목적</b>연구 배경, 기존 연구의 공백, 핵심 연구 질문</div>
+<div class="step"><b>02 · 게임 구조</b>플레이어, 전략, 정보, 진행 순서, 보수와 외부효과</div>
+<div class="step"><b>03 · 원문 수식</b>논문 원문 공식, 기호 정의, underbrace 항별 의미</div>
+<div class="step"><b>04 · 수식 전개</b>중간 계산, FOC·SOC·KKT·Bayes rule 등 실제 사용된 도출 과정</div>
+<div class="step"><b>05 · 해법과 결과</b>균형 개념, 알고리즘, 정리·명제, 실험 결과</div>
+<div class="step"><b>06 · 한계와 비판</b>가정의 현실성, 이론적 보장과 실험 결과 구분, 적용 가능성</div>
+</div><p class="muted">논문에 따라 FOC 대신 동적계획법, 강화학습 업데이트, MIP/MILP, 네트워크 균형 등을 사용합니다. 모든 논문에 동일한 수학 기법을 억지로 적용하지 않습니다.</p></section>
+<footer>원문 수식과 저자 주장에 근거해 단계별로 확장합니다. 설명을 위해 추가한 식은 ‘설명용 수식’으로 구분합니다.</footer>
+</main>
+<script>
+const papers=[
+{n:1,cat:"supply",title:"Managing Relationships Between Restaurants and Food Delivery Platforms: Conflict, Contracts, and Coordination",authors:"Pnina Feldman · Andrew E. Frazelle · Robert Swinney",year:"2023",journal:"Management Science 69(2), 812–823",key:"Revenue sharing · Commission cap · Price floor · GRS",question:"공유 주방 혼잡으로 발생하는 매장·배달 채널 간 외부효과를 계약으로 조정할 수 있는가?",model:"음식점과 배달 플랫폼의 분권화된 가격 결정 및 계약 설계",link:"https://doi.org/10.1287/mnsc.2022.4390"},
+{n:2,cat:"supply",title:"Securing Supply Chains: Subsidies, Insurance, and Hybrid Incentives under Costly Verification",authors:"Mohammad Nikoofal et al.",year:"2026",journal:"Production and Operations Management",key:"Supply-chain security · Costly verification · Subsidy · Insurance",question:"예방 노력이 관찰되지 않고 검증에도 비용이 드는 공급망에서 정부는 어떤 유인체계를 설계해야 하는가?",model:"정부 개입과 민간 공급망 보안 노력의 인센티브·검증 메커니즘",link:"https://doi.org/10.1177/10591478261507793"},
+{n:3,cat:"supply",title:"Strategic Financing Options in a Supply Chain Facing Guarantee Shortages and Capital Constraints under Demand Uncertainty",authors:"Xiaoliang Zhu · Yingchen Yan · Guoqing Yang",year:"2025",journal:"European Journal of Operational Research 325(3), 444–456",key:"Supply chain finance · Guarantee shortage · Demand uncertainty",question:"보증 부족과 자본 제약, 수요 불확실성 아래에서 어떤 금융 방식이 공급망 의사결정을 개선하는가?",model:"복수 금융전략 간 공급망 의사결정 및 최적 계약 비교",link:"https://doi.org/10.1016/j.ejor.2025.02.039"},
+{n:4,cat:"llm",title:"SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning",authors:"Bo Liu et al.",year:"2025",journal:"arXiv:2506.24119",key:"Zero-sum game · Self-play · Multi-agent RL · RAE",question:"다중 에이전트의 반복적 zero-sum self-play가 추론 능력을 어떻게 강화하는가?",model:"다중 에이전트·다중 턴 강화학습과 역할 조건부 advantage 추정",link:"https://arxiv.org/abs/2506.24119"},
+{n:5,cat:"llm",title:"From Debate to Equilibrium: Belief-Driven Multi-Agent LLM Reasoning via Bayesian Nash Equilibrium",authors:"Xie Yi et al.",year:"2025",journal:"ICML 2025 · PMLR 267, 72277–72316",key:"Bayesian game · Belief · BNE · Hierarchical RL",question:"불완전정보 상황에서 믿음과 전략적 상호작용을 활용해 다중 LLM 추론을 어떻게 균형화하는가?",model:"믿음 기반 불완전정보 게임과 Bayesian Nash Equilibrium",link:"https://proceedings.mlr.press/v267/yi25x.html"},
+{n:6,cat:"security",title:"Defending a City from Multi-Drone Attacks: A Sequential Stackelberg Security Games Approach",authors:"Dolev Mutzari et al.",year:"2025",journal:"Artificial Intelligence 349, 104425",key:"S2D2 · SSE · ε-SSE · Graph coarsening · MILP",question:"도시 규모 다중 드론 공격에 대해 방어자가 순차적 혼합 방어전략을 어떻게 계산하는가?",model:"Sequential Stackelberg Security Game; S2D2 알고리즘",link:"https://doi.org/10.1016/j.artint.2025.104425",special:true},
+{n:7,cat:"security",title:"Credit Freezes, Equilibrium Multiplicity, and Optimal Bailouts in Financial Networks",authors:"Matthew O. Jackson · Agathe Pernoud",year:"2024",journal:"Review of Financial Studies 37(7), 2017–2062",key:"Financial networks · Multiple equilibria · Bailout",question:"금융 네트워크의 상호의존성과 자기실현적 부실이 복수 균형과 구제금융 최적화에 어떤 영향을 주는가?",model:"금융 네트워크 균형의 중복성과 최적 구제금융",link:"https://doi.org/10.1093/rfs/hhad096"},
+{n:8,cat:"social",title:"Deep Reinforcement Learning Can Promote Sustainable Human Behaviour in a Common-Pool Resource Problem",authors:"Raphael Koster et al.",year:"2025",journal:"Nature Communications 16, 2824",key:"Common-pool resource · Human behaviour · Deep RL",question:"강화학습 기반 제도가 공동자원 문제에서 인간의 지속가능한 행동을 촉진할 수 있는가?",model:"공동자원 게임·인간 실험·강화학습 기반 제도 설계",link:"https://doi.org/10.1038/s41467-025-58043-7"},
+{n:9,cat:"security",title:"Portfolio Regulation of Financial Institutions with Market Power",authors:"Daniel Neuhann · SeyedMahyar Sefidgaran · Michael Sockin",year:"2026",journal:"Review of Financial Studies 39(4), 1177–1226",key:"Portfolio regulation · Market power · Risk sharing · Welfare",question:"시장지배력을 가진 금융기관의 포트폴리오 규제가 위험분담과 사회후생에 어떻게 작용하는가?",model:"금융기관의 포트폴리오 선택과 규제·시장균형 분석",link:"https://doi.org/10.1093/rfs/hhaf095"},
+{n:10,cat:"optimization",title:"A Game-Theoretical Model for Green Urban Logistics Coordination: Exact and Data-Driven Methods",authors:"Adejuyigbe O. Fajemisin · David Rey · Xavier Brusset",year:"2026",journal:"European Journal of Operational Research",key:"Green logistics · Bilevel optimization · Multi-follower game",question:"도시 물류 사업자들의 전략적 상호작용을 고려해 친환경 물류를 어떻게 조정하는가?",model:"단일 리더·다중 추종자 게임과 이중수준 최적화",link:"https://doi.org/10.1016/j.ejor.2026.07.044"},
+{n:11,cat:"optimization",title:"Non-Additive Network Pricing with Non-Cooperative Mobility Service Providers",authors:"Wentao Huang · Sisi Jian · David Rey",year:"2024",journal:"European Journal of Operational Research 318(3), 802–824",key:"Network pricing · Mobility providers · GNEP · Subsidy",question:"비협조적 모빌리티 사업자들의 경로 가격 결정과 비가산적 경로 보조금을 어떻게 조정하는가?",model:"리더의 경로 보조금 설계와 추종자들의 Generalized Nash Equilibrium",link:"https://doi.org/10.1016/j.ejor.2024.05.042"}
+];
+const labels={supply:"공급망·계약",llm:"AI·LLM 게임",security:"보안·금융",social:"사회적 딜레마",optimization:"네트워크·최적화"};
+let filter="all";
+function render(){const q=document.querySelector("#search").value.toLowerCase();document.querySelector("#cards").innerHTML=papers.filter(p=>(filter==="all"||p.cat===filter)&&[p.title,p.authors,p.key,p.question].join(" ").toLowerCase().includes(q)).map(p=>`
+<article class="card"><div><span class="pill">${String(p.n).padStart(2,"0")} · ${labels[p.cat]}</span><span class="status">${p.special?"기준 논문 · 분석 완료":"서지·연구개요 등록"}</span></div><h3>${p.title}</h3><div class="meta">${p.authors} · ${p.year}<br>${p.journal}</div><p><b>연구 질문</b><br>${p.question}</p><p><b>게임·수학 구조</b><br>${p.model}</p><p class="muted">${p.key}</p><details><summary>상세 분석 구성 보기</summary><p>① 연구 배경·목적 → ② 참여자·전략·정보구조 → ③ 원문 수식과 기호별 underbrace → ④ 수식 유도와 최적화/균형 도출 → ⑤ 이론·실험 결과 → ⑥ 가정·한계·비판</p><p class="muted">상세 수식은 원문 본문과 부록을 확인한 뒤 추가합니다. 이 목록의 연구 질문과 모형 설명은 논문별 상세 수식의 대체물이 아닙니다.</p><a href="${p.link}" target="_blank" rel="noopener">논문 원문·출판사 페이지 ↗</a></details></article>`).join("")||"<p>검색 결과가 없습니다.</p>";}
+document.querySelector("#search").addEventListener("input",render);document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));render();
+</script></body></html>

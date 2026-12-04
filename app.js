@@ -169,9 +169,9 @@ let fullText="",quickText="",lineText="",hw5Text="",hw6Text="";
 async function loadDocs(){const [a,b,c,d,e]=await Promise.all([fetch("EXAM_METHOD/02_HW3_problem_map.md"),fetch("EXAM_METHOD/03_exam_quick_sheets.md"),fetch("EXAM_METHOD/04_line_by_line_solutions.md"),fetch("EXAM_METHOD/HW5_full_solutions.md"),fetch("EXAM_METHOD/HW6_full_solutions.md")]);if(!a.ok||!b.ok||!c.ok||!d.ok||!e.ok)throw Error("HW3/HW5/HW6 학습 문서를 불러오지 못했습니다.");fullText=await a.text();quickText=await b.text();lineText=await c.text();hw5Text=await d.text();hw6Text=await e.text();}
 function getQ(n){
   const detailed=lineText.split("\n");
-  const detailedStart=detailed.findIndex(x=>new RegExp("^#{1,2} Q"+n+"(?:\\b|\\s)").test(x));
+  const detailedStart=detailed.findIndex(x=>new RegExp("^#{1,2} Q"+n+"(?:\\b|\s)").test(x));
   if(detailedStart>=0){
-    let detailedEnd=detailed.findIndex((x,i)=>i>detailedStart&&/^#{1,2} Q[1-8](?:\\b|\\s)/.test(x));
+    let detailedEnd=detailed.findIndex((x,i)=>i>detailedStart&&/^#{1,2} Q[1-8](?:\\b|\s)/.test(x));
     return detailed.slice(detailedStart,detailedEnd<0?detailed.length:detailedEnd).join("\n");
   }
   const lines=fullText.split("\n"),start=lines.findIndex(x=>new RegExp("^## Q"+n+"\\b").test(x));
@@ -244,10 +244,10 @@ function markdown(source){
 function nav(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));}
 function getExtraSection(hw,q,mode){
   const source=hw==="HW5"?hw5Text:hw6Text;
-  const parts=source.split(/(?=^## Q\\d+\\.)/m);
+  const parts=source.split(/(?=^## Q\d+\.)/m);
   const part=parts.find(x=>x.trimStart().startsWith("## Q"+q+"."));
   if(!part)return "해당 문제를 찾을 수 없습니다.";
-  const examAt=part.search(/^### Exam Solution\\s*$/m);
+  const examAt=part.search(/^### Exam Solution\s*$/m);
   if(mode==="exam")return examAt>=0?part.slice(examAt):"이 문제의 Exam Solution이 아직 없습니다.";
   return examAt>=0?part.slice(0,examAt):part;
 }
@@ -275,7 +275,7 @@ function examHTML(e){
     const latex=esc(raw)
       .replace(/FOC₁/g,"\\mathrm{FOC}_1").replace(/FOC₂/g,"\\mathrm{FOC}_2")
       .replace(/BNE/g,"\\mathrm{BNE}").replace(/IR/g,"\\mathrm{IR}").replace(/IC/g,"\\mathrm{IC}")
-      .replace(/∂/g,"\\partial ").replace(/π/g,"\\pi ").replace(/Σ/g,"\\sum ")
+      .replace(/∂/g,"\\partial ").replace(/π/g,"\\pi ").replace(/Σ/g,"\sum ")
       .replace(/≥/g,"\\ge ").replace(/≤/g,"\\le ").replace(/→/g,"\\Rightarrow ")
       .replace(/×/g,"\\times ").replace(/−/g,"-")
       .replace(/₁/g,"_1").replace(/₂/g,"_2").replace(/ᴸ/g,"^L").replace(/ᴴ/g,"^H")

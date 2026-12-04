@@ -12,7 +12,7 @@ v_2-b_1\ge0\iff v_2\ge b_1
 \]
 \[
 b_2^*(v_2)=
-\begin{cases}0&v_2<b_1\quad(\text{step out})\\b_1&v_2\ge b_1\quad(\text{buy})\end{cases}
+\begin{cases}0&v_2<b_1\quad(\text{step out})\b_1&v_2\ge b_1\quad(\text{buy})\end{cases}
 \]
 Since \(v_2\sim U[0,1]\), density is 1:
 \[
@@ -31,15 +31,15 @@ For \(v_1=.8,v_2=.6\), sealed-bid equilibrium bids are .4 and .3, so bidder 1 wi
 
 ### Exam Solution
 \[
-\\underbrace{v_2-b_1}_{\text{surplus from matching}}\ge0
+\underbrace{v_2-b_1}_{\text{surplus from matching}}\ge0
 \Rightarrow Buy\iff v_2\ge b_1
 \]
 \[
-\\underbrace{P(v_2<b_1)}_{\text{Bidder 2 exits}}=
-\\underbrace{F(b_1)}_{U[0,1]\text{ CDF}}=b_1
+\underbrace{P(v_2<b_1)}_{\text{Bidder 2 exits}}=
+\underbrace{F(b_1)}_{U[0,1]\text{ CDF}}=b_1
 \]
 \[
-E[\pi_1]=\\underbrace{b_1}_{P(win)}\\underbrace{(v_1-b_1)}_{\text{surplus if win}}
+E[\pi_1]=\underbrace{b_1}_{P(win)}\underbrace{(v_1-b_1)}_{\text{surplus if win}}
 \]
 \[
 FOC:\ v_1-2b_1=0,\quad SOC=-2<0

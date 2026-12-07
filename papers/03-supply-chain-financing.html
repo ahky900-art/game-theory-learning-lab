@@ -3,7 +3,16 @@
 <p>이 논문은 수요 불확실성과 보증능력 부족, 유통업체의 자본제약이 동시에 존재하는 단일기간 공급망을 분석합니다. 참여자는 제조업체(Manufacturer), 보증기관(Guarantee Institution), 유통업체(Distributor)입니다. 유통업체는 은행 대출을 이용해 주문량을 확보하고, 제조업체와 보증기관은 보증 및 환매 계약으로 대출 접근성과 위험분담을 바꿉니다.</p>
 <div class="grid"><div class="tile"><b>보증기관</b><br>보증 수수료율 설정 · 리더</div><div class="tile"><b>제조업체</b><br>CBF·CCF·CCBF 계약 제시 · 하위 리더</div><div class="tile"><b>유통업체</b><br>계약 수락 여부 및 주문량 결정 · 추종자</div><div class="tile"><b>은행</b><br>대출 제공자 · 계약에 따른 보증으로 위험 완화</div></div>
 <div class="note"><b>게임 형태</b><br>2단계로 진행되는 다층 Stackelberg game이며, 해법은 역진귀납법(backward induction)으로 구합니다. 즉 유통업체의 주문 결정부터 풀고, 제조업체의 계약 선택, 보증기관의 수수료율 선택 순으로 거슬러 올라갑니다.</div>
-<h2>2. 세 금융전략의 차이</h2>
+<section class="card"><h2>Game Theory Mechanism · 게임이론 작동 메커니즘</h2>
+<p><b>게임 형태:</b> 보증기관 → 제조업체 → 유통업체로 이어지는 다층 Stackelberg game입니다. 세 참여자가 동시에 선택하는 단순 Nash game이 아니라 선행자의 결정을 후행자가 관찰하고 반응하는 순차 게임입니다.</p>
+<div class="grid"><div class="tile"><b>Leader · 보증기관</b>보증 수수료율 g 결정</div><div class="tile"><b>Sub-leader · 제조업체</b>CBF·CCF·CCBF 계약 선택</div><div class="tile"><b>Follower · 유통업체</b>계약 수락 및 주문량 q 결정</div><div class="tile"><b>외생적 사건</b>수요 D 실현 → 판매·재고·상환·부도 발생</div></div>
+<h3>역진귀납법 · Backward induction</h3><ol><li>유통업체가 주어진 계약과 수수료율 아래 기대이익을 최대화하는 주문량을 선택합니다.</li><li>제조업체는 유통업체의 반응을 예상해 환매 의무와 공동보증 부담을 비교하고 계약을 선택합니다.</li><li>보증기관은 후행자들의 반응을 예상해 보증 수수료율을 선택합니다.</li><li>각 단계의 최적반응이 서로 일치하는 Stackelberg equilibrium을 구합니다.</li></ol>
+<div class="eq"><b>설명용 최적반응 구조</b><br>\[q^*(g,C)\in\arg\max_q\Pi_D(q\mid g,C)\]<br>\[C^*(g)\in\arg\max_{C\in\{CBF,CCF,CCBF\}}\Pi_M(q^*(g,C),C)\]<br>\[g^*\in\arg\max_g\Pi_G(g,C^*(g),q^*(g,C^*(g)))\]</div>
+<p class="muted">위 식은 순차적 의사결정 구조를 보여주는 설명용 표기이며, 원문의 폐쇄형 이익함수나 균형식을 대체하지 않습니다.</p>
+<h3>계약이 보수 구조를 바꾸는 방식</h3><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #dce3eb;padding:8px">계약</th><th style="text-align:left;border-bottom:1px solid #dce3eb;padding:8px">위험분담</th></tr><tr><td style="padding:8px">CBF</td><td>보증 + 제조업체 환매</td></tr><tr><td style="padding:8px">CCF</td><td>제조업체·보증기관 공동보증</td></tr><tr><td style="padding:8px">CCBF</td><td>공동보증 + 환매 결합</td></tr></table>
+<p>환매는 유통업체의 재고 하방위험과 상환재원을 바꾸고, 공동보증은 제조업체와 보증기관의 부도손실 분담률을 바꿉니다. 이 변화가 주문량과 보증 수수료율을 다시 바꿉니다.</p>
+<div class="note"><b>핵심 메커니즘</b><br>계약 → 위험 배분 변화 → 유통업체의 주문 최적반응 변화 → 제조업체의 계약 선택 변화 → 보증기관의 수수료 최적반응 변화. 논문은 이 연쇄적 최적반응을 역진귀납법으로 풀어 계약별 균형과 Triple-win 조건을 비교합니다.</div>
+<div class="warn"><b>플레이어 구분:</b> 은행은 대출 제공자이지만, 핵심 전략적 의사결정자 세 명(보증기관·제조업체·유통업체)과 동일한 방식으로 전략을 선택하는 플레이어로 모델링되지는 않습니다.</div></section><h2>2. 세 금융전략의 차이</h2>
 <div class="eq"><b>CBF · Credit Buyback Financing</b><br>보증기관이 은행 대출을 보증하고, 제조업체는 판매되지 않은 재고를 약정 환매가격에 매입합니다. 파산 시 보증기관이 잔여 채무의 보증위험을 부담하며, 환매수입은 유통업체의 상환재원으로 작용합니다.</div>
 <div class="eq"><b>CCF · Credit Coguarantee Financing</b><br>제조업체와 보증기관이 공동보증합니다. 환매약정은 없으며, 파산 시 두 보증인이 약정된 공동보증 지분에 따라 잔여 채무손실을 분담합니다.</div>
 <div class="eq"><b>CCBF · Credit Coguarantee Buyback Financing</b><br>공동보증과 환매를 결합합니다. 제조업체가 미판매 재고를 환매하고, 파산 시 제조업체와 보증기관이 공동보증 지분에 따라 환매수입을 반영한 잔여 채무손실을 분담합니다.</div>

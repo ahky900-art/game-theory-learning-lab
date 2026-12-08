@@ -1,1 +1,322 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. From Debate to Equilibrium · ECON</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><style>body{margin:0;background:#f5f7fa;color:#202733;font:15px/1.7 system-ui,"Malgun Gothic",sans-serif}header{background:white;border-bottom:1px solid #dce3eb;padding:18px max(18px,calc((100vw - 1000px)/2))}main{max-width:1000px;margin:auto;padding:20px 18px 60px}.card{background:white;border:1px solid #dce3eb;border-radius:12px;padding:20px;margin:14px 0}.eq{background:#f7f9fc;border:1px solid #dce3eb;border-radius:9px;padding:14px;margin:12px 0;overflow:auto}.note{background:#edf3fb;padding:12px;border-left:4px solid #24549b;border-radius:7px}.warn{background:#fff4dd;padding:12px;border-radius:7px}.muted{color:#687586;font-size:13px}.btn{display:inline-block;padding:7px 11px;border:1px solid #dce3eb;border-radius:8px;text-decoration:none;color:#202733;margin-right:5px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{background:#f7f9fc;padding:10px;border-radius:8px}@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:14px}}</style></head><body><header><h1>5. From Debate to Equilibrium · ECON</h1><div class="muted">Yi et al. · ICML (2025)</div><p><a class="btn" href="./">← 11편 논문 목록</a><a class="btn" href="https://proceedings.mlr.press/v267/yi25c.html" target="_blank" rel="noopener">원문 ↗</a></p></header><main><div class="warn"><b>분석의 정확성 표시</b><br>논문 원문에서 확인된 수식은 식 번호와 함께 표시합니다. 표준 게임이론 정의나 이해를 위한 도식은 ‘설명용’이라고 구분합니다. 초록만으로 확인할 수 없는 원문 수식은 만들어 넣지 않았습니다.</div><section class="card"><h2>1. 연구 문제</h2><p>다중 LLM이 서로 토론하는 방식은 계산비용이 크고 수렴 보장이 약할 수 있습니다. ECON은 각 에이전트가 다른 에이전트의 전략에 대한 확률적 믿음을 바탕으로 기대보수를 최대화하도록 불완전정보 게임으로 재구성합니다.</p><h2>2. Bayesian game 구조</h2><div class="eq">\[\underbrace{\mathcal G}_{\text{베이지안 게임}}=(\underbrace{N}_{\text{에이전트}},\underbrace{(A_i)}_{\text{행동집합}},\underbrace{(T_i)}_{\text{유형}},\underbrace{p(t)}_{\text{유형의 사전분포}},\underbrace{(u_i)}_{\text{보수함수}})\]</div><p class="muted">위 표기는 베이지안 게임의 표준적 구조를 설명하기 위한 정리이며, 논문 고유 표기와 동일하다고 주장하지 않습니다.</p><h2>3. Bayesian best response</h2><div class="eq">\[\underbrace{s_i^*(t_i)}_{\text{유형 }t_i\text{의 최적 전략}}\in\arg\max_{a_i\in A_i}\underbrace{\mathbb E_{t_{-i},s_{-i}\mid t_i}}_{\text{타 에이전트 유형·전략에 대한 믿음}}\left[\underbrace{u_i(a_i,s_{-i};t_i,t_{-i})}_{\text{실현 보수}}\right].\]</div><p>핵심은 상대방 행동을 확정적으로 안다고 가정하지 않고, 믿음에 따라 기대보수를 계산한다는 점입니다.</p><h2>4. ECON의 구조와 결과</h2><p>각 LLM은 다른 에이전트와 매번 메시지를 주고받는 대신 믿음에 조건부인 응답을 독립적으로 선택하고, 계층적 강화학습 구조가 최종 출력을 통합합니다. 논문은 regret bound를 분석하고 6개 벤치마크에서 기존 다중 LLM 접근보다 평균 11.2% 향상을 보고합니다.</p><div class="note">BNE는 ‘모든 에이전트가 자신의 믿음 아래 최적 반응을 선택하는 전략 프로필’입니다. 믿음이 정확한지, 학습 과정에서 그 믿음이 어떻게 형성되는지는 별도 검증 대상입니다.</div><h2>5. 원문 대조</h2><p>정확한 regret bound와 ECON의 계층적 RL 업데이트 식은 논문 PDF의 본문·부록 수식을 추가 대조한 뒤 수록해야 합니다. 위 best-response 식은 표준 BNE 설명식으로 구분했습니다.</p></section><section class="card"><h2>원문 및 참고</h2><p>From Debate to Equilibrium · ECON</p><a href="https://proceedings.mlr.press/v267/yi25c.html" target="_blank" rel="noopener">https://proceedings.mlr.press/v267/yi25c.html</a></section></main><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script><script>(function(){function renderAllMath(){if(typeof renderMathInElement!=="function")return;renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,strict:"ignore",ignoredTags:["script","noscript","style","textarea","pre","code"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderAllMath);else renderAllMath();})();</script></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. From Debate to Equilibrium · ECON</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{--bg:#f5f7fa;--fg:#202733;--muted:#687586;--card:#fff;--line:#dce3eb;--blue:#24549b;--soft:#edf3fb;--amber:#fff4dd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 system-ui,"Malgun Gothic",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(18px,calc((100vw - 1050px)/2))}
+main{max-width:1050px;margin:auto;padding:20px 18px 60px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:14px 0}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:20px;margin:24px 0 10px}h3{font-size:16px;margin:17px 0 7px}
+.muted{color:var(--muted);font-size:13px}.btn{display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);margin:10px 5px 0 0}
+.eq{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-x:auto}
+.note{background:var(--soft);padding:13px;border-left:4px solid var(--blue);border-radius:7px;margin:12px 0}
+.warn{background:var(--amber);padding:13px;border-radius:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#f7f9fc;border:1px solid var(--line);padding:12px;border-radius:9px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#f7f9fc}
+ol,ul{padding-left:23px}li{margin:5px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:14px}h1{font-size:21px}table{font-size:13px}}
+</style></head><body>
+<header><h1>5. From Debate to Equilibrium · ECON</h1><div class="muted">Xie Yi, Zhanke Zhou, Chentao Cao, Qiyu Niu, Tongliang Liu & Bo Han · ICML 2025 · PMLR 267:72277–72316</div>
+<a class="btn" href="./">← 11편 논문 목록</a><a class="btn" href="https://proceedings.mlr.press/v267/yi25c.html" target="_blank" rel="noopener">원문 ↗</a><a class="btn" href="https://github.com/tmlr-group/ECON" target="_blank" rel="noopener">코드 ↗</a></header>
+<main>
+<div class="warn"><b>읽는 방법 · 원문과 설명의 구분</b><br>이 페이지의 DEC-POMDP, BNE, belief network, TD loss, reward 및 regret 식은 논문 본문·부록의 정의를 기준으로 정리했습니다. underbrace와 해설은 학습용 설명입니다. BNE는 이론적 균형 개념이며, 실제 학습 시스템이 그 균형에 도달했는지는 모델 가정·학습 절차·실험 결과를 따로 확인해야 합니다.</div>
+
+<section class="card">
+<h2>1. 연구 문제 — 왜 토론형 Multi-Agent LLM을 바꾸려는가?</h2>
+<p>Multi-Agent Debate(MAD)는 여러 LLM이 답변을 주고받으며 서로의 오류를 지적하고 최종 답을 만드는 방식입니다. 그러나 에이전트 수와 토론 라운드가 늘수록 메시지 토큰과 추론 비용이 증가하고, 대화가 길어지면 context window 부담도 커집니다. 또한 명확한 조정 규칙이 없으면 토론이 반드시 더 나은 답으로 수렴한다고 보장하기 어렵습니다.</p>
+<div class="note"><b>핵심 연구 질문</b><br>“각 LLM이 다른 LLM의 출력을 매번 직접 주고받지 않고도, 상대의 행동에 대한 확률적 믿음(belief)을 바탕으로 최적 반응을 선택하게 만들면, 더 적은 통신 비용으로 안정적인 협업을 구현할 수 있는가?”</div>
+<table><thead><tr><th>기존 MAD</th><th>ECON</th></tr></thead><tbody>
+<tr><td>에이전트가 답변·반론을 반복적으로 직접 교환</td><td>각 에이전트가 상대 행동에 대한 belief를 내부적으로 유지·갱신</td></tr>
+<tr><td>메시지 라운드가 늘면 토큰·비용 증가</td><td>belief 기반 조정으로 직접 메시지 교환을 줄임</td></tr>
+<tr><td>합의 규칙과 수렴 특성이 불명확할 수 있음</td><td>BNE를 협업 전략의 이론적 기준으로 설정</td></tr>
+</tbody></table>
+</section>
+
+<section class="card">
+<h2>2. 게임 구조 — 플레이어·유형·행동·정보</h2>
+<div class="grid">
+<div class="tile"><b>Players</b><br>\(N\)개의 Execution LLM과 Coordinator LLM. 논문은 \(N\)에 Coordinator를 포함한다고 설명합니다.</div>
+<div class="tile"><b>Types</b><br>각 에이전트의 로컬 이력 \(\theta_i=\tau_i^t\). 이전 행동과 관측이 에이전트별 정보 차이를 만듭니다.</div>
+<div class="tile"><b>Actions</b><br>프롬프트 제어 임베딩 \(e_i=[T_i,p_i]\). Temperature와 repetition penalty를 조정합니다.</div>
+<div class="tile"><b>Information</b><br>에이전트는 다른 에이전트의 출력을 직접 볼 수 없고, 자신의 관측·이력으로 상대 행동에 대한 belief를 형성합니다.</div>
+</div>
+<p><b>보수(Utility):</b> 과제 성능, 최종 답변과의 정렬, 다른 에이전트에 대한 협력 기여를 반영하는 보상으로 구성합니다. 즉, 이 논문은 전형적인 “상대방을 이겨야 하는” zero-sum 게임이 아니라, 여러 에이전트가 공동의 답변 품질을 높이는 조정 게임에 가깝습니다.</p>
+</section>
+
+<section class="card">
+<h2>3. 수식 ① — DEC-POMDP: 부분 관찰 환경을 게임으로 표현</h2>
+<p><b>왜 필요한가?</b> 각 LLM이 다른 에이전트의 내부 상태나 출력을 모두 볼 수 없기 때문입니다. 완전정보 게임으로 가정하면 각자 알고 있는 정보가 다르다는 핵심 문제가 사라집니다.</p>
+<div class="eq">\[
+\underbrace{\mathcal D}_{\text{DEC-POMDP}}
+=
+\left\langle
+\underbrace{N}_{\text{에이전트 집합}},
+\underbrace{\mathcal S}_{\text{공유 상태}},
+\underbrace{\mathcal A}_{\text{공동 행동}},
+\underbrace{\mathcal O}_{\text{관측}},
+\underbrace{P}_{\text{상태 전이}},
+\underbrace{\Omega}_{\text{관측 함수}},
+\underbrace{\mathcal R}_{\text{보상}},
+\underbrace{\gamma}_{\text{할인율}}
+\right\rangle
+\]</div>
+<table><tbody>
+<tr><th>\(N\)</th><td>에이전트 집합. Execution LLM들과 Coordinator가 포함됩니다.</td></tr>
+<tr><th>\(\mathcal S\)</th><td>사용자 질문과 대화 문맥 등을 포함하는 환경 상태</td></tr>
+<tr><th>\(\mathcal A=\mathcal A_1\times\cdots\times\mathcal A_N\)</th><td>모든 에이전트의 행동을 합친 공동 행동 공간</td></tr>
+<tr><th>\(\mathcal O\), \(\Omega\)</th><td>각 에이전트가 실제로 관측하는 정보와 관측 생성 규칙</td></tr>
+<tr><th>\(P\)</th><td>공동 행동 이후 환경 상태가 바뀌는 확률적 전이</td></tr>
+<tr><th>\(\mathcal R\)</th><td>각 에이전트가 받는 보상 함수</td></tr>
+<tr><th>\(\gamma\)</th><td>미래 보상의 할인율</td></tr>
+</tbody></table>
+<p>에이전트 \(i\)는 다른 에이전트의 행동을 완전히 관찰하지 못하므로, 자신의 이력 \(\tau_i^t\)와 현재 관측 \(o_i^t\)를 바탕으로 belief를 계산합니다.</p>
+<div class="eq">\[
+\underbrace{\theta_i}_{\text{에이전트 }i\text{의 유형}}
+=
+\underbrace{\tau_i^t}_{\text{그 에이전트의 로컬 행동·관측 이력}}
+\]</div>
+<p>논문은 이 로컬 이력을 유형(type)으로 취급해, 다른 에이전트 유형에 대한 확률적 믿음을 구성합니다.</p>
+</section>
+
+<section class="card">
+<h2>4. 수식 ② — Bayesian Nash Equilibrium (BNE)</h2>
+<p><b>왜 필요한가?</b> 각 LLM은 상대의 실제 전략을 알지 못합니다. 따라서 “상대가 어떤 행동을 할 것이라고 믿는가”를 반영해 자신의 전략을 선택해야 합니다. 이 상호 최적 반응이 동시에 성립하는 상태를 BNE라고 합니다.</p>
+<div class="eq">\[
+\begin{aligned}
+&\underbrace{\mathbb E_{\theta_{-i}}\left[
+U_i\left(
+\pi_i^*(\theta_i),
+\pi_{-i}^*(\theta_{-i}),
+\theta_i,\theta_{-i}
+\right)\right]}_{\text{균형 전략을 선택했을 때의 기대 효용}}\\
+&\qquad\ge
+\underbrace{\mathbb E_{\theta_{-i}}\left[
+U_i\left(
+\pi_i'(\theta_i),
+\pi_{-i}^*(\theta_{-i}),
+\theta_i,\theta_{-i}
+\right)\right]}_{\text{다른 전략으로 일방적으로 바꿨을 때의 기대 효용}},
+\quad \forall \pi_i'
+\end{aligned}
+\]</div>
+<ul>
+<li>\(\theta_i\): 나의 유형, 즉 나만 가진 관측·행동 이력</li>
+<li>\(\theta_{-i}\): 나를 제외한 다른 에이전트들의 유형</li>
+<li>\(\pi_i^*(\theta_i)\): 내 유형에서 선택하는 균형 전략</li>
+<li>\(\pi_{-i}^*(\theta_{-i})\): 다른 에이전트들의 균형 전략</li>
+<li>\(\mathbb E_{\theta_{-i}}\): 상대 유형을 확실히 알 수 없으므로 belief에 따라 평균을 계산</li>
+<li>\(U_i\): 에이전트 \(i\)의 누적 기대 효용</li>
+</ul>
+<div class="eq">\[
+\underbrace{U_i}_{\text{에이전트 }i\text{의 누적 효용}}
+=
+\mathbb E\left[
+\sum_{t=0}^{\infty}
+\underbrace{\gamma^t}_{\text{미래 보상 할인}}
+\underbrace{r_i^t}_{\text{시점 }t\text{의 보상}}
+\right]
+\]</div>
+<div class="note"><b>쉽게 말하면</b><br>각 LLM은 “다른 LLM들이 지금과 같은 전략을 계속 쓴다고 가정할 때, 내가 혼자 다른 전략으로 바꿔도 더 좋아지지 않는 선택”을 합니다. 모든 LLM에게 이 조건이 동시에 성립하면 BNE입니다.</div>
+<p><b>중요한 구분:</b> BNE는 모든 에이전트가 같은 답을 말한다는 뜻이 아닙니다. 각자의 정보와 믿음이 다르더라도, 각자 자신의 믿음 아래 최적 반응을 선택하는 전략 조합이라는 뜻입니다.</p>
+</section>
+
+<section class="card">
+<h2>5. 수식 ③ — Belief Network: 믿음을 실제 행동으로 바꾸기</h2>
+<p><b>왜 필요한가?</b> BNE는 이론적 조건입니다. 실제 LLM 시스템에서는 각 에이전트가 가진 이력과 관측을 수치적 belief로 바꾸고, 이를 행동 선택으로 연결하는 장치가 필요합니다.</p>
+<div class="eq">\[
+\underbrace{b_i^t}_{\text{에이전트 }i\text{의 belief state}}
+=
+\underbrace{B_i(\tau_i^t,o_i^t;\theta_i^B)}_{\text{로컬 이력·관측을 요약하는 belief network}}
+\]</div>
+<p>Belief Network는 두 가지 핵심 출력을 만듭니다. 첫째, LLM의 생성 방식을 제어하는 prompt embedding \(e_i\), 둘째, 현재 belief에서 얻을 것으로 예상되는 보상을 추정하는 local Q-value입니다.</p>
+<div class="eq">\[
+\underbrace{e_i}_{\text{행동을 제어하는 prompt embedding}}
+=
+[\underbrace{T_i}_{\text{sampling temperature}},
+\underbrace{p_i}_{\text{repetition penalty}}]
+\]</div>
+<div class="eq">\[
+\underbrace{T_i}_{\text{temperature}}
+=
+T_{\min}+(T_{\max}-T_{\min})
+\underbrace{\sigma(W_Tb_i+b_T)}_{\text{belief를 0~1 범위로 변환}}
+\]
+\[
+\underbrace{p_i}_{\text{repetition penalty}}
+=
+p_{\min}+(p_{\max}-p_{\min})
+\underbrace{\sigma(W_pb_i+b_p)}_{\text{belief를 0~1 범위로 변환}}
+\]</div>
+<p>\(\sigma\)는 sigmoid 함수입니다. \(W_T,W_p\)와 \(b_T,b_p\)는 학습되는 가중치와 편향입니다. 따라서 에이전트가 가진 belief가 달라지면 응답의 다양성(temperature)과 반복 억제 정도(repetition penalty)가 달라집니다.</p>
+<div class="warn"><b>행동의 의미를 정확히 이해하기</b><br>논문 모델에서 게임이론적 action은 일반적인 “문장 하나”가 아니라 prompt-control embedding \([T_i,p_i]\)입니다. 이 값이 LLM의 답변 생성 방식을 조정합니다. 실제 답변 텍스트는 그 제어를 받은 Execution LLM이 생성합니다.</div>
+</section>
+
+<section class="card">
+<h2>6. 수식 ④ — Q-learning / TD Loss: 믿음과 행동을 어떻게 학습하는가?</h2>
+<p>Belief Network는 현재 belief와 prompt embedding이 얼마나 좋은 결과를 가져오는지 Q-value로 추정합니다. 예측한 값과 실제 보상에 기반한 다음 시점의 추정값 차이를 줄이는 TD loss를 사용합니다.</p>
+<div class="eq">\[
+\underbrace{L_i^{TD}}_{\text{에이전트 }i\text{의 TD 오차 제곱}}
+=
+\mathbb E_{\mathcal D}
+\left[
+\left(
+\underbrace{r_i^t}_{\text{실제 보상}}
++
+\underbrace{\gamma\max_{e_i^{t+1}}Q_i^{t+1}(\tau_i^{t+1},e_i^{t+1};\phi_i')}
+_{\text{다음 상태에서 가능한 최대 미래 가치}}
+-
+\underbrace{Q_i^t(\tau_i^t,e_i^t;\phi_i)}_{\text{현재 Q 예측}}
+\right)^2
+\right]
+\]</div>
+<ul>
+<li>\(Q_i^t\): 현재 belief와 행동이 가져올 누적 보상 예측</li>
+<li>\(r_i^t\): 실제 관측된 즉시 보상</li>
+<li>\(\max Q_i^{t+1}\): 다음 시점에 선택할 수 있는 행동 중 가장 높은 가치</li>
+<li>\(\phi_i,\phi_i'\): 현재 Q-network와 target network의 파라미터</li>
+</ul>
+<p><b>직관:</b> 현재 예측한 가치가 “실제 받은 보상 + 다음 단계의 예상 가치”와 다르면 오차가 발생합니다. TD loss를 줄이면 belief network가 더 나은 행동 가치를 추정하도록 학습됩니다.</p>
+</section>
+
+<section class="card">
+<h2>7. 수식 ⑤ — Reward Design: 무엇을 잘했다고 평가하는가?</h2>
+<p>ECON은 단순히 답변이 맞는지만 보지 않고, 과제 성능과 최종 답변과의 정렬, 다른 에이전트에 대한 기여를 함께 반영합니다.</p>
+<div class="eq">\[
+\underbrace{r_i}_{\text{에이전트 }i\text{의 총 보상}}
+=
+\underbrace{\alpha_1r_i^{AL}}_{\text{정렬·일관성 보상}}
++
+\underbrace{\alpha_2r_i^{TS}}_{\text{과제별 성능 보상}}
++
+\underbrace{\alpha_3r_i^{CC}}_{\text{협력 기여 보상}}
+\]
+\[
+\underbrace{\alpha_1+\alpha_2+\alpha_3}_{\text{보상 가중치의 합}}=1
+\]</div>
+<table><thead><tr><th>보상 요소</th><th>의미</th><th>무엇을 유도하는가?</th></tr></thead><tbody>
+<tr><td>\(r_i^{AL}\)</td><td>Coordinator의 최종 답변과 에이전트 출력의 정렬 정도</td><td>전체 결과와 모순되지 않는 응답</td></tr>
+<tr><td>\(r_i^{TS}\)</td><td>해당 과제의 정답성·수행 품질</td><td>개별 과제 자체를 잘 해결하는 행동</td></tr>
+<tr><td>\(r_i^{CC}\)</td><td>다른 에이전트들의 출력과 비교한 협력적 기여</td><td>중복 답변보다 전체 결과에 보탬이 되는 응답</td></tr>
+</tbody></table>
+<p>가중치 \(\alpha_k\)는 고정된 상수가 아니라, 논문에서는 실제 보상과 예상 보상의 차이를 줄이는 방향으로 조정합니다.</p>
+<div class="eq">\[
+\underbrace{L_{dr}}_{\text{보상 예측 오차}}
+=
+\sum_{i=1}^{N}
+\left(
+\underbrace{r_i^{actual}}_{\text{실제 보상}}
+-
+\underbrace{r_i^{expected}}_{\text{예상 보상}}
+\right)^2,
+\qquad
+\alpha_k\leftarrow
+\alpha_k-\eta_\alpha\frac{\partial L_{dr}}{\partial\alpha_k}
+\]</div>
+</section>
+
+<section class="card">
+<h2>8. 수식 ⑥ — Belief Encoder와 Centralized Mixing</h2>
+<p><b>왜 필요한가?</b> 각 에이전트가 자기 belief만 독립적으로 최적화하면 그룹 전체의 답변이 서로 어긋날 수 있습니다. ECON은 개별 belief들을 하나의 그룹 표현으로 통합하고, 개별 Q-value와 전체 Q-value를 함께 학습합니다.</p>
+<div class="eq">\[
+\underbrace{E}_{\text{그룹 수준 belief 표현}}
+=
+\underbrace{f_e(\{b_i\}_{i=1}^{N};\theta_e)}_{\text{모든 에이전트 belief를 통합하는 encoder}}
+\]</div>
+<p>논문은 multi-head attention을 사용해 에이전트 사이의 의존관계를 반영합니다. 즉, 특정 에이전트의 belief가 다른 에이전트의 전략과 어떤 관계인지 그룹 차원에서 요약합니다.</p>
+<div class="eq">\[
+\underbrace{L_{mix}}_{\text{중앙 mixing network의 학습 손실}}
+=
+\underbrace{L_{TD}^{tot}}_{\text{전체 보상에 대한 TD loss}}
++
+\underbrace{L_{SD}}_{\text{Coordinator 출력과의 정렬 손실}}
++
+\lambda_m
+\underbrace{\sum_{i=1}^{N}\|Q_i^t-Q_{tot}^t\|^2}_{\text{개별 Q와 전체 Q의 일관성}}
+\]</div>
+<p>중앙 mixing network는 개별 에이전트의 prompt embedding과 그룹 belief를 통합해 \(Q_{tot}\)를 추정합니다. 이 과정에서 로컬 의사결정이 전체 답변 품질과 일치하도록 조정합니다.</p>
+</section>
+
+<section class="card">
+<h2>9. ECON의 실제 진행 순서</h2>
+<ol>
+<li><b>Coordinator:</b> 사용자 질문을 읽고 각 Execution LLM에 전략과 출력 형식을 전달합니다.</li>
+<li><b>Local observation:</b> 각 Execution LLM은 자신의 로컬 이력과 관측을 사용합니다.</li>
+<li><b>Belief update:</b> Belief Network가 상대 에이전트의 행동에 대한 belief state를 계산합니다.</li>
+<li><b>Action selection:</b> belief에 따라 \(T_i,p_i\)를 선택하고 해당 설정으로 답변을 생성합니다.</li>
+<li><b>Reward:</b> 과제 성능, 정렬, 협력 기여를 평가합니다.</li>
+<li><b>Centralized coordination:</b> Belief Encoder와 Mixing Network가 로컬 정보를 그룹 차원으로 결합합니다.</li>
+<li><b>Final output:</b> Coordinator가 여러 결과를 통합해 최종 답변을 생성합니다.</li>
+<li><b>Optimization:</b> TD loss와 mixing loss를 이용해 belief network 및 mixing network를 업데이트합니다.</li>
+</ol>
+<div class="note"><b>두 단계의 의미</b><br>Inference 단계에서는 질문에 답할 결과를 생성하고, Optimization 단계에서는 그 결과와 보상 신호를 사용해 belief·Q-value·조정 모듈을 학습합니다.</div>
+</section>
+
+<section class="card">
+<h2>10. 주요 결과 — 균형 관점의 이론과 실험</h2>
+<h3>이론 결과</h3>
+<div class="eq">\[
+\underbrace{R(T)}_{\text{전체 누적 Bayesian regret}}
+=
+\sum_{i=1}^{N}
+\underbrace{R_i(T)}_{\text{에이전트 }i\text{의 누적 후회}}
+\]</div>
+<p>논문은 여러 정규성 가정 아래 ECON의 regret가 다음과 같은 sublinear bound를 갖는다고 제시합니다.</p>
+<div class="eq">\[
+\underbrace{R(T)}_{\text{누적 regret}}
+=
+O\left(
+\underbrace{\frac{N\sqrt T}{1-\gamma}}_{\text{에이전트 수·학습 기간·할인율에 따른 상한}}
+\right)
+\]</div>
+<p>논문은 이를 equilibrium 보장이 없는 비교 대상의 선형 regret \(O(\delta_{\max}T/(1-\gamma))\)와 대조합니다. \(T\)가 커질 때 \(\sqrt T\)의 증가율은 \(T\)보다 느리므로, 가정이 성립한다면 시간이 지날수록 후회 증가를 억제할 수 있다는 의미입니다.</p>
+<h3>실험 결과</h3>
+<table><thead><tr><th>지표</th><th>논문 보고치</th><th>해석</th></tr></thead><tbody>
+<tr><td>기존 Multi-Agent 방법 대비</td><td><b>평균 +11.2%</b></td><td>6개 벤치마크에서 성능 개선 보고</td></tr>
+<tr><td>단일 에이전트 기준 대비</td><td>평균 +10.9%</td><td>다중 에이전트 조정의 효과</td></tr>
+<tr><td>3-round MAD 대비 토큰 사용량</td><td><b>평균 −21.4%</b></td><td>직접 메시지 교환 감소에 따른 비용 절감</td></tr>
+<tr><td>Execution LLM 수 3→9</td><td>추가 +18.1%</td><td>에이전트 수 확장 실험에서의 성능 변화</td></tr>
+</tbody></table>
+</section>
+
+<section class="card">
+<h2>11. 비판적 검토 — BNE를 실제로 달성했다고 볼 수 있는가?</h2>
+<table><thead><tr><th>강점</th><th>검토해야 할 한계</th></tr></thead><tbody>
+<tr><td>부분 관찰과 belief를 명시해 에이전트 간 정보 차이를 모델링</td><td>belief가 실제 상대 전략을 얼마나 정확히 추정하는지 별도 검증 필요</td></tr>
+<tr><td>직접 토론 메시지를 줄여 통신 토큰과 계산 비용을 절감</td><td>Coordinator와 중앙 mixing network 자체가 병목이 될 가능성</td></tr>
+<tr><td>BNE 존재 및 regret bound를 이론적으로 제시</td><td>존재 정리는 전략 공간의 compactness·convexity, 보수의 연속성·준오목성 등 가정에 의존</td></tr>
+<tr><td>개별 보상과 그룹 보상을 함께 고려</td><td>보상 가중치 설계가 결과의 정렬 방향을 좌우할 수 있음</td></tr>
+</tbody></table>
+<div class="warn"><b>중요한 비판적 구분</b><br>BNE 존재 정리와 실제 알고리즘의 수렴은 같은 주장이 아닙니다. “균형이 존재한다”는 수학적 결과만으로 “학습 알고리즘이 언제나 그 균형에 도달한다”고 결론 내릴 수 없습니다. 논문의 regret bound도 제시된 정규성·학습 가정 아래에서 해석해야 합니다.</div>
+<p>또한 논문이 말하는 BNE는 각 에이전트의 믿음 아래 최적 반응이 성립하는 전략 조합입니다. Coordinator가 최종 답변을 통합한다는 사실만으로 그 답이 객관적으로 참이거나 모든 에이전트의 의견이 완전히 일치한다고 볼 수는 없습니다.</p>
+</section>
+
+<section class="card">
+<h2>12. 비즈니스 응용 및 프로젝트 연결</h2>
+<div class="grid">
+<div class="tile"><b>구매·공급업체 평가</b><br>각 에이전트가 원가·품질·납기·리스크 등 서로 다른 정보를 보유하고, 상대의 판단을 추정해 조달 대안을 조정</div>
+<div class="tile"><b>생산·품질 의사결정</b><br>생산·설비·품질 에이전트가 제한된 관측으로 판단하고, 중앙 조정자가 전체 생산성과 품질 목표에 맞춰 통합</div>
+<div class="tile"><b>영업·마케팅</b><br>시장·고객·경쟁사 분석 에이전트의 결과를 belief 기반으로 조정해 중복 분석과 상충된 권고를 줄임</div>
+<div class="tile"><b>공급망 위험관리</b><br>구매·물류·생산·재무 부서의 정보 비대칭을 모델링하고, 각 부서의 최적 판단과 전체 기업의 목표를 조정</div>
+</div>
+<p><b>우리 팀 프로젝트에 연결할 질문:</b> “구매·생산·품질처럼 서로 다른 정보를 가진 의사결정 에이전트들이 상대의 행동을 완전히 관찰하지 못할 때, belief 기반 조정이 단순한 메시지 교환보다 비용과 의사결정 품질을 개선하는가?”</p>
+</section>
+
+<section class="card">
+<h2>13. 핵심 용어 정리</h2>
+<table><tbody>
+<tr><th>DEC-POMDP</th><td>여러 의사결정자가 부분 관찰 환경에서 행동하는 분산형 순차 의사결정 모델</td></tr>
+<tr><th>Type</th><td>에이전트가 가진 사적 정보 또는 로컬 이력</td></tr>
+<tr><th>Belief</th><td>직접 알 수 없는 다른 에이전트의 유형·전략에 대한 확률적 믿음</td></tr>
+<tr><th>BNE</th><td>각 에이전트가 자신의 유형과 믿음 아래 최적 반응을 선택하는 전략 조합</td></tr>
+<tr><th>Q-value</th><td>현재 상태·belief에서 특정 행동을 선택했을 때 기대되는 누적 보상</td></tr>
+<tr><th>TD loss</th><td>현재 Q 예측과 실제 보상+미래 Q 예측의 차이를 줄이는 학습 손실</td></tr>
+<tr><th>Bayesian regret</th><td>학습 중 선택한 정책이 균형 또는 최적 정책 대비 얼마나 손해를 보았는지 누적한 값</td></tr>
+</tbody></table>
+</section>
+
+<section class="card"><h2>원문 및 참고</h2><p>Xie Yi, Zhanke Zhou, Chentao Cao, Qiyu Niu, Tongliang Liu & Bo Han (2025), <i>From Debate to Equilibrium: Belief-Driven Multi-Agent LLM Reasoning via Bayesian Nash Equilibrium</i>, Proceedings of the 42nd International Conference on Machine Learning, PMLR 267:72277–72316.</p><a href="https://proceedings.mlr.press/v267/yi25c.html" target="_blank" rel="noopener">PMLR 원문</a> · <a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/yi25c/yi25c.pdf" target="_blank" rel="noopener">PDF</a> · <a href="https://github.com/tmlr-group/ECON" target="_blank" rel="noopener">공식 코드 저장소</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>(function(){function renderAllMath(){if(typeof renderMathInElement!=="function")return;renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,strict:"ignore",ignoredTags:["script","noscript","style","textarea","pre","code"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderAllMath);else renderAllMath();})();</script>
+</body></html>

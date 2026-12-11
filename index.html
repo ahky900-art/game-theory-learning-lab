@@ -29,11 +29,45 @@ aside{position:sticky;top:82px;background:var(--card);border:1px solid var(--bd)
 .doc .katex{font-size:1.06em}
 .doc p:has(>.katex-display){overflow-x:auto}
 @media(max-width:600px){.panel,.doc{padding:15px}.formula-panel{padding:10px}.doc .katex{font-size:1em}}
+
+/* HW3 contextual AI tutor */
+.hw3-ai-sidebar{position:fixed;z-index:40;right:14px;top:14px;bottom:14px;width:350px;background:#fff;border:1px solid #d5dfeb;border-radius:16px;box-shadow:0 12px 36px #142b451c;display:flex;flex-direction:column;overflow:hidden;color:#182435}
+.hw3-ai-head{padding:15px 16px;background:linear-gradient(125deg,#10283f,#1d4568);color:#fff}
+.hw3-ai-head strong{font-size:16px}.hw3-ai-head small{display:block;color:#d6e5f2;margin-top:3px}
+.hw3-ai-status{font-size:11px;color:#c9f5df;margin-top:8px}
+.hw3-ai-target{padding:10px 12px;border-bottom:1px solid #e1e7ef;background:#f7f9fc}
+.hw3-ai-target label{display:block;font-size:11px;font-weight:700;color:#52677e;margin-bottom:5px}
+.hw3-ai-target select{width:100%;padding:8px;border:1px solid #d4deea;border-radius:8px;background:#fff;color:#24384e;font:13px inherit}
+.hw3-ai-prompts{display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;border-bottom:1px solid #edf0f4}
+.hw3-ai-prompts button{border:1px solid #dce5ef;background:#f6f9fc;color:#29435e;padding:6px 8px;border-radius:8px;font:11px inherit;cursor:pointer}
+.hw3-ai-chat{flex:1;overflow:auto;padding:11px;display:flex;flex-direction:column;gap:9px;background:#fbfcfe}
+.hw3-ai-msg{max-width:97%;padding:10px 11px;border-radius:11px;font-size:12.5px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+.hw3-ai-msg.bot{align-self:flex-start;background:#eef4fa;border:1px solid #dce7f2;color:#21384f}
+.hw3-ai-msg.user{align-self:flex-end;background:#245b8b;color:#fff}
+.hw3-ai-msg .cite{display:block;margin-top:7px;padding-top:6px;border-top:1px solid #d5e1ed;color:#456987;font-size:11px}
+.hw3-ai-input{padding:11px;border-top:1px solid #e1e7ef;background:#fff}
+.hw3-ai-input textarea{width:100%;resize:vertical;min-height:68px;max-height:150px;border:1px solid #d4deea;border-radius:10px;padding:9px;font:13px/1.5 system-ui,sans-serif;color:#182435}
+.hw3-ai-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.hw3-ai-actions small{font-size:10px;color:#77869a}
+.hw3-ai-send{border:0;border-radius:9px;background:#1e5687;color:#fff;padding:8px 13px;font-weight:700;cursor:pointer}
+.hw3-ai-send:disabled{opacity:.5;cursor:wait}
+.hw3-ai-toggle{display:none;position:fixed;z-index:41;right:12px;bottom:12px;border:0;border-radius:30px;background:#173d60;color:#fff;padding:11px 15px;box-shadow:0 5px 20px #0002}
+.hw3-ai-close{float:right;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:7px;padding:3px 7px;cursor:pointer}
+@media(min-width:1100px){body.hw3-ai-visible #app{margin-left:max(20px,calc((100vw - 1280px - 380px)/2));margin-right:370px;max-width:1280px}}
+@media(max-width:1099px){.hw3-ai-sidebar{width:min(360px,calc(100vw - 24px));right:12px;top:12px;bottom:68px;transform:translateX(calc(100% + 20px));transition:transform .2s ease}.hw3-ai-sidebar.open{transform:translateX(0)}.hw3-ai-toggle{display:block}}
+
 </style></head>
 <body>
 <header><h1>IMEN582 · Game Theory Exam Lab</h1><nav>
 <button class="active" data-tab="learn">문제별 학습</button><a class="nav-link" href="./s2d2/">드론 방어 · S2D2</a><a class="nav-link" href="./papers/">논문 11편 분석</a>
 </nav></header><main id="app"></main>
+<aside class="hw3-ai-sidebar" id="hw3AiSidebar" aria-label="HW3 문제별 AI 질문 도우미">
+ <div class="hw3-ai-head"><button class="hw3-ai-close" id="hw3AiClose" type="button">닫기</button><strong>✦ HW3 문제별 AI 튜터</strong><small>현재 선택한 문제·소문항의 원문과 풀이를 근거로 답변</small><div class="hw3-ai-status" id="hw3AiStatus">AI 서버 설정 확인 중</div></div>
+ <div class="hw3-ai-target"><label for="hw3AiTarget">질문할 항목</label><select id="hw3AiTarget"></select></div>
+ <div class="hw3-ai-prompts"><button type="button" data-ai-prompt="이 수식이 왜 이렇게 세워지는지, 각 항의 의미부터 설명해줘.">수식의 의미</button><button type="button" data-ai-prompt="생략된 대수 계산을 한 줄도 건너뛰지 말고 전개해줘.">중간 계산</button><button type="button" data-ai-prompt="이 단계에서 왜 FOC 또는 SOC를 적용하는지 설명해줘.">FOC / SOC</button><button type="button" data-ai-prompt="수학적 결과의 경제학적 직관을 예시와 함께 설명해줘.">경제적 직관</button></div>
+ <div class="hw3-ai-chat" id="hw3AiChat" aria-live="polite"></div>
+ <form class="hw3-ai-input" id="hw3AiForm"><textarea id="hw3AiQuestion" placeholder="예: Q1(b)에서 Then 이전에 생략된 계산을 설명해줘." aria-label="HW3 AI 질문 입력"></textarea><div class="hw3-ai-actions"><small>Enter 전송 · Shift+Enter 줄바꿈</small><button class="hw3-ai-send" id="hw3AiSend" type="submit">질문하기 ↑</button></div></form>
+</aside><button class="hw3-ai-toggle" id="hw3AiOpen" type="button">✦ HW3 AI 질문</button>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>

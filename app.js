@@ -29,14 +29,14 @@ E[\pi_2]=\underbrace{[p\alpha_H+(1-p)\alpha_L]x_2}_{\text{expected revenue}}
 -\underbrace{x_2^2}_{\text{own cost}}
 -\underbrace{x_2[px_1^H+(1-p)x_1^L]}_{\text{interaction with expected }x_1}
 Step 4 — Define the belief-weighted average
-\bar\alpha=\underbrace{p\alpha_H+(1-p)\alpha_L}_{\text{prior-weighted average of }\alpha_H,\alpha_L}
-\frac{\partial E[\pi_2]}{\partial x_2}=\bar\alpha-2x_2-\underbrace{E[x_1]}_{\text{expected investment of Partner 1}}=0
+\\bar\\alpha=\\underbrace{p\\alpha_H+(1-p)\\alpha_L}_{\\text{prior-weighted average of }\\alpha_H,\\alpha_L}
+\\frac{\\partial E[\\pi_2]}{\\partial x_2}=\\bar\\alpha-2x_2-\\underbrace{E[x_1]}_{\\text{expected investment of Partner 1}}=0
 Step 5 — Substitute both type-contingent responses
-E[x_1]=p\frac{\alpha_H-x_2}{2}+(1-p)\frac{\alpha_L-x_2}{2}
-=\frac{\underbrace{p\alpha_H+(1-p)\alpha_L}_{\bar\alpha}-x_2}{2}
-x_2=\frac12\left(\alpha-\frac{\alpha-x_2}{2}\right)
-\Rightarrow 4x_2=\alpha+x_2\Rightarrow 3x_2=\alpha
-\Rightarrow x_2^*=\frac{\alpha}{3}`,check:"해설은 비음수 제약이 유효한 parameter 범위를 별도로 둔다. 범위 밖에서는 corner solution을 다시 계산해야 한다."},
+E[x_1]=p\\frac{\\alpha_H-x_2}{2}+(1-p)\\frac{\\alpha_L-x_2}{2}
+=\\frac{\\underbrace{p\\alpha_H+(1-p)\\alpha_L}_{\\bar\\alpha}-x_2}{2}
+x_2=\\frac12\\left(\\bar\\alpha-\\frac{\\bar\\alpha-x_2}{2}\\right)
+\\Rightarrow 4x_2=\\bar\\alpha+x_2\\Rightarrow 3x_2=\\bar\\alpha
+\\Rightarrow x_2^*=\\frac{\\bar\\alpha}{3}`,check:"해설은 비음수 제약이 유효한 parameter 범위를 별도로 둔다. 범위 밖에서는 corner solution을 다시 계산해야 한다."},
 3:{type:"Public good · pure and mixed NE",steps:["공통지식 비용 c=1을 payoff matrix에 대입한다.","각 상대 행동에 대한 두 Player의 최적반응을 표시한다.","상호 최적반응 칸을 pure NE로 판별한다.","혼합전략에서는 상대가 Pay할 확률 s를 두고 Pay와 Free-ride의 기대보수를 같게 둔다.","불완전정보 소문항은 low/high type별 payoff 부등식을 각각 세워 parameter 범위의 교집합을 구한다."],equations:String.raw`Step 1 — Pure-strategy best responses
 \underbrace{(Pay,Free\text{-}ride)}_{\text{mutual best responses}} ,\quad
 \underbrace{(Free\text{-}ride,Pay)}_{\text{mutual best responses}}
@@ -133,10 +133,10 @@ Step 3 — Work hard versus shirk
 U_1(\text{Work})=\underbrace{w+\frac12(w_M-w)}_{\text{expected wage if hard}}-\underbrace{e}_{\text{effort cost}}
 U_1(\text{Shirk})=\underbrace{w+\frac14(w_M-w)}_{\text{expected wage if shirk}}-\underbrace{0}_{\text{no effort cost}}
 Step 4 — Incentive compatibility
-\underbrace{w+\frac12(w_M-w)-e}_{U_1(\text{Work})}\ge
-\underbrace{w+\frac14(w_M-w)}_{U_1(\text{Shirk})}
-\Rightarrow \frac14(w_M-w)\ge e
-\Rightarrow w_M-w\ge4e`,check:"동률 output에서는 공정한 동전 던지기이므로 승진확률은 1/2이다."}
+\\underbrace{w+\\frac12(w_M-w)-e}_{U_1(\\text{Work})}>
+\\underbrace{w+\\frac14(w_M-w)}_{U_1(\\text{Shirk})}
+\\Rightarrow \\frac14(w_M-w)>e
+\\Rightarrow w_M-w>4e`,check:"동률 output에서는 공정한 동전 던지기이므로 승진확률은 1/2이다."}
 };
 const phraseItems=[
 ["Find the best response of Player 1","Fix Player 2's action; maximize u₁ with respect to a₁.","∂u₁/∂a₁ = 0 (interior solution)","상대 행동을 고정하고 자기 행동으로 미분한다."],

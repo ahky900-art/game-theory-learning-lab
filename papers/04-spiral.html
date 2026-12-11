@@ -297,7 +297,26 @@ _{\text{정책 업데이트 방향}}
 </ol>
 <div class="note"><b>가장 추천하는 질문</b><br>“SPIRAL은 zero-sum 게임에서 학습한 추론 능력이 일반 문제로 전이된다고 주장합니다. 하지만 실제 비즈니스 의사결정은 협력과 경쟁이 공존합니다. 이 방법을 현실의 공급망 협상에 적용하려면 게임의 보상 구조와 플레이어 관계를 어떻게 재설계해야 할까요?”<br><br>이 질문은 논문의 연구 문제, 게임이론적 가정, 비즈니스 응용의 한계를 한 번에 짚을 수 있습니다.</div>
 </section>
-</main>
+
+<section class="card presentation-record"><h2>발표자료 정리 · 2026.12.10 발표 녹취 기준</h2>
+<p class="muted">세 편 연속 발표 중 첫 번째 · 발표는 인간이 작성한 정답 데이터와 도메인별 검증기 없이 게임의 승패 보상으로 LLM 추론을 학습할 수 있는가라는 질문에서 출발했습니다.</p>
+<h3>슬라이드 흐름과 발표 핵심</h3>
+<ol>
+<li><b>기존 학습의 한계:</b> Supervised Fine-Tuning은 사람이 정답 데이터를 만들어야 하고, 기존 강화학습도 도메인별 검증기를 필요로 할 수 있어 확장에 한계가 있다고 설명했습니다.</li>
+<li><b>SPIRAL의 기본 구조:</b> 동일한 공유 모델이 zero-sum 게임의 양쪽 역할을 수행합니다. 승자는 (+1), 패자는 (-1), 무승부는 (0)을 받습니다. 게임 결과로 공유 모델을 업데이트해 학습 데이터를 지속적으로 생성합니다.</li>
+<li><b>세 가지 기여:</b> 온라인 다중 에이전트·다중 턴 학습 프레임워크, 역할 조건부 보상/Advantage 추정(RAE), 게임 학습을 통한 일반 추론 성능 전이를 제시했습니다.</li>
+<li><b>게임 구성:</b> 발표에서는 Tic-Tac-Toe 계열의 공간 추론 게임, 숨겨진 카드와 블로킹이 있는 불완전정보 게임, 다중 제약 협상 게임을 소개했습니다. 게임마다 정보구조와 전략적 요구가 다릅니다.</li>
+<li><b>학습 알고리즘:</b> 여러 Actor가 병렬로 게임 궤적을 생성하고 중앙 Learner가 결과를 모아 공유 모델을 갱신합니다. 역할별 보상 기준을 이동평균으로 계산하고 실제 보상에서 빼서 Advantage를 구하는 RAE를 사용한다고 설명했습니다.</li>
+<li><b>성능 결과:</b> 게임 자체를 학습했음에도 수학·일반 추론 벤치마크에서 최대 약 10%포인트의 개선을 발표했습니다. 발표에서는 SFT가 60.4에서 58.3으로 하락한 비교 사례와 SPIRAL 적용 후 61.8로 상승한 사례를 소개했습니다.</li>
+<li><b>추론 패턴 전이:</b> Case-by-case analysis, Expected-value calculation, Pattern recognition 세 패턴을 게임과 수학 문제에서 분석했습니다. 발표자는 게임 학습이 이 패턴들을 증가시키고 수학 문제에서도 관찰된다고 설명했습니다.</li>
+<li><b>Self-play의 필요성:</b> 무작위 또는 고정 상대와 학습하면 초기에 개선된 뒤 정체되는 반면, Self-play는 상대 정책도 계속 바뀌므로 학습이 지속된다고 설명했습니다. 서로 다른 게임은 서로 다른 기술을 만들고, 다중 게임 학습은 이를 결합한다고 주장했습니다.</li>
+<li><b>한계:</b> 게임을 잘 설계해야 하고 계산비용이 크며, 평가한 벤치마크 범위가 제한적이라고 발표했습니다. 협력게임, 일반합게임, 부분관측 환경, 목표 기술에 특화된 게임 설계를 향후 과제로 언급했습니다.</li>
+</ol>
+<h3>실제 Q&A 상세</h3>
+<div class="qa"><p><b>Q1. 블로킹(blocking)은 어떤 방식으로 구성되며, 게임 안에서 어떤 효용함수로 작동하나요?</b></p><p><b>발표 답변:</b> 발표자는 해당 게임에서 별도의 감정이나 복잡한 심리적 블로킹을 모델링하는 것이 아니라, 문제에서 주어진 게임 규칙에 따라 플레이한다고 답했습니다. 이 부분은 논문 설명이 충분하지 않은 한계라고 인정했습니다.</p></div>
+<div class="qa"><p><b>Q2. Temperature를 1.0으로 설정하면 보상과 학습의 분산이 커지지 않나요?</b></p><p><b>발표 답변:</b> 초기 학습 단계에서는 탐색을 위해 높은 Temperature를 사용하고, 후반에는 Temperature decay 방식으로 낮춘다고 설명했습니다. 발표자는 세부 설정 목록을 보여주지 못한 점을 보완해 답변했습니다.</p></div>
+<div class="qa"><p><b>Q3. Tic-Tac-Toe와 Poker 같은 게임에서 두 에이전트는 어떻게 경쟁하고 보상을 받나요?</b></p><p><b>발표 답변:</b> 두 플레이어가 게임 규칙에 따라 행동하고 게임 종료 시 결과 보상을 받는 구조라고 설명했습니다. 게임마다 동시·순차 행동과 관측 가능성이 다르며, 불완전정보 요소가 있는 게임도 포함된다고 답했습니다. 다만 각 게임의 구체적인 보수표와 전략공간을 상세히 설명하지는 못했습니다.</p></div>
+<div class="note"><b>발표에서 확인된 핵심 공백</b><br>게임 승패 보상이 일반 수학 추론으로 전이되는 인과 메커니즘은 추론 패턴 분석으로 뒷받침했지만, 발표만으로 각 게임의 효용함수와 게임별 학습 기여를 완전히 분리해 확인하기는 어렵습니다. 또한 50% self-play 승률이 균형이나 정책 완전성을 뜻하지 않는다고 발표자가 언급했습니다.</div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <script>(function(){function renderAllMath(){if(typeof renderMathInElement!=="function")return;renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,strict:"ignore",ignoredTags:["script","noscript","style","textarea","pre","code"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderAllMath);else renderAllMath();})();</script>
 </body></html>

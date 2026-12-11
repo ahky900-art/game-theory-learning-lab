@@ -424,14 +424,14 @@ Partner 2는 실제 상태를 관찰하지 못한다. 따라서 수익률에는 
 원문 FOC:
 
 \[
-\frac{\partial\pi_2}{\partial x_2}
-=\alpha-2x_2-E[x_1]=0
+\frac{\partial E[\pi_2]}{\partial x_2}
+=\bar\alpha-2x_2-E[x_1]=0
 \]
 
 \(-2x_2\)는 \(-x_2^2\)를 미분한 값이고, \(-E[x_1]\)는 상호작용 비용 \(-x_1x_2\)를 \(x_2\)로 미분한 후 상대 투자량의 기대값을 취한 것이다.
 
 \[
-\boxed{x_2=\frac{\alpha-E[x_1]}{2}}
+\boxed{x_2=\frac{\bar\alpha-E[x_1]}{2}}
 \]
 
 SOC:
@@ -459,24 +459,24 @@ E[x_1]=px_1^H+(1-p)x_1^L
 =\frac{p\alpha_H+(1-p)\alpha_L-x_2[p+(1-p)]}{2}
 \]
 
-\(p+(1-p)=1\), \(\alpha=p\alpha_H+(1-p)\alpha_L\)이므로
+\(p+(1-p)=1\), \(\bar\alpha=p\alpha_H+(1-p)\alpha_L\)이므로
 
 \[
-\boxed{E[x_1]=\frac{\alpha-x_2}{2}}
+\boxed{E[x_1]=\frac{\bar\alpha-x_2}{2}}
 \]
 
 Partner 2 BR에 대입한다.
 
 \[
-x_2=\frac12\left(\alpha-\frac{\alpha-x_2}{2}\right)
+x_2=\frac12\left(\bar\alpha-\frac{\bar\alpha-x_2}{2}\right)
 \]
 
 \[
-x_2=\frac12\left(\frac{2\alpha-\alpha+x_2}{2}\right)
+x_2=\frac12\left(\frac{2\bar\alpha-\bar\alpha+x_2}{2}\right)
 \]
 
 \[
-x_2=\frac{\alpha+x_2}{4}
+x_2=\frac{\bar\alpha+x_2}{4}
 \]
 
 \[
@@ -484,38 +484,38 @@ x_2=\frac{\alpha+x_2}{4}
 \]
 
 \[
-3x_2=\alpha
+3x_2=\bar\alpha
 \]
 
 \[
-\boxed{x_2^*=\frac{\alpha}{3}}
+\boxed{x_2^*=\frac{\bar\alpha}{3}}
 \]
 
 Partner 1의 유형별 BR에 대입한다.
 
 \[
-x_1^{H*}=\frac{\alpha_H-\alpha/3}{2}
+x_1^{H*}=\frac{\alpha_H-\bar\alpha/3}{2}
 =\boxed{\frac{\alpha_H}{2}-\frac{\alpha}{6}}
 \]
 
 \[
-x_1^{L*}=\frac{\alpha_L-\alpha/3}{2}
+x_1^{L*}=\frac{\alpha_L-\bar\alpha/3}{2}
 =\boxed{\frac{\alpha_L}{2}-\frac{\alpha}{6}}
 \]
 
 원문 Answer:
 
 \[
-\boxed{x_1^{H*}=\frac{\alpha_H}{2}-\frac{\alpha}{6},\quad
-x_1^{L*}=\frac{\alpha_L}{2}-\frac{\alpha}{6},\quad
-x_2^*=\frac{\alpha}{3}}
+\boxed{x_1^{H*}=\frac{\alpha_H}{2}-\frac{\bar\alpha}{6},\quad
+x_1^{L*}=\frac{\alpha_L}{2}-\frac{\bar\alpha}{6},\quad
+x_2^*=\frac{\bar\alpha}{3}}
 \]
 
 원문은 내부해가 유효하려면 \(x_1^{L*}\ge0\)이어야 한다고 명시한다.
 
 \[
-\frac{\alpha_L}{2}-\frac{\alpha}{6}\ge0
-\iff 3\alpha_L\ge\alpha
+\frac{\alpha_L}{2}-\frac{\bar\alpha}{6}\ge0
+\iff 3\alpha_L\ge\bar\alpha
 \]
 
 그렇지 않으면 \(x_1^{L*}=0\)인 corner solution으로 다시 계산해야 한다.
@@ -1002,7 +1002,7 @@ SOC:
 
 따라서 최대점이다.
 
-원문 Answer: Bidder 1은 \(v_1/2\)를 입찰한다. Bidder 2는 \(v_2>b_1\)이면 \(b_1+\varepsilon\)에 구매하고, 아니면 포기한다.
+제출본 Answer를 정확히 쓰면 다음과 같다. Bidder 1은 \(b_1^*(v_1)=v_1/2\)를 입찰한다. Bidder 2는 \(v_2>b_1\)이면 \(b_2=b_1\)로 맞춰 낙찰받고, \(v_2<b_1\)이면 포기한다. \(v_2=b_1\)에서는 무차별이며, 동점 처리 규칙에 따라 맞추기를 선택할 수 있다.
 
 ## Q5(b) Is this auction efficient?
 

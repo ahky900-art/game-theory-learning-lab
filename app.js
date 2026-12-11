@@ -29,11 +29,11 @@ E[\pi_2]=\underbrace{[p\alpha_H+(1-p)\alpha_L]x_2}_{\text{expected revenue}}
 -\underbrace{x_2^2}_{\text{own cost}}
 -\underbrace{x_2[px_1^H+(1-p)x_1^L]}_{\text{interaction with expected }x_1}
 Step 4 — Define the belief-weighted average
-\alpha=\underbrace{p\alpha_H+(1-p)\alpha_L}_{\text{prior-weighted average of }\alpha_H,\alpha_L}
-\frac{\partial E[\pi_2]}{\partial x_2}=\alpha-2x_2-\underbrace{E[x_1]}_{\text{expected investment of Partner 1}}=0
+\bar\alpha=\underbrace{p\alpha_H+(1-p)\alpha_L}_{\text{prior-weighted average of }\alpha_H,\alpha_L}
+\frac{\partial E[\pi_2]}{\partial x_2}=\bar\alpha-2x_2-\underbrace{E[x_1]}_{\text{expected investment of Partner 1}}=0
 Step 5 — Substitute both type-contingent responses
 E[x_1]=p\frac{\alpha_H-x_2}{2}+(1-p)\frac{\alpha_L-x_2}{2}
-=\frac{\underbrace{p\alpha_H+(1-p)\alpha_L}_{\alpha}-x_2}{2}
+=\frac{\underbrace{p\alpha_H+(1-p)\alpha_L}_{\bar\alpha}-x_2}{2}
 x_2=\frac12\left(\alpha-\frac{\alpha-x_2}{2}\right)
 \Rightarrow 4x_2=\alpha+x_2\Rightarrow 3x_2=\alpha
 \Rightarrow x_2^*=\frac{\alpha}{3}`,check:"해설은 비음수 제약이 유효한 parameter 범위를 별도로 둔다. 범위 밖에서는 corner solution을 다시 계산해야 한다."},
@@ -71,7 +71,7 @@ Step 6 — Sender's deviation check
 \underbrace{U_{t_1}(R)}_{\text{pooling payoff }5}>\underbrace{U_{t_1}(L)}_{\text{deviation payoff }2}`,check:"Receiver의 최적반응만 확인하고 PBE라고 결론 내리면 안 된다. Sender의 일탈 검증이 필수."},
 5:{type:"Sequential first-price auction",steps:["Bidder 2는 Bidder 1의 bid를 관찰하므로 후발자부터 푼다.","관찰한 bid에 대해 Bidder 2가 buy할지 step out할지 임계조건을 구한다.","Bidder 1은 Bidder 2의 반응을 예상해 expected payoff를 작성한다.","Bidder 1의 FOC와 SOC로 최적 bid를 구한다.","효율성은 높은 valuation bidder가 항상 배분받는지로 판정하고 seller revenue와 total surplus를 구분한다."],equations:String.raw`Step 1 — Bidder 2's buy-or-exit threshold
 \underbrace{v_2-b_1}_{\text{surplus from buying}}\ge0
-\Rightarrow \text{Buy if }v_2\ge b_1;\quad \text{exit if }v_2<b_1
+\Rightarrow \text{Match at }b_2=b_1\text{ if }v_2>b_1;\quad \text{exit if }v_2<b_1\n\text{If }v_2=b_1,\text{ both actions give }0;\text{ matching is allowed by tie-breaking.}
 Step 2 — Uniform distribution
 v_2\sim U[0,1],\quad f(v_2)=\underbrace{1}_{\text{constant density}},\quad 0\le v_2\le1
 Step 3 — CDF and probability of exiting

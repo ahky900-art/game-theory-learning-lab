@@ -31,7 +31,8 @@ aside{position:sticky;top:82px;background:var(--card);border:1px solid var(--bd)
 @media(max-width:600px){.panel,.doc{padding:15px}.formula-panel{padding:10px}.doc .katex{font-size:1em}}
 
 /* HW3 contextual AI tutor */
-.hw3-ai-sidebar{display:none;position:fixed;z-index:40;right:14px;top:14px;bottom:14px;width:350px;background:#fff;border:1px solid #d5dfeb;border-radius:16px;box-shadow:0 12px 36px #142b451c;display:flex;flex-direction:column;overflow:hidden;color:#182435}
+.hw3-ai-sidebar{display:none;position:fixed;z-index:40;right:14px;top:14px;bottom:14px;width:350px;background:#fff;border:1px solid #d5dfeb;border-radius:16px;box-shadow:0 12px 36px #142b451c;flex-direction:column;overflow:hidden;color:#182435}
+.hw3-ai-sidebar.open{display:flex}
 .hw3-ai-head{padding:15px 16px;background:linear-gradient(125deg,#10283f,#1d4568);color:#fff}
 .hw3-ai-head strong{font-size:16px}.hw3-ai-head small{display:block;color:#d6e5f2;margin-top:3px}
 .hw3-ai-status{font-size:11px;color:#c9f5df;margin-top:8px}
@@ -63,7 +64,7 @@ aside{position:sticky;top:82px;background:var(--card);border:1px solid var(--bd)
 </nav></header><main id="app"></main>
 <aside class="hw3-ai-sidebar" id="hw3AiSidebar" aria-label="HW3 문제별 AI 질문 도우미">
  <div class="hw3-ai-head"><button class="hw3-ai-close" id="hw3AiClose" type="button">닫기</button><strong>✦ HW3 문제별 AI 튜터</strong><small>현재 선택한 문제·소문항의 원문과 풀이를 근거로 답변</small><div class="hw3-ai-status" id="hw3AiStatus">AI 주소 설정됨 · 응답은 질문 전송 시 확인</div></div>
- <div class="hw3-ai-target"><label for="hw3AiTarget">질문할 항목</label><select id="hw3AiTarget"></select></div>
+ <div class="hw3-ai-target"><label for="hw3AiTarget">문제 선택</label><select id="hw3AiTarget"></select><label for="hw3AiPart" style="margin-top:8px">세부 항목 선택</label><select id="hw3AiPart"><option value="all">문제 전체</option></select></div>
  <div class="hw3-ai-prompts"><button type="button" data-ai-prompt="이 수식이 왜 이렇게 세워지는지, 각 항의 의미부터 설명해줘.">수식의 의미</button><button type="button" data-ai-prompt="생략된 대수 계산을 한 줄도 건너뛰지 말고 전개해줘.">중간 계산</button><button type="button" data-ai-prompt="이 단계에서 왜 FOC 또는 SOC를 적용하는지 설명해줘.">FOC / SOC</button><button type="button" data-ai-prompt="수학적 결과의 경제학적 직관을 예시와 함께 설명해줘.">경제적 직관</button></div>
  <div class="hw3-ai-chat" id="hw3AiChat" aria-live="polite"></div>
  <form class="hw3-ai-input" id="hw3AiForm"><textarea id="hw3AiQuestion" placeholder="예: Q1(b)에서 Then 이전에 생략된 계산을 설명해줘." aria-label="HW3 AI 질문 입력"></textarea><div class="hw3-ai-actions"><small>Enter 전송 · Shift+Enter 줄바꿈</small><button class="hw3-ai-send" id="hw3AiSend" type="submit">질문하기 ↑</button></div></form>

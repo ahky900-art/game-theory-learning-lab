@@ -502,12 +502,12 @@ Partner 1의 유형별 BR에 대입한다.
 
 \[
 x_1^{H*}=\frac{\alpha_H-\bar\alpha/3}{2}
-=\boxed{\frac{\alpha_H}{2}-\frac{\alpha}{6}}
+=\boxed{\frac{\alpha_H}{2}-\frac{\bar\alpha}{6}}
 \]
 
 \[
 x_1^{L*}=\frac{\alpha_L-\bar\alpha/3}{2}
-=\boxed{\frac{\alpha_L}{2}-\frac{\alpha}{6}}
+=\boxed{\frac{\alpha_L}{2}-\frac{\bar\alpha}{6}}
 \]
 
 원문 Answer:
@@ -1337,6 +1337,31 @@ u_L+20=120
 \[
 u_L=100,\qquad u_H=180
 \]
+
+KKT 검산을 원문 승수로 확인하면 다음과 같다. 최소화 문제는
+\[
+\min_{u_L,u_H}\;\frac14u_L^2+\frac34u_H^2
+\]
+이며 제약은
+\[
+g_{IR}=\frac14u_L+\frac34u_H-160\ge0,\qquad
+g_{IC}=u_H-u_L-80\ge0.
+\]
+라그랑지안은
+\[
+\mathcal L=\frac14u_L^2+\frac34u_H^2-\lambda g_{IR}-\mu g_{IC}.
+\]
+일계조건:
+\[
+\frac12u_L-\frac14\lambda+\mu=0,\qquad
+\frac32u_H-\frac34\lambda-\mu=0.
+\]
+\((u_L,u_H)=(100,180)\)을 대입하면
+\[
+50-\frac14(320)+30=0,\qquad
+270-\frac34(320)-30=0.
+\]
+따라서 원문 승수 \(\lambda_{IR}=320\), \(\mu_{IC_2}=30\)은 두 일계조건을 만족하고 모두 양수다. IR과 IC2가 실제로 binding하며, IC3는 \(u_H-u_L=80\ge70\)으로 slack이다.
 
 ### Step 6 — Convert back to wages
 

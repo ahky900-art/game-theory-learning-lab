@@ -374,14 +374,21 @@ Partner 2가 사용하는 평균 상태:
 
 유형별 Partner 1 투자량을 \(x_1^H,x_1^L\)로 둔다.
 
-Partner 2의 기대 payoff는 원문대로
+Partner 2의 기대 payoff는 각 상태의 payoff에 해당 확률을 곱해 더한 것이다.
 
 \[
-\pi_2=p\alpha_Hx_2-x_2^2-x_2x_1^H
-+(1-p)\alpha_Lx_2-x_2^2-x_2x_1^L
+\begin{aligned}
+E[\pi_2]
+&=p[\alpha_Hx_2-x_2^2-x_2x_1^H]\\
+&\quad +(1-p)[\alpha_Lx_2-x_2^2-x_2x_1^L]\\
+&=\underbrace{[p\alpha_H+(1-p)\alpha_L]}_{\bar\alpha}x_2
+-\underbrace{[p+(1-p)]}_{1}x_2^2\\
+&\quad -x_2[px_1^H+(1-p)x_1^L]\\
+&=\boxed{\bar\alpha x_2-x_2^2-x_2E[x_1]}
+\end{aligned}
 \]
 
-이다. 두 항은 각각 High 상태와 Low 상태의 payoff에 상태 확률을 곱한 것이다.
+첫 번째 대괄호는 기대 수익률, 두 번째는 두 상태에서 공통으로 발생하는 자기 투자비용, 마지막은 상대 투자량의 기대값에 따른 상호작용 비용이다. 따라서 Partner 2의 목적함수는 \(\bar\alpha\)와 \(E[x_1]\)로 정리된다.
 
 ## Step 2 — Partner 1’s best response (type by type)
 
@@ -465,7 +472,7 @@ E[x_1]=px_1^H+(1-p)x_1^L
 \boxed{E[x_1]=\frac{\bar\alpha-x_2}{2}}
 \]
 
-Partner 2 BR에 대입한다.
+Partner 2 BR에 대입한다. 이 식에서 \(\alpha\)는 앞에서 정의한 평균 상태 \(\bar\alpha\)를 뜻한다.
 
 \[
 x_2=\frac12\left(\bar\alpha-\frac{\bar\alpha-x_2}{2}\right)
@@ -480,7 +487,7 @@ x_2=\frac{\bar\alpha+x_2}{4}
 \]
 
 \[
-4x_2=\alpha+x_2
+4x_2=\bar\alpha+x_2
 \]
 
 \[

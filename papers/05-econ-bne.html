@@ -355,7 +355,28 @@ O\left(
 </ol>
 <div class="note"><b>가장 추천하는 질문</b><br>“BNE는 각 에이전트가 상대에 대한 belief 아래 최적 반응을 선택하는 안정적 전략 조합이지, 최종 답변의 정확성을 보장하는 것은 아닙니다. 그렇다면 ECON은 전략적 안정성과 답변의 진실성·정확성을 각각 어떤 방식으로 검증하고 있습니까?”<br><br>이 질문은 논문의 핵심 게임이론 개념을 정확히 짚으면서, 이론적 기여와 실제 AI 성능 사이의 차이를 검토할 수 있습니다.</div>
 </section>
-</main>
+
+<section class="card presentation-record"><h2>발표자료 정리 · 2026.12.10 발표 녹취 기준</h2>
+<p class="muted">세 편 연속 발표 중 두 번째 · 발표의 핵심 문장은 “직접 메시지를 주고받는 대신, 학습된 belief로 다른 에이전트의 행동을 예측한다”는 것입니다.</p>
+<h3>슬라이드 흐름과 발표 핵심</h3>
+<ol>
+<li><b>기존 Debate의 문제:</b> 에이전트가 매 라운드 다른 답변을 읽고 반박하므로 토큰 사용량이 에이전트 수와 라운드 수에 따라 증가합니다. 합의 규칙이 명시적이지 않고, 토론이 다수결보다 나쁜 답을 낼 수도 있으며, 긴 대화가 context window를 압박한다고 발표했습니다.</li>
+<li><b>Bayesian Game 복습:</b> 각 플레이어는 자기 유형만 알고 상대 유형에 대한 belief를 형성한 뒤 그 belief에 대한 최적반응을 선택합니다. BNE는 각 유형의 플레이어가 다른 사람의 균형전략을 예상할 때 일방적으로 전략을 바꿔 더 높은 기대보수를 얻지 못하는 상태로 설명했습니다.</li>
+<li><b>ECON의 대응:</b> Execution LLM은 자기 이력만 알고 다른 LLM의 행동을 belief로 예측합니다. 행동은 답변 생성의 Temperature와 Repetition Penalty를 선택하는 것입니다. Coordinator는 질문과 답변 형식을 전달하고 각 결과를 모아 최종 답을 구성합니다.</li>
+<li><b>학습 과정:</b> 각 실행 LLM이 belief를 만들고 행동·답변을 생성합니다. Coordinator는 답변과 belief를 취합하고 각 에이전트를 평가합니다. Agreement, Task, Contribution 세 항목으로 보상을 구성하고 belief network를 업데이트합니다.</li>
+<li><b>보상과 Regret:</b> Agreement는 Coordinator 답변과의 정렬, Task는 정답 여부, Contribution은 팀에 대한 기여를 반영한다고 설명했습니다. Regret가 (O(sqrt{T}))로 증가한다는 설명을 균형에 가까워지는 직관으로 제시했습니다.</li>
+<li><b>정보구조 변화:</b> 발표자는 Stackelberg 게임과 유사하게 Coordinator가 먼저 움직이고 실행 에이전트가 반응하지만, 핵심 변화는 순서보다 정보구조라고 강조했습니다. Debate에서는 다른 에이전트 답변을 볼 수 있지만 ECON에서는 직접 볼 수 없고 belief에 의존합니다.</li>
+<li><b>균형 존재 문제:</b> 발표자는 Glisberg/Glicksberg 정리 관련 조건 중 일부는 제시되지만, 준오목성(quasi-concavity) 조건은 저자 가정으로 남아 있어 균형 존재가 완전히 증명된 것은 아니라고 설명했습니다. 또한 균형이 여러 개일 수 있고, Agreement 보상 때문에 오답에 고착될 가능성을 지적했습니다.</li>
+<li><b>실험 결과:</b> 발표에서는 Debate 대비 성능 11.2% 향상, 토큰 사용량 21.4% 감소를 제시했습니다. 에이전트끼리 답을 볼 수 있게 하면 성능은 1.1% 추가 향상되지만 토큰은 42.4% 증가한다고 설명했습니다. 계층형 Coordinator 구조는 18.1% 성능 향상을 제시했습니다.</li>
+</ol>
+<h3>실제 Q&A 상세</h3>
+<div class="qa"><p><b>Q1. 단일 Coordinator와 다중 Coordinator의 차이는 무엇인가요?</b></p><p><b>발표 답변:</b> 단일 Coordinator는 여러 Execution LLM을 한 곳에서 조정하지만, 실행 에이전트가 4개를 넘으면 성능이 정체되거나 하락하는 확장성 문제가 나타난다고 설명했습니다. 계층형 구조는 소그룹마다 Coordinator를 두고 상위 Coordinator가 이를 조정합니다.</p></div>
+<div class="qa"><p><b>Q2. Execution LLM 수가 늘어날 때 단일 Coordinator의 성능이 왜 떨어지나요?</b></p><p><b>발표 답변:</b> 에이전트 간 직접 메시지가 없으므로 모든 정보가 하나의 Coordinator를 거쳐야 합니다. 실행 에이전트가 늘면 Coordinator의 처리 부담과 문맥 길이가 증가하고, 심하면 context window가 넘칠 수 있다고 답했습니다.</p></div>
+<div class="qa"><p><b>Q3. 여러 에이전트가 서로의 답을 보지 않는 것에는 계산비용 외의 이점도 있나요? Coordinator가 다른 에이전트 정보를 전달하면 안 되나요?</b></p><p><b>발표 답변:</b> Coordinator가 피드백을 추가로 전달하면 또 다른 상호작용 라운드가 생겨 피드백 횟수를 정해야 하고 비용이 커진다고 답했습니다. 학습 단계에서는 Coordinator가 답변을 취합하고 보상을 통해 간접적으로 belief network를 업데이트하므로 직접 전달을 대체한다고 설명했습니다.</p></div>
+<div class="qa"><p><b>Q4. 에이전트 수가 증가할 때 토론 라운드 수나 답변 길이가 어떻게 변하는지 실험 결과가 있나요?</b></p><p><b>발표 답변:</b> 발표자는 라운드 수의 증가 추세에 관한 별도 결과는 논문에서 확인하지 못했다고 답했습니다. Repetition Penalty가 높아지면 답변이 짧아지고 대화를 끝내려는 경향은 있을 수 있지만, 해당 경향을 논문이 직접 기록한 것은 아니라고 설명했습니다.</p></div>
+<div class="qa"><p><b>Q5. ECON이 실제로 BNE에 도달했는지 어떻게 확인하나요?</b></p><p><b>발표 답변:</b> 논문이 수렴을 증명한 것은 아니라고 설명했습니다. 에이전트가 자신의 행동을 바꾸더라도 보상이 개선되지 않는 상태라는 균형 개념을 적용하지만, 실제 학습 시스템에서 BNE 도달 여부를 엄밀하게 확인하는 것은 열린 문제라고 인정했습니다.</p></div>
+<div class="qa"><p><b>Q6. 환각(hallucination)은 다중 에이전트 구조로 어떻게 통제하나요?</b></p><p><b>발표 답변:</b> 환각은 모델 자체의 내재적 문제라 완전히 해결할 수는 없고, 다중 에이전트 구조가 개선에 도움을 줄 수 있다고 답했습니다. 여러 LLM 모델을 대상으로 같은 구조를 실험했으며, 발표자는 성능 차이가 개별 모델보다 구조에서 비롯된다고 해석했습니다.</p></div>
+<div class="note"><b>발표에서 확인된 핵심 공백</b><br>논문이 BNE 수렴을 증명한 것은 아니며, Coordinator가 병목이 될 수 있습니다. 또한 Agreement 보상은 협업을 촉진하지만 오답 합의 위험을 낳습니다. 성능 향상이 belief network와 Coordinator 중 어느 요소에서 비롯됐는지도 발표에서 분리 입증되지 않았습니다.</div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <script>(function(){function renderAllMath(){if(typeof renderMathInElement!=="function")return;renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,strict:"ignore",ignoredTags:["script","noscript","style","textarea","pre","code"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderAllMath);else renderAllMath();})();</script>
 </body></html>

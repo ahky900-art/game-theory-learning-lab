@@ -1,6 +1,6 @@
 # Homework Assignment 3 — Original Solution Line by Line
 
-기준 원본: 업로드된 **Homework3_20262760_Hyun_Kyungyong_Solution.docx**. 각 문제의 영어 지문과 원문 Solution의 순서를 유지한다. 아래 설명은 원문 식을 문장별로 번역하고, 원문에서 생략한 계산을 중간 단계까지 풀어 쓴 것이다.
+기준 원본: 제출된 수정본 **Homework3_20262760_Hyun_Kyungyong_revised.docx**. 수식·수치·균형 판정은 수정본을 기준으로 맞추고, 한국어 설명은 **Homework3_20262760_Hyun_Kyungyong_Solution_KR_TB.docx**의 용어를 참고한다. 각 문제의 영어 지문과 원문 Solution의 순서를 유지한다. 아래 설명은 원문 식을 문장별로 번역하고, 원문에서 생략한 계산을 중간 단계까지 풀어 쓴 것이다.
 
 ---
 
@@ -334,21 +334,25 @@ Partner 1만 실제 공통 상태 \(\alpha\)를 관찰한다.
 ## Step 1 — Normal form
 
 원문: “Here α is the same for both partners, and only partner 1 observes it.”
-두 파트너에게 동일한 \(\alpha\)가 적용되고 Partner 1만 실현 상태를 관찰한다.
+두 파트너에게 적용되는 \(\alpha\)는 **하나의 공통 상태변수**다. 즉 Partner 1과 Partner 2가 서로 다른 수익률을 갖는 것이 아니다. 다만 Partner 1은 실현된 상태가 \(\alpha_H\)인지 \(\alpha_L\)인지 관찰하고, Partner 2는 관찰하지 못한다. 따라서 Partner 1은 실제 \(\alpha_t\)를 넣어 유형별로 최적화하고, Partner 2는 사전확률로 계산한 평균 \(\bar\alpha=p\alpha_H+(1-p)\alpha_L\)를 사용한다.
 
-Payoff는 수익에서 비용을 뺀다.
-
-\[
-\pi_i=Revenue_i-Cost_i
-\]
+Payoff는 **총수익 − 총비용**이다. 문제에서 파트너 \(i\)의 투자수익은 \(\alpha x_i\), 총비용은 \(x_i^2+x_ix_j\)라고 주어졌다. 따라서
 
 \[
-=\alpha x_i-(x_i^2+x_ix_j)
+\pi_i=\underbrace{\alpha x_i}_{\text{투자수익}}-\underbrace{(x_i^2+x_ix_j)}_{\text{총투자비용}}
 \]
+
+괄호를 풀면
 
 \[
 \boxed{\pi_i=\alpha x_i-x_i^2-x_ix_j}
 \]
+
+- \(\alpha x_i\): 파트너 \(i\)의 투자량 \(x_i\)에 공통 수익률 \(\alpha\)를 곱한 매출이다.
+- \(x_i^2\): 자기 투자량이 커질수록 제곱으로 증가하는 자기 비용이다.
+- \(x_ix_j\): 두 파트너의 투자량이 함께 커질 때 발생하는 상호작용 비용이다. 파트너 \(i\)가 \(x_i\)를 선택할 때 이 항의 한계비용은 상대 투자량 \(x_j\)다.
+
+**중요:** \(\alpha\)는 파트너별로 독립 추첨되는 변수가 아니라 두 사람에게 공통으로 적용되는 상태다. 정보 비대칭은 상태의 실현값을 누가 관찰하는지에서 발생한다.
 
 행동집합:
 
@@ -415,7 +419,7 @@ SOC:
 
 ## Step 3 — Partner 2’s best response
 
-Partner 2는 실제 상태를 모르므로 평균 수익률 \(\alpha\)와 상대의 기대 투자량 \(E[x_1]\)을 사용한다.
+Partner 2는 실제 상태를 관찰하지 못한다. 따라서 수익률에는 사전확률 평균 \(\bar\alpha=p\alpha_H+(1-p)\alpha_L\)를 사용하고, 상대 투자량에도 유형별 행동의 기대값 \(E[x_1]=px_1^H+(1-p)x_1^L\)를 사용한다. 즉 Partner 2는 '평균 수익률 × 자기 투자량'에서 '자기 투자비용'과 '상대 기대 투자량에 따른 상호작용 비용'을 뺀 기대 payoff를 최대화한다.
 
 원문 FOC:
 
@@ -884,23 +888,25 @@ Pooling on R이면 \(q=1/2\)이고 Receiver는 R 뒤 u를 선택한다. \(t_2\)�
 
 ### Step 1 — Bidder 2’s best response
 
-Bidder 2는 \(b_1\)을 관찰한다. 구매하면 \(b_1\)보다 아주 조금 높은 가격으로 낙찰받는다.
+Bidder 2는 \(b_1\)을 관찰한 뒤, 같은 가격 \(b_2=b_1\)으로 맞추거나 포기한다. **제출된 수정본의 동점 처리 규칙에 따라 같은 가격이면 Bidder 2가 승리**하므로, 더 높은 가격을 제시할 필요가 없다.
+
+- 맞추기(match): Bidder 2가 낙찰받고 \(b_1\)을 지급하므로 payoff는 \(v_2-b_1\)이다.
+- 포기(drop out): 낙찰받지 않으므로 payoff는 0이다.
+
+따라서
 
 \[
-b_2=b_1+\varepsilon,\qquad \varepsilon\to0
+\pi_2(\text{match})=v_2-b_1,\qquad \pi_2(\text{drop})=0
 \]
 
-이때 payoff는 가치에서 가격을 뺀 값이다.
+두 값을 비교하면
 
 \[
-\pi_2=v_2-b_1
+\boxed{v_2>b_1\Rightarrow\text{match},\quad
+v_2<b_1\Rightarrow\text{drop out}}
 \]
 
-따라서 \(v_2>b_1\)이면 구매하고, 그렇지 않으면 포기한다.
-
-\[
-\boxed{\text{Buy iff }v_2>b_1}
-\]
+\(v_2=b_1\)이면 두 행동의 payoff가 모두 0이므로 무차별이다. 이때 동점 처리 규칙은 match를 선택해도 최적반응이 되게 한다. **여기서는 \(b_1+\varepsilon\)가 아니라 정확히 \(b_1\)에 맞춘다.**
 
 ### Step 2 — Bidder 1’s bid
 

@@ -8,7 +8,7 @@ const exam={
 Step 2 — Firm 1's expected payoff
 E[\pi_1]=\underbrace{p\pi_1^L}_{\text{Low type, probability }p}+\underbrace{(1-p)\pi_1^H}_{\text{High type, probability }1-p}
 Step 3 — FOC and expected investment
-2i_1=10-\underbrace{[pi_2^L+(1-p)i_2^H]}_{\text{expected investment by Firm 2}}
+2i_1=10-\underbrace{[p i_2^L+(1-p)i_2^H]}_{\text{expected investment by Firm 2}}
 Step 4 — Substitute type-specific best responses
 E[i_2]=p(10-i_1)+(1-p)\frac{10-i_1}{2}
 =(10-i_1)\underbrace{\left(p+\frac{1-p}{2}\right)}_{\text{probability-weighted response }=(1+p)/2}

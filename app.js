@@ -289,25 +289,26 @@ function renderPhrase(){const item=phraseItems[state.phrase%phraseItems.length];
 function renderBlind(){const p=loadProgress(),saved=p.blind[state.q]||"";app.innerHTML='<section class="panel"><div class="qtitle"><div><span class="tag">3-minute blind solve</span> <b>Q'+state.q+'</b></div><div class="row"><span class="timer" id="timer">03:00</span><button class="btn" id="start">3분 시작</button><button class="btn" id="reset">초기화</button></div></div><div class="row">'+Array.from({length:8},(_,i)=>'<button class="btn '+(state.q===i+1?'primary':'')+'" data-bq="'+(i+1)+'">Q'+(i+1)+'</button>').join("")+'</div><h3>1. 문제 유형과 정보구조를 먼저 적으세요.</h3><p>'+esc(exam[state.q].type)+'</p><textarea id="blindAnswer" placeholder="예: type을 아는 Player와 모르는 Player를 분리하고...">'+esc(saved)+'</textarea><div class="row"><button class="btn" id="save">풀이 저장</button><button class="btn primary" id="reveal">'+(state.blindReveal?"해설 숨기기":"해설 보기")+'</button></div><div id="solution" class="'+(state.blindReveal?"":"hide")+' doc">'+markdown(getQ(state.q))+'</div></section>';app.querySelectorAll("[data-bq]").forEach(b=>b.onclick=()=>{state.q=+b.dataset.bq;state.blindReveal=false;render()});$("#save").onclick=()=>{let x=loadProgress();x.blind[state.q]=$("#blindAnswer").value;saveProgress(x);$("#save").textContent="저장됨"};$("#reveal").onclick=()=>{state.blindReveal=!state.blindReveal;render()};$("#reset").onclick=()=>{clearInterval(state.interval);state.timer=180;$("#timer").textContent="03:00"};$("#start").onclick=()=>{clearInterval(state.interval);state.timer=180;state.interval=setInterval(()=>{state.timer--;$("#timer").textContent=String(Math.floor(state.timer/60)).padStart(2,"0")+":"+String(state.timer%60).padStart(2,"0");if(state.timer<=0)clearInterval(state.interval)},1000)};renderMath($("#solution"));}
 function renderDashboard(){const p=loadProgress(),done=p.done.length,accuracy=p.phraseTotal?Math.round(100*p.phraseCorrect/p.phraseTotal):0;app.innerHTML='<section class="panel"><h2>시험 대비 현황</h2><div class="cards"><div class="stat"><span class="muted">문제별 학습 완료</span><b>'+done+'/8</b><div class="progress"><i style="width:'+(done/8*100)+'%"></i></div></div><div class="stat"><span class="muted">영문 판독 정답률</span><b>'+accuracy+'%</b><span class="muted">'+p.phraseCorrect+' / '+p.phraseTotal+'문항</span></div><div class="stat"><span class="muted">블라인드 풀이 기록</span><b>'+Object.keys(p.blind).length+'/8</b></div><div class="stat"><span class="muted">시험 조건</span><b>90분</b><span class="muted">5문제 · 소문항 약 15개</span></div></div><h3>학습 우선순위</h3><ol><li>Full Solution으로 풀이 논리 이해</li><li>Exam Solution으로 3분 내 식과 순서 재현</li><li>영문 판독 훈련에서 문장 → 수학 작업을 즉시 연결</li><li>블라인드 풀이에서 해설 없이 작성하고 마지막에 검산</li></ol><p class="muted">학습 기록은 현재 브라우저의 localStorage에만 저장됩니다. 다른 기기나 브라우저와 자동 동기화되지 않습니다.</p><button class="btn" id="export">학습 기록 내보내기</button> <button class="btn" id="clear">기록 초기화</button></section>';$("#export").onclick=()=>{const blob=new Blob([JSON.stringify(p,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="game-theory-progress.json";a.click();URL.revokeObjectURL(a.href)};$("#clear").onclick=()=>{if(confirm("현재 브라우저의 학습 기록을 모두 초기화할까요?")){localStorage.removeItem("gtlab-progress");render()}}}
 
+
 const hw3AiSessions = new Map();
 let hw3AiTarget = "";
 let hw3AiBound = false;
 const HW3_AI_API = window.S2D2_AI_API || "https://s2d2-paper-ai.onrender.com";
 function hw3QuestionText(q){
  const lines=(lineText||"").split("\n");
- const start=lines.findIndex(x=>new RegExp("^# Q"+q+"(?:\\\\b|\\\\.)").test(x));
+ const start=lines.findIndex(x=>x.startsWith("# Q"+q+"."));
  if(start<0)return "";
- let end=lines.findIndex((x,i)=>i>start&&/^# Q[1-8](?:\\b|\\.)/.test(x));
+ let end=lines.findIndex((x,i)=>i>start&&x.startsWith("# Q")&&x.length>3&&"12345678".includes(x[3]));
  return lines.slice(start,end<0?lines.length:end).join("\n");
 }
 function hw3AiEntries(q){
  const lines=hw3QuestionText(q).split("\n");
  const entries=[{value:"Q"+q+"|all",label:"Q"+q+" 전체"}];
  for(let i=1;i<lines.length;i++){
-  const m=lines[i].match(/^(#{2,4})\\s+(.+)$/);
-  if(!m)continue;
-  const label=m[2].replace(/[`*_]/g,"").trim();
-  if(/^Q\\d+\\./.test(label))continue;
+  const line=lines[i],hashes=(line.match(/^#+/)||[""])[0];
+  if(hashes.length<2||line[hashes.length]!==" ")continue;
+  const label=line.slice(hashes.length).trim().replace(/[`*_]/g,"");
+  if(!label)continue;
   entries.push({value:"Q"+q+"|"+i,label});
  }
  return entries;
@@ -317,10 +318,13 @@ function hw3AiContext(target){
  if(!target||target.endsWith("|all"))return all;
  const lineNo=Number(target.split("|")[1]),lines=all.split("\n");
  if(!Number.isInteger(lineNo)||!lines[lineNo])return all;
- const m=lines[lineNo].match(/^(#{2,4})\\s+/);
- if(!m)return all;
- const level=m[1].length;
- const end=lines.findIndex((x,i)=>i>lineNo&&new RegExp("^#{1,"+level+"}\\\\s").test(x));
+ const hashes=(lines[lineNo].match(/^#+/)||[""])[0],level=hashes.length;
+ if(level<2)return all;
+ let end=lines.findIndex((x,i)=>{
+  if(i<=lineNo)return false;
+  const next=(x.match(/^#+/)||[""])[0];
+  return next.length>=2&&next.length<=level&&x[next.length]===" ";
+ });
  return lines.slice(lineNo,end<0?lines.length:end).join("\n");
 }
 function hw3AiAdd(role,content,citations){
@@ -351,11 +355,11 @@ function hw3AiSyncTarget(){
   const key=hw3AiTarget,history=hw3AiSessions.get(key)||[];
   hw3AiAdd("user",q);history.push({role:"user",content:q});input.value="";send.disabled=true;send.textContent="답변 생성 중…";
   const context=hw3AiContext(key).slice(0,14000);
-  const examContext=state.mode==="exam"&&exam[state.q]?"\\n\\n현재 Exam Solution 핵심식:\\n"+exam[state.q].equations+"\\n검산 포인트: "+exam[state.q].check:"";
+  const examContext=state.mode==="exam"&&exam[state.q]?"\n\n현재 Exam Solution 핵심식:\n"+exam[state.q].equations+"\n검산 포인트: "+exam[state.q].check:"";
   const contextualQuestion="당신은 IMEN582 Homework 3 전용 게임이론 튜터다. 아래 제공된 원문과 해설을 최우선 근거로 한국어로 답하라. 원문 기호와 용어를 유지하라. 수식 유도 질문에는 중간 대수 단계를 생략하지 말고 한 줄씩 보이라. 각 항의 출처와 의미, FOC/SOC, 확률 가중의 의미를 구분하라. 문맥에 없는 사실은 만들지 말고 확인 불가라고 밝혀라.\n\n[학습 위치] Homework 3 Q"+state.q+", "+(select.selectedOptions[0]?select.selectedOptions[0].textContent:"전체")+", "+state.mode+" mode\n\n[원문 및 해설]\n"+context+examContext+"\n\n[학생 질문]\n"+q;
   const loading=hw3AiAdd("bot","HW3 원문과 해설을 확인하고 있습니다…");
   try{
-   const res=await fetch(HW3_AI_API.replace(/\\/$/,"")+"/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:contextualQuestion,history:history.slice(-10),page:"hw3-problem-learning",source:"homework3_solution"})});
+   const res=await fetch(HW3_AI_API.replace(/\/$/,"")+"/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:contextualQuestion,history:history.slice(-10),page:"hw3-problem-learning",source:"homework3_solution"})});
    const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error("HTTP "+res.status+(data.detail?" · "+data.detail:""));
    loading.remove();const answer=data.answer||data.response||"답변을 생성하지 못했습니다.";hw3AiAdd("bot",answer,data.citations||data.sources||[]);
    history.push({role:"assistant",content:answer,citations:data.citations||data.sources||[]});

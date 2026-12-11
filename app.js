@@ -264,7 +264,6 @@ function renderLearn(){
   app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});
   if(isHW3)$("#done").onchange=ev=>{let x=loadProgress();x.done=ev.target.checked?[...new Set([...x.done,activeQ])]:x.done.filter(v=>v!==activeQ);saveProgress(x)};
   renderMath($("#lesson"));
-  hw3AiSyncTarget();
 }
 function examHTML(e){
   const slash=String.fromCharCode(92);
@@ -288,94 +287,6 @@ function examHTML(e){
 function renderPhrase(){const item=phraseItems[state.phrase%phraseItems.length];app.innerHTML='<section class="panel"><div class="qtitle"><div><span class="tag">영문 → 수학 작업</span> <span class="muted">카드 '+(state.phrase+1)+' / '+phraseItems.length+'</span></div><button class="btn" id="next">다음 문장 →</button></div><h2>'+esc(item[0])+'</h2><p>이 문장을 읽으면 가장 먼저 어떤 수학 작업을 해야 할까요?</p><div id="opts">'+[item[2], "Set all players' payoffs equal to each other.","Differentiate every payoff with respect to every variable.","Choose the action with the largest numerical label."].sort(()=>Math.random()-.5).map(x=>'<button class="opt" data-answer="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div id="fb"></div><p class="muted">해설: '+esc(item[1])+'</p></section>';app.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if($("#fb").dataset.done)return;let ok=b.dataset.answer===item[2];$("#fb").dataset.done="1";b.classList.add(ok?"correct":"wrong");$("#fb").innerHTML='<div class="feedback"><b>'+(ok?"정답입니다.":"다시 확인하세요.")+'</b><br>'+esc(item[3])+'<br><b>정답:</b> '+esc(item[2])+'</div>';renderMath($("#fb"));let p=loadProgress();p.phraseTotal++;if(ok)p.phraseCorrect++;renderMath($("#fb"));saveProgress(p)});$("#next").onclick=()=>{state.phrase=(state.phrase+1)%phraseItems.length;render()};}
 function renderBlind(){const p=loadProgress(),saved=p.blind[state.q]||"";app.innerHTML='<section class="panel"><div class="qtitle"><div><span class="tag">3-minute blind solve</span> <b>Q'+state.q+'</b></div><div class="row"><span class="timer" id="timer">03:00</span><button class="btn" id="start">3분 시작</button><button class="btn" id="reset">초기화</button></div></div><div class="row">'+Array.from({length:8},(_,i)=>'<button class="btn '+(state.q===i+1?'primary':'')+'" data-bq="'+(i+1)+'">Q'+(i+1)+'</button>').join("")+'</div><h3>1. 문제 유형과 정보구조를 먼저 적으세요.</h3><p>'+esc(exam[state.q].type)+'</p><textarea id="blindAnswer" placeholder="예: type을 아는 Player와 모르는 Player를 분리하고...">'+esc(saved)+'</textarea><div class="row"><button class="btn" id="save">풀이 저장</button><button class="btn primary" id="reveal">'+(state.blindReveal?"해설 숨기기":"해설 보기")+'</button></div><div id="solution" class="'+(state.blindReveal?"":"hide")+' doc">'+markdown(getQ(state.q))+'</div></section>';app.querySelectorAll("[data-bq]").forEach(b=>b.onclick=()=>{state.q=+b.dataset.bq;state.blindReveal=false;render()});$("#save").onclick=()=>{let x=loadProgress();x.blind[state.q]=$("#blindAnswer").value;saveProgress(x);$("#save").textContent="저장됨"};$("#reveal").onclick=()=>{state.blindReveal=!state.blindReveal;render()};$("#reset").onclick=()=>{clearInterval(state.interval);state.timer=180;$("#timer").textContent="03:00"};$("#start").onclick=()=>{clearInterval(state.interval);state.timer=180;state.interval=setInterval(()=>{state.timer--;$("#timer").textContent=String(Math.floor(state.timer/60)).padStart(2,"0")+":"+String(state.timer%60).padStart(2,"0");if(state.timer<=0)clearInterval(state.interval)},1000)};renderMath($("#solution"));}
 function renderDashboard(){const p=loadProgress(),done=p.done.length,accuracy=p.phraseTotal?Math.round(100*p.phraseCorrect/p.phraseTotal):0;app.innerHTML='<section class="panel"><h2>시험 대비 현황</h2><div class="cards"><div class="stat"><span class="muted">문제별 학습 완료</span><b>'+done+'/8</b><div class="progress"><i style="width:'+(done/8*100)+'%"></i></div></div><div class="stat"><span class="muted">영문 판독 정답률</span><b>'+accuracy+'%</b><span class="muted">'+p.phraseCorrect+' / '+p.phraseTotal+'문항</span></div><div class="stat"><span class="muted">블라인드 풀이 기록</span><b>'+Object.keys(p.blind).length+'/8</b></div><div class="stat"><span class="muted">시험 조건</span><b>90분</b><span class="muted">5문제 · 소문항 약 15개</span></div></div><h3>학습 우선순위</h3><ol><li>Full Solution으로 풀이 논리 이해</li><li>Exam Solution으로 3분 내 식과 순서 재현</li><li>영문 판독 훈련에서 문장 → 수학 작업을 즉시 연결</li><li>블라인드 풀이에서 해설 없이 작성하고 마지막에 검산</li></ol><p class="muted">학습 기록은 현재 브라우저의 localStorage에만 저장됩니다. 다른 기기나 브라우저와 자동 동기화되지 않습니다.</p><button class="btn" id="export">학습 기록 내보내기</button> <button class="btn" id="clear">기록 초기화</button></section>';$("#export").onclick=()=>{const blob=new Blob([JSON.stringify(p,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="game-theory-progress.json";a.click();URL.revokeObjectURL(a.href)};$("#clear").onclick=()=>{if(confirm("현재 브라우저의 학습 기록을 모두 초기화할까요?")){localStorage.removeItem("gtlab-progress");render()}}}
-
-
-const hw3AiSessions = new Map();
-let hw3AiTarget = "";
-let hw3AiBound = false;
-const HW3_AI_API = window.S2D2_AI_API || "https://s2d2-paper-ai.onrender.com";
-function hw3QuestionText(q){
- const lines=(lineText||"").split("\n");
- const start=lines.findIndex(x=>x.startsWith("# Q"+q+"."));
- if(start<0)return "";
- let end=lines.findIndex((x,i)=>i>start&&x.startsWith("# Q")&&x.length>3&&"12345678".includes(x[3]));
- return lines.slice(start,end<0?lines.length:end).join("\n");
-}
-function hw3AiEntries(q){
- const lines=hw3QuestionText(q).split("\n");
- const entries=[{value:"Q"+q+"|all",label:"Q"+q+" 전체"}];
- for(let i=1;i<lines.length;i++){
-  const line=lines[i],hashes=(line.match(/^#+/)||[""])[0];
-  if(hashes.length<2||line[hashes.length]!==" ")continue;
-  const label=line.slice(hashes.length).trim().replace(/[`*_]/g,"");
-  if(!label)continue;
-  entries.push({value:"Q"+q+"|"+i,label});
- }
- return entries;
-}
-function hw3AiContext(target){
- const all=hw3QuestionText(state.q);
- if(!target||target.endsWith("|all"))return all;
- const lineNo=Number(target.split("|")[1]),lines=all.split("\n");
- if(!Number.isInteger(lineNo)||!lines[lineNo])return all;
- const hashes=(lines[lineNo].match(/^#+/)||[""])[0],level=hashes.length;
- if(level<2)return all;
- let end=lines.findIndex((x,i)=>{
-  if(i<=lineNo)return false;
-  const next=(x.match(/^#+/)||[""])[0];
-  return next.length>=2&&next.length<=level&&x[next.length]===" ";
- });
- return lines.slice(lineNo,end<0?lines.length:end).join("\n");
-}
-function hw3AiAdd(role,content,citations){
- const chat=$("#hw3AiChat");if(!chat)return null;
- const el=document.createElement("div");el.className="hw3-ai-msg "+(role==="user"?"user":"bot");el.textContent=content;
- if(citations&&citations.length){const cite=document.createElement("span");cite.className="cite";cite.textContent="근거: "+citations.map(c=>typeof c==="string"?c:(c.section||c.title||c.ref||"학습자료")).join(" · ");el.appendChild(cite)}
- chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el;
-}
-function hw3AiRenderHistory(){
- const chat=$("#hw3AiChat");if(!chat)return;chat.innerHTML="";
- const history=hw3AiSessions.get(hw3AiTarget)||[];
- if(!history.length){hw3AiAdd("bot","안녕하세요. HW3 문제별 AI 튜터입니다.\n\n선택한 소문항의 영문 지문과 해설을 기준으로 질문할 수 있습니다. 수식의 출처, 각 항의 의미, 생략된 대수 계산, FOC/SOC, 경제적 직관을 단계별로 설명하겠습니다.\n\n원문에서 확인되지 않는 내용은 추측하지 않고 구분하겠습니다.");return}
- history.forEach(m=>hw3AiAdd(m.role==="assistant"?"bot":"user",m.content,m.citations||[]));
-}
-function hw3AiSyncTarget(){
- const sidebar=$("#hw3AiSidebar"),select=$("#hw3AiTarget");if(!sidebar||!select)return;
- const enabled=state.homework==="HW3";sidebar.style.display=enabled?"flex":"none";document.body.classList.toggle("hw3-ai-visible",enabled);
- const toggle=$("#hw3AiOpen");if(toggle)toggle.style.display=enabled?"block":"none";if(!enabled)return;
- const entries=hw3AiEntries(state.q);
- select.innerHTML=entries.map(e=>'<option value="'+esc(e.value)+'">'+esc(e.label)+'</option>').join("");
- const preferred=hw3AiTarget.startsWith("Q"+state.q+"|")&&entries.some(e=>e.value===hw3AiTarget)?hw3AiTarget:entries[0].value;
- hw3AiTarget=preferred;select.value=preferred;hw3AiRenderHistory();
- if(hw3AiBound)return;hw3AiBound=true;
- select.addEventListener("change",()=>{hw3AiTarget=select.value;hw3AiRenderHistory()});
- const form=$("#hw3AiForm"),input=$("#hw3AiQuestion"),send=$("#hw3AiSend");
- const ask=async(raw)=>{
-  const q=String(raw||"").trim();if(!q||send.disabled)return;
-  const key=hw3AiTarget,history=hw3AiSessions.get(key)||[];
-  hw3AiAdd("user",q);history.push({role:"user",content:q});input.value="";send.disabled=true;send.textContent="답변 생성 중…";
-  const context=hw3AiContext(key).slice(0,14000);
-  const examContext=state.mode==="exam"&&exam[state.q]?"\n\n현재 Exam Solution 핵심식:\n"+exam[state.q].equations+"\n검산 포인트: "+exam[state.q].check:"";
-  const contextualQuestion="당신은 IMEN582 Homework 3 전용 게임이론 튜터다. 아래 제공된 원문과 해설을 최우선 근거로 한국어로 답하라. 원문 기호와 용어를 유지하라. 수식 유도 질문에는 중간 대수 단계를 생략하지 말고 한 줄씩 보이라. 각 항의 출처와 의미, FOC/SOC, 확률 가중의 의미를 구분하라. 문맥에 없는 사실은 만들지 말고 확인 불가라고 밝혀라.\n\n[학습 위치] Homework 3 Q"+state.q+", "+(select.selectedOptions[0]?select.selectedOptions[0].textContent:"전체")+", "+state.mode+" mode\n\n[원문 및 해설]\n"+context+examContext+"\n\n[학생 질문]\n"+q;
-  const loading=hw3AiAdd("bot","HW3 원문과 해설을 확인하고 있습니다…");
-  try{
-   const res=await fetch(HW3_AI_API.replace(/\/$/,"")+"/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:contextualQuestion,history:history.slice(-10),page:"hw3-problem-learning",source:"homework3_solution"})});
-   const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error("HTTP "+res.status+(data.detail?" · "+data.detail:""));
-   loading.remove();const answer=data.answer||data.response||"답변을 생성하지 못했습니다.";hw3AiAdd("bot",answer,data.citations||data.sources||[]);
-   history.push({role:"assistant",content:answer,citations:data.citations||data.sources||[]});
-   if(window.renderMathInElement)renderMath($("#hw3AiChat"));
-   $("#hw3AiStatus").textContent="AI 서버 연결됨";
-  }catch(e){loading.remove();hw3AiAdd("bot","AI 답변 서버 연결 실패: "+e.message+" · S2D2 AI 백엔드 상태를 확인해야 합니다.")}
-  finally{hw3AiSessions.set(key,history);send.disabled=false;send.textContent="질문하기 ↑"}
- };
- form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});
- input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
- document.querySelectorAll("[data-ai-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.aiPrompt;ask(input.value)}));
- $("#hw3AiClose").addEventListener("click",()=>$("#hw3AiSidebar").classList.remove("open"));
- $("#hw3AiOpen").addEventListener("click",()=>$("#hw3AiSidebar").classList.add("open"));
- $("#hw3AiStatus").textContent="S2D2 AI 백엔드 설정됨";
-}
-
 function render(){nav();renderLearn();}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
 loadDocs().then(render).catch(e=>{app.innerHTML='<section class="panel"><h2>학습 문서 로드 실패</h2><p>'+esc(e.message)+'</p><p class="muted">GitHub 저장소의 EXAM_METHOD 폴더가 배포 경로에 포함되어 있는지 확인하세요.</p></section>'});

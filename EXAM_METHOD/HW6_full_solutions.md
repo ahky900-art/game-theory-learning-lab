@@ -29,6 +29,36 @@ FOC=v_1-2b_1=0\Rightarrow b_1^*=v_1/2,\quad SOC=-2<0
 ### (b) Efficiency
 For \(v_1=.8,v_2=.6\), sealed-bid equilibrium bids are .4 and .3, so bidder 1 wins and total bidder payoff is .4. Sequentially bidder 2 matches .4 and wins; bidder payoff sum is .2. Lower-value bidder can win, so allocation is not efficient in general.
 
+### Line-by-line verification
+
+Bidder 2 observes \(b_1\). Matching is sufficient to win, so bidding above \(b_1\) only raises the payment. If she matches, payoff is \(v_2-b_1\); if she exits, payoff is 0. Therefore:
+\[
+v_2-b_1\ge0\iff v_2\ge b_1.
+\]
+So she matches for \(v_2>b_1\), exits for \(v_2<b_1\), and is indifferent at equality. The PDF assigns equality to matching, which is a valid best response:
+\[
+b_2^*(v_2;b_1)=
+\begin{cases}0&v_2<b_1\\b_1&v_2\ge b_1.\end{cases}
+\]
+
+Bidder 1 wins when \(v_2<b_1\). Since \(v_2\sim U[0,1]\), density \(f(v_2)=1\):
+\[
+P(Win_1)=P(v_2<b_1)=\int_0^{b_1}1\,dv_2=b_1
+\quad(0\le b_1\le1).
+\]
+If she wins, surplus is \(v_1-b_1\); otherwise payoff is zero:
+\[
+E[\pi_1]=b_1(v_1-b_1)=v_1b_1-b_1^2.
+\]
+FOC:
+\[
+\frac{dE[\pi_1]}{db_1}=v_1-2b_1=0
+\Rightarrow b_1^*=v_1/2.
+\]
+SOC \(=-2<0\), so it is a maximum.
+
+For efficiency, use \(v_1=.8,v_2=.6\). In the standard sealed-bid equilibrium, bids are .4 and .3, so the higher-value bidder wins. Sequentially, Bidder 2 observes .4 and matches because .6>.4; the lower-value bidder wins. This is allocative inefficiency. The sum of bidder payoffs falls from .4 to .2, but bidder payoff sum excludes seller revenue; allocation to the lower-value bidder is the clearest welfare diagnosis.
+
 ### Exam Solution
 \[
 \underbrace{v_2-b_1}_{\text{surplus from matching}}\ge0
@@ -115,6 +145,72 @@ E[w]=\frac23(28,900)+\frac13(12,100)=23,300
 \pi_P=50,000-23,300=26,700,\quad Loss=27,500-26,700=\boxed{800}
 \]
 
+### Line-by-line verification
+
+The Agent's utility is \(U(w,e)=\sqrt w-e^2\); IR requires utility at least 114. Under symmetric information, effort is observable, so the Principal can pay a fixed wage just sufficient for IR.
+
+**Effort \(e=4\):**
+\[
+\sqrt{w_L}-16\ge114
+\Rightarrow\sqrt{w_L}\ge130
+\Rightarrow w_L\ge130^2=16{,}900.
+\]
+Expected revenue:
+\[
+E[R\mid4]=\frac23(30{,}000)+\frac13(60{,}000)=40{,}000.
+\]
+Profit \(=40{,}000-16{,}900=23{,}100\).
+
+**Effort \(e=6\):**
+\[
+\sqrt{w_H}-36\ge114
+\Rightarrow\sqrt{w_H}\ge150
+\Rightarrow w_H\ge150^2=22{,}500.
+\]
+Expected revenue:
+\[
+E[R\mid6]=\frac13(30{,}000)+\frac23(60{,}000)=50{,}000.
+\]
+Profit \(=50{,}000-22{,}500=27{,}500\). Thus observable-effort benchmark selects \(e=6\).
+
+**Hidden effort: derive IC.** With high effort, high revenue probability is \(2/3\); with low effort it is \(1/3\):
+\[
+EU(6)=\frac23\sqrt{w_H}+\frac13\sqrt{w_L}-36,
+\quad
+EU(4)=\frac13\sqrt{w_H}+\frac23\sqrt{w_L}-16.
+\]
+To induce \(e=6\), require \(EU(6)\ge EU(4)\):
+\[
+\frac13\sqrt{w_H}-\frac13\sqrt{w_L}\ge20
+\Rightarrow\boxed{\sqrt{w_H}-\sqrt{w_L}\ge60}.
+\]
+
+**Hidden effort: derive IR.**
+\[
+EU(6)\ge114
+\Rightarrow\frac23\sqrt{w_H}+\frac13\sqrt{w_L}\ge150
+\Rightarrow\boxed{2\sqrt{w_H}+\sqrt{w_L}\ge450}.
+\]
+
+The Principal minimizes expected wages while satisfying both conditions. At the cost-minimizing corner, both bind:
+\[
+\sqrt{w_H}-\sqrt{w_L}=60,\quad
+2\sqrt{w_H}+\sqrt{w_L}=450.
+\]
+Let \(x=\sqrt{w_H},y=\sqrt{w_L}\). Then \(y=x-60\), so \(2x+x-60=450\), \(x=170\), \(y=110\). Hence
+\[
+w_H=170^2=28{,}900,\quad w_L=110^2=12{,}100.
+\]
+Expected wage under \(e=6\):
+\[
+E[w]=\frac23(28{,}900)+\frac13(12{,}100)=23{,}300.
+\]
+Principal profit \(=50{,}000-23{,}300=26{,}700\); information loss:
+\[
+27{,}500-26{,}700=\boxed{800}.
+\]
+**Check the PDF's e=4 comparison:** expected revenue is 40,000; expected wage is \(\frac13(28,900)+\frac23(12,100)=17,700\); profit is 22,300, below 26,700.
+
 ### Exam Solution
 \[
 IR:\underbrace{\sqrt w-e^2}_{\text{Agent utility}}\ge\underbrace{114}_{\text{reservation utility}}
@@ -167,6 +263,47 @@ w_L=w_H-\frac{20}{3}=40-\frac73w_H
 \boxed{w_H=14,\quad w_L=22/3}
 \]
 The incentive spread is \(20/3\), larger than the risk-neutral classroom benchmark \(13-8=5\). Since the agent is more pessimistic about high revenue, stronger incentives and a higher high-outcome wage are required. The source compares the Principal's expected wage cost and reports an additional \(2/3\).
+
+### Line-by-line verification
+
+The Principal and Agent do not use the same probabilities. Agent beliefs determine IC and IR; Principal beliefs determine expected wage cost and profit.
+
+Under effort \(e=2\), the Agent assigns probability .7 to high revenue and .3 to low revenue; under \(e=0\), .4 and .6:
+\[
+EU_A(2)=.7w_H+.3w_L-2,\quad EU_A(0)=.4w_H+.6w_L.
+\]
+IC:
+\[
+.7w_H+.3w_L-2\ge.4w_H+.6w_L
+\]
+\[
+.3(w_H-w_L)\ge2
+\Rightarrow w_H-w_L\ge20/3.
+\]
+IR, with reservation utility 10:
+\[
+.7w_H+.3w_L-2\ge10
+\Rightarrow .7w_H+.3w_L\ge12
+\Rightarrow w_L\ge40-\frac73w_H.
+\]
+At the cost-minimizing intersection, both bind:
+\[
+w_L=w_H-\frac{20}{3}=40-\frac73w_H.
+\]
+Multiply by 3: \(3w_H-20=120-7w_H\), so \(10w_H=140\), \(w_H=14\), \(w_L=22/3\).
+
+Check Agent utility:
+\[
+EU_A(2)=.7(14)+.3(22/3)-2=10,
+\quad EU_A(0)=.4(14)+.6(22/3)=10.
+\]
+Both IR and IC bind. The Agent is indifferent between working and shirking; weak IC makes work a best response, but strict implementation would require a small extra incentive.
+
+Principal's expected wage cost uses the Principal's .8/.2 beliefs:
+\[
+E_P[w]_{new}=.8(14)+.2(22/3)=38/3.
+\]
+Classroom benchmark cost is \(.8(13)+.2(8)=12\). The increase is \(38/3-12=2/3\), so Principal profit falls by \(2/3\) when expected revenue is unchanged. Under the Agent's beliefs, the old contract gives \(.7(13)+.3(8)-2=9.5<10\), so it violates the new IR condition.
 
 ### Exam Solution
 \[
@@ -233,6 +370,38 @@ U(Work)>U(Shirk)
 \Rightarrow\frac14(w_M-w)>e
 \Rightarrow\boxed{w_M>w+4e}
 \]
+
+### Line-by-line verification
+
+Promotion probability is
+\[
+P_1=P(q_1>q_2)+\frac12P(q_1=q_2),
+\]
+because Worker 1 wins outright when output is higher and wins half the time on a tie.
+
+**Both work:** \(P(H,0)=1/4\); ties occur at \((H,H)\) and \((0,0)\), total \(1/2\). Thus \(P_1=1/4+(1/2)(1/2)=1/2\).
+
+**Both shirk:** outputs tie at zero with probability 1. Thus \(P_1=0+(1/2)(1)=1/2\).
+
+**Worker 1 works, Worker 2 shirks:** Worker 1 wins outright with probability \(1/2\) and ties with probability \(1/2\). Thus \(P_1=1/2+(1/2)(1/2)=3/4\). By symmetry, if Worker 1 shirks and Worker 2 works, Worker 1's promotion probability is \(1/4\).
+
+**Incentive condition when both are meant to work.** Hold the other worker at Work. If I Work, my promotion probability is \(1/2\), so
+\[
+U(Work\mid Work)=\frac12w_M+\frac12w-e.
+\]
+If I Shirk while the other Works, I only get promoted when the other worker produces 0 and I win the tie-break: probability \((1/2)(1/2)=1/4\). Therefore
+\[
+U(Shirk\mid Work)=\frac14w_M+\frac34w.
+\]
+Subtract:
+\[
+U(Work)-U(Shirk)=\frac14(w_M-w)-e.
+\]
+Strict preference for Work requires
+\[
+\boxed{w_M>w+4e}.
+\]
+At equality the worker is indifferent, so Work remains a weak best response but is not strictly induced. The PDF averages over the other worker's effort states with 1/2 weights even though no such probability is stated in the question; the unilateral comparison above avoids that unsupported assumption and gives the same threshold.
 
 ### Exam Solution
 \[

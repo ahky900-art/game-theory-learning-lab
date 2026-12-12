@@ -71,6 +71,59 @@ i_1(1/2)=\frac{10(1/2)}{5/2}=2
 \]
 Thus Firm 1's investment decreases. A higher \(p\) makes Firm 2 more likely low-cost and more aggressive; investments are strategic substitutes.
 
+### Line-by-line verification
+
+**Firm 2's best response.** Firm 2 knows its own type, so solve separately:
+\[
+\pi_2=i_2(10-i_1)-c_2i_2^2.
+\]
+Differentiate with respect to \(i_2\), holding \(i_1\) fixed:
+\[
+\frac{\partial\pi_2}{\partial i_2}=10-i_1-2c_2i_2=0
+\Rightarrow i_2^*=\frac{10-i_1}{2c_2}.
+\]
+The second derivative is \(-2c_2<0\), so this is a maximum. For \(c_{2L}=1/2\), \(i_{2L}=10-i_1\); for \(c_{2H}=1\), \(i_{2H}=(10-i_1)/2\).
+
+**Firm 1's expected payoff.** Firm 1 does not know Firm 2's type, so multiply each type-contingent payoff by its probability:
+\[
+E[\pi_1]=p[i_1(10-i_{2L})-i_1^2]+(1-p)[i_1(10-i_{2H})-i_1^2].
+\]
+Collect terms and use \(p+(1-p)=1\):
+\[
+E[\pi_1]=i_1[10-pi_{2L}-(1-p)i_{2H}]-i_1^2.
+\]
+Differentiate:
+\[
+10-pi_{2L}-(1-p)i_{2H}-2i_1=0
+\Rightarrow 2i_1=10-E[i_2].
+\]
+Substitute the two responses:
+\[
+\begin{aligned}
+E[i_2]&=p(10-i_1)+(1-p)\frac{10-i_1}{2}\\
+&=(10-i_1)\left[p+\frac{1-p}{2}\right]
+=(10-i_1)\frac{1+p}{2}.
+\end{aligned}
+\]
+Therefore
+\[
+2i_1=10-(10-i_1)\frac{1+p}{2}.
+\]
+Multiply by 2, expand, and collect \(i_1\):
+\[
+4i_1=20-10(1+p)+(1+p)i_1
+\Rightarrow(3-p)i_1=10(1-p).
+\]
+Hence
+\[
+i_1^*=\frac{10(1-p)}{3-p},\quad
+i_{2L}^*=10-i_1^*=\frac{20}{3-p},\quad
+i_{2H}^*=\frac{10-i_1^*}{2}=\frac{10}{3-p}.
+\]
+**Comparative statics:** \(i_1(1/3)=5/2=2.5\), while \(i_1(1/2)=2\), so Firm 1's investment decreases. A higher \(p\) makes low-cost, more aggressive Firm 2 more likely; investments are strategic substitutes.
+
+**Check:** Firm 1's low-cost payoff must carry the weight \(p\). Omitting it changes the model.
+
 ### Exam Solution
 \[
 \underbrace{i_2(10-i_1)}_{\text{revenue}}-
@@ -150,6 +203,73 @@ P_f=154-8Q_f\approx56.7833,\quad P_r=154-8Q_r\approx55.7833
 \]
 Using equilibrium prices gives \(\pi_{1f}\approx283.32,\pi_{2f}\approx309.80\), and \(\pi_{1r}\approx277.39,\pi_{2r}\approx322.37\). Firm 1's ex-ante expected profit is \(0.65(283.32)+0.35(277.39)\approx281.24\). The PDF's printed price/profit figures are OCR-damaged; these values are recalculated from its stated demand and equilibrium quantities.
 
+### Line-by-line verification
+
+**1. Profit construction.** \(Q=q_1+q_2\), \(P=154-8Q\), and profit is sales revenue minus variable cost:
+\[
+\pi_i=Pq_i-c_iq_i=(P-c_i)q_i.
+\]
+
+**2. Firm 2 knows its own cost type.**
+\[
+\pi_2=[154-8(q_1+q_2)-c_2]q_2
+=-8q_2^2+(154-8q_1-c_2)q_2.
+\]
+\[
+\frac{\partial\pi_2}{\partial q_2}
+=-16q_2+154-8q_1-c_2=0
+\Rightarrow q_2^*=\frac{154-8q_1-c_2}{16}.
+\]
+SOC \(=-16<0\). Insert \(c_2=7\) and \(5\):
+\[
+q_{2f}=\frac{147-8q_1}{16},\qquad
+q_{2r}=\frac{149-8q_1}{16}.
+\]
+
+**3. Firm 1 does not know the type.** Its expected profit is
+\[
+\begin{aligned}
+E[\pi_1]={}&.65[154-8(q_1+q_{2f})-9]q_1\\
+&+.35[154-8(q_1+q_{2r})-9]q_1\\
+={}&-8q_1^2+(145-5.2q_{2f}-2.8q_{2r})q_1.
+\end{aligned}
+\]
+FOC:
+\[
+-16q_1+145-5.2q_{2f}-2.8q_{2r}=0.
+\]
+Substitute the type responses:
+\[
+16q_1=145-\frac{5.2(147-8q_1)+2.8(149-8q_1)}{16}.
+\]
+The numerator is \(764.4+417.2-64q_1=1181.6-64q_1\), so
+\[
+16q_1=145-73.85+4q_1
+\Rightarrow12q_1=71.15
+\Rightarrow q_1=\frac{1423}{240}.
+\]
+Back-substitution gives \(q_{2f}=2987/480\) and \(q_{2r}=3047/480\).
+
+**4. Verify quantities and prices.**
+\[
+Q_f=\frac{5833}{480},\quad Q_r=\frac{5893}{480}.
+\]
+\[
+P_f=154-8Q_f=\frac{3407}{60}\approx56.7833,\quad
+P_r=154-8Q_r=\frac{3347}{60}\approx55.7833.
+\]
+
+**5. Verify profits.**
+\[
+\pi_{1f}=(P_f-9)q_1\approx283.315,\quad
+\pi_{1r}=(P_r-9)q_1\approx277.386.
+\]
+\[
+\pi_{2f}=(P_f-7)q_{2f}\approx309.798,\quad
+\pi_{2r}=(P_r-5)q_{2r}\approx322.368.
+\]
+Firm 1's ex-ante expected profit is \(.65(283.315)+.35(277.386)\approx281.240\). Its realized profit is **not** identical in the two states; only its ex-ante expectation is one number. The PDF's price figures are OCR-unclear; the values above are recalculated from its stated demand and equilibrium quantities.
+
 ### Exam Solution
 \[
 \underbrace{(P-c_2)q_2}_{\text{Firm 2 profit}}
@@ -204,6 +324,36 @@ High type free-rides if:
 \boxed{1/4\le p\le3/4}
 \]
 
+### Line-by-line verification
+
+If at least one player Pays, both receive benefit 4; a player who Pays bears their own cost \(c_i\). If both Free-ride, the good is not provided and payoff is 0.
+
+**(a) \(c_1=c_2=1\).** If the other player Pays, my Pay payoff is \(4-1=3\), while Free gives 4, so Free is better. If the other Free-rides, Pay gives 3 while Free gives 0, so Pay is better. The mutual best responses are \((Pay,Free)\) and \((Free,Pay)\).
+
+**(b) Private costs.** High cost 3 occurs with probability \(p\); low cost 1 occurs with probability \(1-p\). Under the proposed strategy, low types Pay and high types Free-ride. Thus the opponent Pays with probability \(1-p\).
+
+If I Pay, I receive 4 and pay \(c_i\), irrespective of the opponent's action:
+\[
+E[\pi_i(Pay)\mid c_i]=4-c_i.
+\]
+If I Free-ride, I receive 4 only when the opponent Pays:
+\[
+E[\pi_i(Free)]=4(1-p)+0\cdot p=4(1-p).
+\]
+Low type \(c_i=1\) must prefer Pay:
+\[
+3\ge4(1-p)\Rightarrow3\ge4-4p\Rightarrow p\ge1/4.
+\]
+High type \(c_i=3\) must prefer Free:
+\[
+4(1-p)\ge1\Rightarrow4-4p\ge1\Rightarrow p\le3/4.
+\]
+Together:
+\[
+\boxed{1/4\le p\le3/4}.
+\]
+At endpoints one type is indifferent; weak best responses are sufficient for Nash equilibrium. The PDF uses \(q\) for the probability the opponent Pays; under the proposed strategy \(q=1-p\).
+
 ### Exam Solution
 \[
 \underbrace{E[\pi(Pay)]}_{\text{benefit less own cost}}=4-c_i,\quad
@@ -241,6 +391,30 @@ Sender payoff table from the supplied solution:
 - Pooling R: on-path \(q=1/2\). Since \(q<2/3\), Receiver chooses d. The sender payoff is (3,2). To deter type t2 from deviating to L and obtaining 3, Receiver must choose u after L; this is optimal when off-path belief \(p>1/3\). Thus \([(R,R),(d,u),q=1/2]\) is a PBE for \(p>1/3\).
 - Separating (L,R): beliefs \(p=1,q=0\), Receiver plays u after L and d after R. Type \(t_1\) gets 1 on path but deviates to R for 3. Not PBE.
 - Separating (R,L): beliefs \(q=1,p=0\), Receiver plays u after R and d after L. Type \(t_1\) gets 0 on path but deviates to L for 2. Not PBE.
+
+### Line-by-line verification
+
+Let \(p=P(t_1\mid L)\), \(q=P(t_1\mid R)\). They are different posteriors after different messages.
+
+**Receiver after L:**
+\[
+EU_R(u\mid L)=2p,\quad EU_R(d\mid L)=1-p.
+\]
+Thus \(u\) is optimal iff \(2p\ge1-p\), or \(p\ge1/3\). At equality Receiver is indifferent.
+
+**Receiver after R:**
+\[
+EU_R(u\mid R)=q,\quad EU_R(d\mid R)=2(1-q).
+\]
+Thus \(u\) is optimal iff \(q\ge2(1-q)\), or \(q\ge2/3\). Do not reuse the L threshold for R.
+
+**Pooling L:** Bayes gives \(p=1/2\); Receiver chooses \(u\). Sender payoffs are \(t_1=1,t_2=0\). Type \(t_2\) deviates to R and obtains either 1 or 2, whichever Receiver action is chosen. Pooling L cannot be sustained.
+
+**Pooling R:** Bayes gives \(q=1/2\); Receiver chooses \(d\). Sender payoffs are \(t_1=3,t_2=2\). To deter \(t_2\) from deviating to L, Receiver must choose \(u\) after L, giving \(t_2=0\) rather than 3. This is optimal if \(p\ge1/3\). Hence pooling R is supportable with off-path belief \(p\ge1/3\). The PDF states \(p>1/3\); equality also works because Receiver may choose \(u\) when indifferent.
+
+**Separating \((L,R)\):** Bayes gives \((p,q)=(1,0)\); Receiver chooses \((u,d)\). Type \(t_1\) gets 1 on path but 3 by deviating to R, so it deviates.
+
+**Separating \((R,L)\):** Bayes gives \((q,p)=(1,0)\); Receiver chooses \((u,d)\) after \((R,L)\), respectively. Type \(t_1\) gets 0 on path but 2 by deviating to L, so it deviates. Neither separating candidate is a PBE.
 
 ### Exam Solution
 \[
@@ -286,6 +460,34 @@ Pooling High gives on-path posterior \(\mu_H=1/3\). Since \(1/3<1/2\), Defendant
 \[
 \boxed{[(High,High),(Reject,Reject),\mu_H=1/3,\mu_L<1/4]}
 \]
+
+### Line-by-line verification
+
+Let \(\mu=P(Strong\mid offer)\). Accepting offer \(m\) gives Defendant \(-m\), regardless of Plaintiff's type. Rejecting leads to trial: Defendant gets \(-4\) against Strong and 0 against Weak:
+\[
+EU_D(Accept)=-m,\quad EU_D(Reject)=-4\mu.
+\]
+Accept iff
+\[
+-m\ge-4\mu\iff\mu\ge m/4.
+\]
+Therefore Low (\(m=1\)) is accepted for \(\mu\ge1/4\); High (\(m=2\)) is accepted for \(\mu\ge1/2\).
+
+**Separating Strong-Low / Weak-High:** beliefs are \(\mu_L=1,\mu_H=0\); Defendant accepts Low and rejects High. Strong gets 1 but deviates to High, is rejected, and gets 3. Weak gets \(-1\) but deviates to Low and gets 1. Not PBE.
+
+**Separating Strong-High / Weak-Low:** beliefs are \(\mu_H=1,\mu_L=0\); Defendant accepts High and rejects Low. Strong gets 2 but deviates to rejected Low and gets 3. Weak gets \(-1\) but deviates to accepted High and gets 2. Not PBE. Thus no pure separating PBE.
+
+**Pooling High:** both types offer High, so Bayes gives
+\[
+\mu_H=\frac{1/3}{1/3+2/3}=1/3.
+\]
+For High, Accept gives \(-2\), Reject gives \(-4/3\), so Defendant rejects. On path, Strong gets 3 and Weak gets \(-1\).
+
+After off-path Low, Defendant rejects if
+\[
+-4\mu_L\ge-1\iff\mu_L\le1/4.
+\]
+If Low is rejected, either type receives exactly its pooling payoff, so neither strictly benefits from deviating. Thus pooling High is supportable for \(\mu_L\le1/4\). The PDF states \(<1/4\); equality is also valid if Defendant chooses Reject when indifferent.
 
 ### Exam Solution
 \[

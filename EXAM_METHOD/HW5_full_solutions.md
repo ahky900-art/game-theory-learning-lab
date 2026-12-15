@@ -15,7 +15,7 @@ A_1=A_2=[0,\infty),\quad T_1=\{1\},\quad T_2=\{L,H\}
 Pr_1(L)=p,\quad Pr_1(H)=1-p,\quad Pr_2(c_1=1)=1
 \]
 \[
-\pi_1=i_1(10-i_{2L})+(1-p)i_1(10-i_{2H})-i_1^2
+\pi_1=p\,i_1(10-i_{2L})+(1-p)i_1(10-i_{2H})-i_1^2
 \]
 \[
 \pi_{2L}=i_{2L}(10-i_1)-\frac12i_{2L}^2,\quad
@@ -123,6 +123,35 @@ i_{2H}^*=\frac{10-i_1^*}{2}=\frac{10}{3-p}.
 **Comparative statics:** \(i_1(1/3)=5/2=2.5\), while \(i_1(1/2)=2\), so Firm 1's investment decreases. A higher \(p\) makes low-cost, more aggressive Firm 2 more likely; investments are strategic substitutes.
 
 **Check:** Firm 1's low-cost payoff must carry the weight \(p\). Omitting it changes the model.
+
+### 추가 상세 풀이 · 베이지안 유형별 BR의 계산을 어떻게 시작하나?
+
+기업 2는 실제 비용계수를 관찰하므로 유형 L과 H 각각 다른 투자량을 선택한다. 반면 기업 1은 유형을 못 보므로 \(p\)와 \(1-p\)로 예상투자량을 만든다.
+
+\[
+E[i_2]=p(10-i_1)+(1-p)(10-i_1)/2
+=(10-i_1)(1+p)/2.
+\]
+
+기업1의 FOC는 \(10-2i_1-E[i_2]=0\). 대입하면
+
+\[
+10-2i_1-(10-i_1)(1+p)/2=0
+\]
+
+\[
+20-4i_1-10(1+p)+i_1(1+p)=0
+\]
+
+\[
+10(1-p)-(3-p)i_1=0
+\Rightarrow i_1=\frac{10(1-p)}{3-p}.
+\]
+
+**원문 검산 주의:** 첫쪽의 기업1 기대이윤 식에서 첫 항의 \(p\)가 빠져 있으나, 뒤의 상세 전개에서는 \(p\)를 곱한다. 기대이윤 정의에 \(p\)를 반드시 넣어야 한다.
+
+**경계:** \(p=0\)이면 \((i_1,i_{2L},i_{2H})=(10/3,20/3,10/3)\); L은 발생 확률 0의 off-path 유형이지만 그 유형의 조건부 BR도 정의한다. \(p=1\)이면 \(i_1=0,\ i_{2L}=10\). SOC는 각자의 비용계수가 양수이므로 음수다.
+
 
 ### Exam Solution
 \[
@@ -270,6 +299,35 @@ P_r=154-8Q_r=\frac{3347}{60}\approx55.7833.
 \]
 Firm 1's ex-ante expected profit is \(.65(283.315)+.35(277.386)\approx281.240\). Its realized profit is **not** identical in the two states; only its ex-ante expectation is one number. The PDF's price figures are OCR-unclear; the values above are recalculated from its stated demand and equilibrium quantities.
 
+### 추가 상세 풀이 · 기댓값, 수요량, 실현이윤 구분
+
+Firm 2의 비용별 반응은 \(q_{2f}=(147-8q_1)/16,\ q_{2r}=(149-8q_1)/16\)이다. Firm 1의 이윤은 자기 수량 \(q_1\)을 선택할 때 **type별로 서로 다른** 매출가격을 확률가중한다.
+
+\[
+E[\pi_1]=q_1[145-8q_1-8(0.65q_{2f}+0.35q_{2r})].
+\]
+
+\[
+\frac{\partial E[\pi_1]}{\partial q_1}
+=145-16q_1-8(0.65q_{2f}+0.35q_{2r})=0.
+\]
+
+여기서 동시게임이므로 상대 반응을 미분하는 것이 아니라 상대의 전략값을 상수 취급한 FOC를 만든 뒤 **연립**한다. 위의 타입별 BR을 대입하면
+
+\[
+16q_1=145-\frac{0.65(147-8q_1)+0.35(149-8q_1)}{2}
+\]
+
+\[
+=145-\frac{147.7-8q_1}{2}
+=71.15+4q_1
+\Rightarrow 12q_1=71.15
+\Rightarrow q_1=\frac{1423}{240}.
+\]
+
+\(q_{2f}=\frac{2987}{480},\ q_{2r}=\frac{3047}{480}\). 각 상태 가격은 \(154-8(q_1+q_{2t})\)로 따로 계산한다. **한 개의 ex-ante 기대이윤** \(E[\pi_1]\)과 **상태별 realized profit** \(\pi_{1f},\pi_{1r}\)을 구분한다.
+
+
 ### Exam Solution
 \[
 \underbrace{(P-c_2)q_2}_{\text{Firm 2 profit}}
@@ -354,6 +412,18 @@ Together:
 \]
 At endpoints one type is indifferent; weak best responses are sufficient for Nash equilibrium. The PDF uses \(q\) for the probability the opponent Pays; under the proposed strategy \(q=1-p\).
 
+### 추가 상세 풀이 · 비대칭 정보에서 행동별 payoff 비교
+
+제시한 후보 BNE는 저비용 \(c_L=1\) 유형은 Pay, 고비용 \(c_H=3\) 유형은 Free이다. 상대방이 Pay할 확률은 \(1-p\)이다.
+
+| 본인 유형 | 본인이 Pay | 본인이 Free | 후보 유지를 위한 조건 |
+|---|---|---|---|
+| Low, \(c=1\) | \(4-1=3\) | \(4(1-p)\) | \(3\ge4(1-p)\Rightarrow p\ge1/4\) |
+| High, \(c=3\) | \(4-3=1\) | \(4(1-p)\) | \(4(1-p)\ge1\Rightarrow p\le3/4\) |
+
+**왜 두 부등식의 교집합을 취하나?** 제시된 BNE는 **두 유형이 모두** 해당 행동을 최적반응으로 택할 때만 성립한다. 따라서 \(p\in[1/4,3/4]\)이다. \(p=1/4\)에서 Low 유형은 무차별, \(p=3/4\)에서 High 유형은 무차별이다. 약한 무차별은 BNE를 배제하지 않는다.
+
+
 ### Exam Solution
 \[
 \underbrace{E[\pi(Pay)]}_{\text{benefit less own cost}}=4-c_i,\quad
@@ -415,6 +485,15 @@ Thus \(u\) is optimal iff \(q\ge2(1-q)\), or \(q\ge2/3\). Do not reuse the L thr
 **Separating \((L,R)\):** Bayes gives \((p,q)=(1,0)\); Receiver chooses \((u,d)\). Type \(t_1\) gets 1 on path but 3 by deviating to R, so it deviates.
 
 **Separating \((R,L)\):** Bayes gives \((q,p)=(1,0)\); Receiver chooses \((u,d)\) after \((R,L)\), respectively. Type \(t_1\) gets 0 on path but 2 by deviating to L, so it deviates. Neither separating candidate is a PBE.
+
+### 추가 상세 풀이 · PBE는 belief, Receiver BR, Sender IC가 모두 필요
+
+베이즈 신념은 서로 다른 메시지에 대해 \(p=P(t_1\mid L),q=P(t_1\mid R)\)이다. Receiver는 L 후 \(EU(u)=2p, EU(d)=1-p\)이므로 \(u\) iff \(p\ge1/3\). R 후 \(EU(u)=q,EU(d)=2(1-q)\)이므로 \(u\) iff \(q\ge2/3\).
+
+**Pooling R 예시:** 둘 다 R이면 \(q=1/2\), Receiver는 R 후 d를 선택한다. 이때 Sender payoff는 \(t_1=3,t_2=2\). L로 이탈했을 때 Receiver가 u를 선택하도록 off-path belief \(p\ge1/3\)을 설정하면 이탈 payoff는 \(t_1=1,t_2=0\)으로 낮다. 따라서 pooling R은 지속가능하다. **\(p=1/3\)에서도** Receiver가 무차별 상태에서 u를 택하면 가능하다. 원문 수식의 \(p>1/3\)은 충분조건이고 \(\ge\)도 허용된다.
+
+Separating (L,R)에서 \(t_1\)이 L의 보수 1 대신 R로 이탈하면 3을 얻는다. Separating (R,L)에서 \(t_1\)이 R의 보수 0 대신 L로 이탈하면 2를 얻는다. 따라서 **신념이 Bayes와 일치해도 Sender IC를 위반하면 PBE가 아니다.**
+
 
 ### Exam Solution
 \[
@@ -488,6 +567,19 @@ After off-path Low, Defendant rejects if
 -4\mu_L\ge-1\iff\mu_L\le1/4.
 \]
 If Low is rejected, either type receives exactly its pooling payoff, so neither strictly benefits from deviating. Thus pooling High is supportable for \(\mu_L\le1/4\). The PDF states \(<1/4\); equality is also valid if Defendant chooses Reject when indifferent.
+
+### 추가 상세 풀이 · 원고·피고의 합의금 신호게임
+
+피고의 믿음 \(\mu=P(Strong\mid offer)\)에서 합의 \(m\) 수락 보수는 \(-m\), 재판 거절 보수는 \(-4\mu\)다.
+
+\[
+-m\ge-4\mu\Rightarrow\mu\ge m/4.
+\]
+
+Low 합의 \(m=1\)은 \(\mu\ge1/4\), High 합의 \(m=2\)는 \(\mu\ge1/2\)일 때 수락한다. 둘 다 High를 제안하면 on-path \(\mu_H=1/3\): 피고가 High를 수락할 때 \(-2\), 거절할 때 \(-4/3\). 따라서 거절. off-path Low를 받으면 \(\mu_L\le1/4\)와 **무차별시 Reject를 택하는 규칙**으로 역시 거절한다. 어느 원고 유형도 메시지 변경으로 결과를 바꾸지 못하므로 pooling PBE가 된다.
+
+**시험 체크:** Posterior가 prior \(1/3\)과 같은 것은 실제 사용되는 **pooling High 경로**에서만 자동이다. 사용되지 않은 Low 메시지에서는 신념이 Bayes에 의해 고정되지 않지만 Receiver의 BR과 Sender의 일탈유인을 만족해야 한다.
+
 
 ### Exam Solution
 \[

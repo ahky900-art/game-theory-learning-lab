@@ -2,113 +2,511 @@
 
 원문: 사용자가 첨부한 Homework Assignment 2. HW3 기존처럼 **영문 문제 의미 → 목표 → 각 소문항 Step → 식 도출 → 검산 → 시험용 요약**을 사용한다. 풀이에서 \(D\)는 수요, \(q\)는 주문량이다.
 
-## Q1. Sequential investment — normal form, NE, SPNE
+## Q1. Sequential investment — tree → normal form → NE → SPNE
 
 ### Full Solution
-**문제 해석:** P1이 I(투자)/N(미투자), I 후 P2가 A(수락)/R(거절), R이면 P1이 C(계속)/W(철수)를 고른다. 보수는 N: (2,1), I→A: (5,4), I→R→C: (0,0), I→R→W: (1,2).
 
-**(a) Pure strategy set.** 전략(strategy)은 실제로 도달하지 않을 노드에서 무엇을 할지도 미리 지정한다. P1은 두 노드의 행동을 결합해 \(\{(I,C),(I,W),(N,C),(N,W)\}\), P2는 \(\{A,R\}\). N을 택해도 C 또는 W를 포함시키는 이유는 **complete contingent plan**이기 때문이다.
+**지문 해석:** Player 1이 먼저 새 서비스 투자 I(Invest)와 미투자 N(No invest) 중 선택한다. I를 선택했을 때만 Player 2가 제휴 A(Accept) 또는 거절 R(Reject)을 결정한다. 거절 후에는 P1이 사업을 독립적으로 계속할 C(Continue) 또는 철수 W(Withdraw)를 결정한다. 순서가 있기 때문에 **동적·완전정보 게임**이며 마지막 의사결정부터 해석하는 backward induction을 쓴다.
 
-**(b) 정상형 보수행렬**
-| P1 \ P2 | A | R |
+#### 원문 게임트리를 문자로 재구성
+
+\[
+P1\; \xrightarrow{N}\;(2,1)
+\]
+
+\[
+P1\;\xrightarrow{I}\;P2
+\begin{cases}
+A\to(5,4)\\
+R\to P1:
+\begin{cases}
+C\to(0,0)\\
+W\to(1,2)
+\end{cases}
+\end{cases}
+\]
+
+왼쪽 payoff는 P1의 효용, 오른쪽 payoff는 P2의 효용이다.
+
+#### (a) 전략집합 — 왜 P1이 2개가 아닌 4개인가?
+
+단순 행동(action)은 현재 노드에서 I 또는 N처럼 한 선택을 뜻한다. 반면 **순수전략(pure strategy)**은 자신의 **모든 의사결정 노드에서 할 행동을 미리 정한 완전한 계획**이다. P1은 시작 노드에서 I/N 두 가지, R 이후 노드에서 C/W 두 가지이므로
+
+\[
+\underbrace{2}_{\text{initial }I/N}\times
+\underbrace{2}_{\text{after rejection }C/W}
+=\underbrace{4}_{\text{complete plans}}.
+\]
+
+\[
+\boxed{S_1=\{(I,C),(I,W),(N,C),(N,W)\}},\quad
+\boxed{S_2=\{A,R\}}.
+\]
+
+**중요:** N을 선택하면 실제로 R 이후 노드에 도달하지 않지만, 전략은 거기서의 가상 행동도 포함해야 한다. (N,C)와 (N,W)의 실제 결과는 같지만 서로 다른 **전략**이다.
+
+#### (b) Extensive form → normal form: 4×2 각 칸 계산
+
+| P1 전체 전략 | P2 A | P2 R |
 |---|---|---|
 | (I,C) | (5,4) | (0,0) |
 | (I,W) | (5,4) | (1,2) |
 | (N,C) | (2,1) | (2,1) |
 | (N,W) | (2,1) | (2,1) |
 
-**(c) Pure NE.** P2가 A면 P1의 최대 5인 (I,C),(I,W); R이면 최대 2인 (N,C),(N,W). P1이 I를 택할 때 P2는 A의 4가 R의 0 또는 2보다 높다. P1이 N이면 P2 행동은 실제 실행되지 않아 둘 다 최적반응이다. 따라서 네 NE:
-$$
-\boxed{\{((I,C),A),((I,W),A),((N,C),R),((N,W),R)\}}.
-$$
+계산 예시:
+- ((I,C),A): P1이 I→P2가 A라서 C는 실행되지 않음 → (5,4).
+- ((I,C),R): I→R→C → (0,0).
+- ((I,W),R): I→R→W → (1,2).
+- ((N,W),A): 시작에 N으로 끝남 → (2,1). P2의 A는 실행되지 않음.
 
-**(d) Backward induction / SPNE.** 마지막 P1 노드: W payoff 1 > C payoff 0 → W. P2 노드: A payoff 4 > R 후 W payoff 2 → A. 시작 P1 노드: I 후 A payoff 5 > N payoff 2 → I. 유일한 \(\boxed{SPNE=((I,W),A)}\), 경로 I→A, 보수 (5,4). Proper subgames는 I 후 P2 노드와 R 후 P1 노드에서 시작한다.
+#### (c) 순수 NE 전부 찾기 — 서로 BR인 칸만
 
-**(e) NE와 SPNE 차이.** ((I,C),A)는 마지막 P1이 C를 선택하겠다고 약속하지만 실제 해당 노드에 오면 W를 택하므로 비신뢰적 위협/계획이다. N을 택하는 다른 두 NE도 P2가 투자 후 R을 택하도록 지정하므로 I 후 하위게임의 균형이 아니다. SPNE는 모든 하위게임에서 NE여야 한다.
+**Step 1. P2의 열을 고정해 P1의 첫 번째 보수만 세로 비교.**
+
+A열: \((5,5,2,2)\), 최대 5. 따라서 \(BR_1(A)=\{(I,C),(I,W)\}\).
+
+R열: \((0,1,2,2)\), 최대 2. 따라서 \(BR_1(R)=\{(N,C),(N,W)\}\).
+
+**Step 2. P1의 행을 고정해 P2의 두 번째 보수만 가로 비교.**
+
+\[
+BR_2(I,C)=\{A\}\quad(4>0),
+\]
+
+\[
+BR_2(I,W)=\{A\}\quad(4>2),
+\]
+
+\[
+BR_2(N,C)=BR_2(N,W)=\{A,R\}\quad(1=1).
+\]
+
+**Step 3. BR이 겹치는 네 칸.**
+
+\[
+\boxed{NE=\{((I,C),A),((I,W),A),((N,C),R),((N,W),R)\}}.
+\]
+
+**개념 검산:** (N,C)와 (N,W)가 포함되는 것은 off-path 행동 때문에 정상형에는 여러 NE가 있다는 의미다. **NE는 실제 가지 않는 노드에서의 비합리적인 행동까지 배제하지 않는다.**
+
+#### (d) SPNE — 마지막 노드부터 뒤로
+
+**Step 1: R 이후 P1의 C/W 비교.**
+
+\[
+u_1(C)=0,\quad u_1(W)=1,\quad
+\boxed{W\text{ chosen because }1>0}.
+\]
+
+**Step 2: P2는 R 후 W가 발생할 것을 안다.**
+
+\[
+u_2(A)=4,\quad u_2(R\to W)=2,\quad
+\boxed{A\text{ chosen because }4>2}.
+\]
+
+**Step 3: 최초 P1은 I 후 A가 발생할 것을 안다.**
+
+\[
+u_1(I\to A)=5,\quad u_1(N)=2,\quad
+\boxed{I\text{ chosen because }5>2}.
+\]
+
+따라서
+
+\[
+\boxed{SPNE=((I,W),A)},\quad
+\boxed{\text{equilibrium path }I\to A},\quad
+\boxed{(u_1,u_2)=(5,4)}.
+\]
+
+Proper subgames는 I 후 P2의 결정 노드에서 시작하는 게임과 R 후 P1 결정 노드에서 시작하는 게임이다. **모든** 하위게임에서도 NE를 만족하는 것이 SPNE의 추가 요구조건이다.
+
+#### (e) 왜 나머지 NE는 subgame perfect가 아닌가?
+
+| Normal-form NE | SPNE 실패 이유 |
+|---|---|
+| ((I,C),A) | R 후 하위게임에서 P1이 C(0)보다 W(1)를 선호함. C는 신뢰할 수 없는 후속계획 |
+| ((N,C),R) | R 후 C도 비합리적이고, I 후 P2는 R보다 A를 선호 |
+| ((N,W),R) | R 후 W는 맞지만 I 후 P2는 R보다 A를 선호 |
+
+**시험용 영어:** “A Nash equilibrium need not be subgame perfect because it may prescribe non-credible actions at off-path nodes.”
+
+**혼동 방지:** SPNE는 항상 NE이지만 NE가 항상 SPNE인 것은 아니다. **Normal form에서 NE를 구하는 것**과 **실제 플레이 경로만 쓰는 것**도 다르다.
 
 ### Exam Solution
-P1 4가지 complete plans, P2 2가지. Matrix 작성 → 열별 P1 BR, 행별 P2 BR → NE 4개. Backward: \(W(1>0)\rightarrow A(4>2)\rightarrow I(5>2)\); SPNE \(((I,W),A)\).
 
-## Q2. Stackelberg vs Cournot (linear demand)
+1. Strategies: \(S_1=\{(I,C),(I,W),(N,C),(N,W)\}\), \(S_2=\{A,R\}\).
+2. P1 BR: \(BR_1(A)=\{(I,C),(I,W)\}\), \(BR_1(R)=\{(N,C),(N,W)\}\).
+3. P2 BR: \(A\) if I; \(A,R\) if N.
+4. \(NE=\{((I,C),A),((I,W),A),((N,C),R),((N,W),R)\}\).
+5. Backward induction: \(\underbrace{1>0}_{W>C}\Rightarrow W;\ \underbrace{4>2}_{A>R}\Rightarrow A;\ \underbrace{5>2}_{I>N}\Rightarrow I\).
+6. \(\boxed{SPNE=((I,W),A),\ u=(5,4)}\). Non-SPNE equilibria fail sequential rationality in proper subgames.
+
+## Q2. Stackelberg (선행·후행) versus Cournot (동시 선택)
 
 ### Full Solution
-**원문:** \(P=100-q_1-q_2\), \(C_1=10q_1\), \(C_2=20q_2\). Stackelberg에서 Firm 1 선행, Firm 2 후행이다.
 
-**(a) 후행기업의 최적반응.**
-$$
-\pi_2=(P-20)q_2=(80-q_1-q_2)q_2
-=(80-q_1)q_2-q_2^2.
-$$
-$$
+**문제 원문 수치:** 동질제품, 역수요 \(P(Q)=100-Q=100-q_1-q_2\). Firm 1의 비용 \(C_1=10q_1\), Firm 2의 비용 \(C_2=20q_2\). 모든 생산량은 0 이상, 설비 용량 제약 없음.
+
+**구분해야 할 게임:** Stackelberg에서는 Firm 1이 \(q_1\)을 먼저 정하고 Firm 2가 그것을 본 뒤 \(q_2\)를 정한다(동적 게임). Cournot에서는 서로 관찰하지 않고 생산량을 **동시에** 결정한다(정적 게임).
+
+#### (a) 후발 Firm 2의 BR — 왜 먼저 푸는가?
+
+**Step 1. 가격 × 생산량 − 생산비용:**
+
+\[
+\begin{aligned}
+\pi_2(q_1,q_2)
+&=\underbrace{P(Q)q_2}_{\text{revenue}}-\underbrace{20q_2}_{\text{cost}}\\
+&=(100-q_1-q_2)q_2-20q_2\\
+&=(80-q_1-q_2)q_2\\
+&=80q_2-q_1q_2-q_2^2.
+\end{aligned}
+\]
+
+**Step 2. \(q_2\)로 편미분한다.** Firm 2가 움직일 때 이미 정해진 \(q_1\)은 상수로 둔다.
+
+\[
+\frac{\partial\pi_2}{\partial q_2}
+=80-q_1-2q_2=0
+\Rightarrow 2q_2=80-q_1
+\Rightarrow q_2=\frac{80-q_1}{2}.
+\]
+
+**Step 3. SOC 및 경계.**
+
+\[
+\frac{\partial^2\pi_2}{\partial q_2^2}=-2<0.
+\]
+
+그래서 내부 FOC가 최대이며, 음수 생산 불가 조건까지 고려하면
+
+\[
+\boxed{BR_2(q_1)=
+\begin{cases}
+(80-q_1)/2,&0\le q_1<80,\\
+0,&q_1\ge80.
+\end{cases}}
+\]
+
+또는 \(\max\{0,(80-q_1)/2\}\)로 써도 된다. \(q_1=80\)의 FOC 값도 0이므로 두 식은 일치한다.
+
+#### (b) Stackelberg: Leader가 follower의 BR을 자신의 이윤에 대입
+
+**Step 1. 후발 대응을 예상해 시장가격 계산:**
+
+\[
+\begin{aligned}
+P&=100-q_1-\frac{80-q_1}{2}\\
+&=100-q_1-40+\frac{q_1}{2}\\
+&=\boxed{60-\frac{q_1}{2}}.
+\end{aligned}
+\]
+
+**Step 2. Firm 1의 이윤함수:**
+
+\[
+\begin{aligned}
+\pi_1&=(P-10)q_1\\
+&=(60-q_1/2-10)q_1\\
+&=(50-q_1/2)q_1\\
+&=50q_1-\frac12q_1^2.
+\end{aligned}
+\]
+
+**Step 3. Leader의 FOC/SOC:**
+
+\[
+\frac{d\pi_1}{dq_1}=50-q_1=0
+\Rightarrow\boxed{q_1^S=50}.
+\]
+
+\[
+\frac{d^2\pi_1}{dq_1^2}=-1<0.
+\]
+
+**Step 4. 다시 follower BR에 대입:**
+
+\[
+q_2^S=\frac{80-50}{2}=\boxed{15}.
+\]
+
+\[
+P^S=100-50-15=\boxed{35}.
+\]
+
+**Step 5. 수익과 이윤 계산:**
+
+\[
+\pi_1^S=(35-10)\cdot50=25\cdot50=\boxed{1250},
+\]
+
+\[
+\pi_2^S=(35-20)\cdot15=15\cdot15=\boxed{225}.
+\]
+
+**Step 6. \(q_1\ge80\) 경계를 따로 검산해야 한다.** 이 구간에서는 후발자 \(q_2=0\), 그래서
+
+\[
+\pi_1=(100-q_1-10)q_1=(90-q_1)q_1.
+\]
+
+이 식의 무제약 최대점 \(q_1=45\)는 **구간 \(q_1\ge80\) 밖**이다. 따라서 이 구간에서는 \(q_1=80\)이 최선이고
+
+\[
+\pi_1(80)=(90-80)80=800<1250.
+\]
+
+따라서 \(q_1^S=50\)은 전체 영역에서도 최적이다.
+
+#### (c) Cournot: 두 기업의 FOC를 동시에 푼다
+
+**Firm 1:**
+
+\[
+\pi_1=(100-q_1-q_2-10)q_1=(90-q_1-q_2)q_1.
+\]
+
+\[
+\frac{\partial\pi_1}{\partial q_1}=90-2q_1-q_2=0
+\Rightarrow\boxed{2q_1+q_2=90}.
+\]
+
+**Firm 2:**
+
+\[
+\pi_2=(80-q_1-q_2)q_2,\quad
 \frac{\partial\pi_2}{\partial q_2}=80-q_1-2q_2=0
-\Rightarrow q_2=(80-q_1)/2.
-$$
-\(q_2\ge0\)을 포함하여 \(\boxed{BR_2(q_1)=\max\{0,(80-q_1)/2\}}\). SOC = -2 < 0.
+\Rightarrow\boxed{q_1+2q_2=80}.
+\]
 
-**(b) 선행기업은 BR을 예상한 뒤 최적화.** \(0\le q_1<80\)이면
-$$
-P=100-q_1-\frac{80-q_1}{2}
-=60-\frac{q_1}{2}.
-$$
-$$
-\pi_1=(P-10)q_1=(50-q_1/2)q_1
-=50q_1-\frac12q_1^2.
-$$
-$$
-\frac{d\pi_1}{dq_1}=50-q_1=0\Rightarrow \boxed{q_1=50}.
-$$
-\(q_2=(80-50)/2=15,\ P=100-50-15=35\). \(\pi_1=(35-10)50=1250\), \(\pi_2=(35-20)15=225\). \(q_1\ge80\) 범위는 후발기업 0, 선발기업 이윤 \((90-q_1)q_1\); 이 범위 최대는 \(q_1=80\)의 800이므로 1250보다 낮다.
+**중간 대수 연산 생략 없이:**
 
-**(c) Cournot 동시 수량 선택.** 
-$$
-BR_1(q_2)=\max\{0,(90-q_2)/2\},\quad BR_2(q_1)=\max\{0,(80-q_1)/2\}.
-$$
-$$
-2q_1+q_2=90,\quad q_1+2q_2=80.
-$$
-\(q_2=90-2q_1\)을 아래에 대입:
-$$
-q_1+180-4q_1=80\Rightarrow3q_1=100\Rightarrow q_1=100/3.
-$$
-$$
-q_2=90-200/3=70/3,\quad Q=170/3,\quad P=130/3.
-$$
-$$
-\pi_1=(130/3-10)(100/3)=10000/9,\quad
-\pi_2=(130/3-20)(70/3)=4900/9.
-$$
-**(d)** Stackelberg \(Q=65>170/3\), Firm 1 \(1250>10000/9\)이지만 Firm 2 \(225<4900/9\). 선발자의 양산 확대가 후발자의 생산을 위축시켜 선발자 이익을 늘린다.
+첫 식에서 \(q_2=90-2q_1\).
+
+\[
+q_1+2(90-2q_1)=80
+\Rightarrow q_1+180-4q_1=80
+\]
+
+\[
+-3q_1=-100\Rightarrow \boxed{q_1^C=100/3}.
+\]
+
+\[
+q_2^C=90-2(100/3)=270/3-200/3=\boxed{70/3}.
+\]
+
+**가격 및 각 기업 이윤:**
+
+\[
+Q^C=\frac{100+70}{3}=\frac{170}{3}\approx56.667,
+\]
+
+\[
+P^C=100-\frac{170}{3}=\frac{130}{3}\approx43.333.
+\]
+
+\[
+\pi_1^C=(P^C-10)q_1^C
+=(130/3-30/3)(100/3)
+=\boxed{10000/9\approx1111.111}.
+\]
+
+\[
+\pi_2^C=(P^C-20)q_2^C
+=(130/3-60/3)(70/3)
+=\boxed{4900/9\approx544.444}.
+\]
+
+**검산:** 두 생산량 모두 0보다 크며 두 SOC가 \(-2<0\)이다.
+
+#### (d) 경쟁 방식 비교 — first-mover advantage
+
+| 지표 | Stackelberg | Cournot | 비교 |
+|---|---:|---:|---|
+| Firm 1 생산량 | 50 | \(100/3\approx33.33\) | S 더 큼 |
+| Firm 2 생산량 | 15 | \(70/3\approx23.33\) | S 더 작음 |
+| 전체 생산량 | 65 | \(170/3\approx56.67\) | S 더 큼 |
+| 시장가격 | 35 | \(130/3\approx43.33\) | S 더 낮음 |
+| Firm 1 이윤 | 1250 | \(10000/9\approx1111.11\) | S 더 큼 |
+| Firm 2 이윤 | 225 | \(4900/9\approx544.44\) | S 더 작음 |
+
+**왜 선발자가 유리한가?** Firm 1은 생산량 50을 먼저 확정해 후발자의 최적반응 \(q_2=(80-q_1)/2\)을 15까지 낮춘다. 이것은 상대의 BR을 계산하고 나서 자신이 먼저 선택할 수 있다는 **commitment advantage**이지 먼저 생산하면 무조건 유리하다는 보편 명제가 아니다.
+
+**시험에서 주의:** Cournot은 \(q_2(q_1)\)를 **Firm 1 이윤에 미리 대입하면 안 된다**. 각자가 상대 수량을 고정해 편미분하고 두 BR을 연립해야 한다. 반대로 Stackelberg는 Leader가 follower의 BR을 반드시 자신의 목적함수에 대입해야 한다.
 
 ### Exam Solution
-Follower \(q_2=(80-q_1)/2\) (nonnegative). Leader \(\pi_1=50q_1-q_1^2/2\Rightarrow q_1=50,\ q_2=15,\ P=35,\pi=(1250,225)\). Cournot \(2q_1+q_2=90,\ q_1+2q_2=80\Rightarrow(q_1,q_2)=(100/3,70/3)\).
 
-## Q3. Two periods and history-dependent SPNE
+Follower:
+\[
+\pi_2=(80-q_1-q_2)q_2,\quad
+FOC_2=80-q_1-2q_2=0
+\Rightarrow\boxed{q_2=\max\{0,(80-q_1)/2\}}.
+\]
+
+Leader (\(q_1<80\)):
+\[
+\pi_1=(90-q_1-q_2)q_1
+=\underbrace{(90-q_1-(80-q_1)/2)}_{\text{anticipated price-cost margin}}q_1
+=50q_1-\frac12q_1^2.
+\]
+
+\[
+50-q_1=0\Rightarrow q_1=50,\quad
+q_2=(80-50)/2=15,\quad P=35,
+\]
+
+\[
+\boxed{(\pi_1,\pi_2)=(1250,225)}.
+\]
+
+Cournot:
+\[
+2q_1+q_2=90,\quad q_1+2q_2=80
+\Rightarrow
+\boxed{q_1=100/3,\ q_2=70/3,\ P=130/3}.
+\]
+
+\[
+\boxed{\pi_1=10000/9,\quad\pi_2=4900/9}.
+\]
+
+Comparison: \(Q_S=65>Q_C=170/3\), \(\pi_1^S>\pi_1^C\), \(\pi_2^S<\pi_2^C\).
+
+## Q3. Two-period repeated game — stage NE, conditional strategy, SPNE
 
 ### Full Solution
-**원래 stage game**
+
+**지문 해석:** 다음의 **동일한 stage game을 총 2기** 연속 실시한다. 1기 선택결과가 모두 공개된 후 2기 행동을 정한다. 총 payoff는 1기 payoff와 2기 payoff의 **단순합(할인 없음)**이다. 2기 전략은 "**1기의 결과가 (M,M)이면 모두 R, 그렇지 않으면 모두 L**"이라고 주어졌다.
+
+#### 원래 stage payoff matrix
+
 | P1 \ P2 | L | M | R |
 |---|---|---|---|
 | L | (1,1) | (6,0) | (0,0) |
 | M | (0,6) | (4,4) | (0,0) |
 | R | (0,0) | (0,0) | (5,5) |
 
-**(a) Stage NE.** 상대 L이면 L의 payoff 1이 M,R의 0보다 높다. 상대 M이면 L의 6이 M의 4보다 높다. 상대 R이면 R의 5가 L,M의 0보다 높다. 양쪽 동일이므로 \(\boxed{(L,L),(R,R)}\). (M,M)는 각 플레이어가 L로 일방 이탈하면 4→6이어서 NE가 아니다.
+#### (a) Stage-game pure NE와 (M,M)의 판정
 
-**(b) 2기 전략:** 1기 (M,M)이면 2기에 (R,R), 그 외 여덟 가지 역사에서는 (L,L). 두 결과는 모두 stage NE이므로 각 2기 하위게임에서 일탈 유인이 없다.
+**Step 1. P2 전략(열)을 고정하고 P1 첫 보수 세로 비교.**
 
-**(c) 1기 결과에 따른 2기 보수 가산.** (M,M)만 (5,5)를 더하고 나머지는 (1,1)를 더한다.
+- 상대 L: \(\underbrace{1}_{L}>\underbrace{0}_{M}=\underbrace{0}_{R}\Rightarrow BR_1(L)=L\).
+- 상대 M: \(\underbrace{6}_{L}>\underbrace{4}_{M}>\underbrace{0}_{R}\Rightarrow BR_1(M)=L\).
+- 상대 R: \(\underbrace{5}_{R}>\underbrace{0}_{L}=\underbrace{0}_{M}\Rightarrow BR_1(R)=R\).
+
+**Step 2. P1 전략(행)을 고정하고 P2 두 번째 보수 가로 비교.** 행렬이 대칭이어서
+
+\[
+BR_2(L)=L,\quad BR_2(M)=L,\quad BR_2(R)=R.
+\]
+
+**Step 3. BR의 교점은**
+
+\[
+\boxed{NE_{\mathrm{stage}}=\{(L,L),(R,R)\}}.
+\]
+
+(M,M)에서는 양쪽이 4를 받지만 P1이나 P2가 혼자 M→L로 바꾸면 **6**을 얻는다. \(6>4\)이므로 \(\boxed{(M,M)\notin NE_{\mathrm{stage}}}\).
+
+#### (b) 2기에서 왜 모든 하위게임이 NE인가?
+
+1기의 가능한 history는 3×3=9가지다. 2기 계획을 함수로 쓰면
+
+\[
+s_i^2(h)=
+\begin{cases}
+R,&h=(M,M),\\
+L,&h\ne(M,M).
+\end{cases}
+\]
+
+**Case A. 1기 history가 (M,M).** 2기 추천행동은 (R,R). 상대 R에 대해 L의 payoff 0, M의 payoff 0, R의 payoff 5. R이 엄격 BR → 일탈 없음.
+
+**Case B. 나머지 8개 history.** 2기 추천행동 (L,L). 상대 L에 대해 L의 payoff 1, M의 payoff 0, R의 payoff 0 → L이 엄격 BR → 일탈 없음.
+
+따라서 모든 2기 하위게임에서 각 플레이어가 서로 BR이므로 continuation strategy가 sequentially rational하다. **(M,M) 자체가 stage NE일 필요는 없다.**
+
+#### (c) Modified first-period game — 각 칸에 미래 payoff 더하기
+
+기존 stage game의 1기 보수에 다음 2기 보수를 더한다:
+- 1기 (M,M) → 2기 (R,R)라서 **(5,5) 추가**.
+- 1기 다른 모든 결과 → 2기 (L,L)라서 **(1,1) 추가**.
+
+**9칸을 실제로 계산:**
+
+| 1기 선택 | 1기 보수 | 2기 보수 | 총보수 |
+|---|---|---|---|
+| (L,L) | (1,1) | (1,1) | (2,2) |
+| (L,M) | (6,0) | (1,1) | (7,1) |
+| (L,R) | (0,0) | (1,1) | (1,1) |
+| (M,L) | (0,6) | (1,1) | (1,7) |
+| (M,M) | (4,4) | (5,5) | (9,9) |
+| (M,R) | (0,0) | (1,1) | (1,1) |
+| (R,L) | (0,0) | (1,1) | (1,1) |
+| (R,M) | (0,0) | (1,1) | (1,1) |
+| (R,R) | (5,5) | (1,1) | (6,6) |
+
+따라서
+
 | P1 \ P2 | L | M | R |
 |---|---|---|---|
 | L | (2,2) | (7,1) | (1,1) |
 | M | (1,7) | (9,9) | (1,1) |
 | R | (1,1) | (1,1) | (6,6) |
 
-P1의 BR: L열 L(2>1), M열 M(9>7), R열 R(6>1). P2도 대칭. 따라서 \((L,L),(M,M),(R,R)\) 세 순수 NE.
+P1의 수정게임 BR: 상대 L→L (2 vs 1,1), M→M (9 vs 7,1), R→R (6 vs 1,1).
+P2도 똑같이 \(L\to L,M\to M,R\to R\).
 
-**(d) SPNE 경로:** 1기 (M,M) → 2기 (R,R), 합산 보수 (9,9). 1기에 M에서 L로 혼자 바꾸면 1기 payoff 6+2기 payoff 1=7로 떨어진다. 1기 (M,M)가 stage NE가 아닌데도 2기 조건부 보상 때문에 전체 SPNE의 1기 행동이 될 수 있다.
+따라서
+
+\[
+\boxed{NE_{\mathrm{modified}}=\{(L,L),(M,M),(R,R)\}}.
+\]
+
+**핵심 변화:** 원래 stage game은 (M,M)가 NE가 아니지만, 장래 보수 (R,R)를 보상으로 받도록 설계한 2기간 전체게임에서는 (M,M)가 1기 균형이 된다.
+
+#### (d) (M,M)가 처음 선택되는 SPNE 명시 및 deviation check
+
+전체 전략은 1기에 양쪽 M, 2기에는 history가 (M,M)이면 양쪽 R, 그 외이면 양쪽 L이다.
+
+균형경로:
+\[
+\boxed{(M,M)\xrightarrow{\text{history observed}}(R,R)}.
+\]
+
+경로 총보수:
+\[
+(4,4)+(5,5)=\boxed{(9,9)}.
+\]
+
+**P1이 1기에 혼자 M→L 이탈하면** (L,M) 결과 → 보수 (6,0)+(1,1)=(7,1); P1은 \(9>7\), 이탈 손해. M→R이면 (R,M) → P1 보수 1이라 더 손해.
+
+P2도 대칭적으로 M→L 이탈 시 (M,L), P2 총보수 7이고 9보다 작다. M→R 이탈 시 1이다.
+
+**2기 일탈**은 (R,R)과 (L,L)이 각각 stage NE이므로 이익 없음. 따라서 모든 하위게임에서 최적이고 **SPNE**다.
+
+**시험에서 흔한 혼동 세 가지:** (1) 반복게임의 SPNE를 **stage game에서만** 판정하지 말 것. (2) 1기 (M,M) 일탈은 현재 4→6만 비교하면 안 되고 미래의 5→1 상실까지 포함해 **9와 7을 비교**해야 한다. (3) 2기의 (L,L)을 임의의 비신뢰적 punishment로 착각하지 말 것. (L,L)도 원래 stage NE라서 믿을 수 있는 후속행동이다.
 
 ### Exam Solution
-Stage NEs \((L,L),(R,R)\), not \((M,M)\). Continue: after (M,M) → (R,R), otherwise (L,L). Modified matrix \(\begin{smallmatrix}(2,2)&(7,1)&(1,1)\\(1,7)&(9,9)&(1,1)\\(1,1)&(1,1)&(6,6)\end{smallmatrix}\), 1기 NE 세 개. (M,M) 경로 payoff 9 vs unilateral deviation 7.
+
+1. Original stage BRs: \(BR(L)=L,\ BR(M)=L,\ BR(R)=R\).
+2. Original pure NEs \(\{(L,L),(R,R)\}\), \((M,M)\) not NE because unilateral L gives 6 instead of 4.
+3. Continuation \(s_i^2(h)=R\) if \(h=(M,M)\), else \(L\). Both \((R,R),(L,L)\) are stage NEs.
+4. Modified first-period matrix:
+
+| P1 \ P2 | L | M | R |
+|---|---|---|---|
+| L | (2,2) | (7,1) | (1,1) |
+| M | (1,7) | (9,9) | (1,1) |
+| R | (1,1) | (1,1) | (6,6) |
+
+5. Modified NEs \(\{(L,L),(M,M),(R,R)\}\).
+6. SPNE 1기 \((M,M)\) → 2기 \((R,R)\); payoff \((9,9)\).
+7. Deviating 1기에 M→L gives 7, and 2기 continuation is a stage NE → no profitable deviation.
 
 ## Q4. Infinitely repeated Cournot — grim trigger
 

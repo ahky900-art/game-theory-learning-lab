@@ -162,37 +162,271 @@ $$
 ### Exam Solution
 Bertrand $(P,Q,\Pi)=(20,60,0)$; Cournot $(40,40,800)$; Monopoly $(50,30,900)$. FOC Cournot $60-2q_i-q_j=0$, Monopoly $60-2Q=0$.
 
-## Q6. Zero-sum game — primal/dual LP
+## Q6. Zero-sum game — primal / dual LP, maxmin / minmax 검산
 
 ### Full Solution
-P1 payoff matrix (P2 payoff는 음수):
-$$
-A=\begin{pmatrix}2&-1&1\\-2&3&0\\1&0&-1\end{pmatrix}.
-$$
-P1 혼합 $x=(x_1,x_2,x_3)$와 보장 payoff $v$를 둔다.
 
-**(a) Maxmin LP:** P2가 어느 열을 택해도 $v$ 이상이어야 한다.
-$$
-\max_{x,v}\ v\quad\mathrm{s.t.}\quad
-2x_1-2x_2+x_3\ge v,\ -x_1+3x_2\ge v,\ x_1-x_3\ge v,
-$$
-$$x_1+x_2+x_3=1,\quad x_i\ge0.$$
-세 열을 모두 $v=1/2$로 만드는 전략을 연립하면 $x=(4/7,5/14,1/14)$.
+**원문 해석.** 두 명의 Player가 동시에 행과 열을 선택하는 zero-sum game이다. 각 칸의 보수는 \((a_{ij},-a_{ij})\)이므로 P1이 얻는 만큼 P2가 잃는다. 문제의 (a)~(d)는 **최대보장전략 → 상대의 최소상한전략 → 원문 LP의 관계 → Nash equilibrium** 순으로 연결된다.
 
-**(b) Minmax LP:** P2 혼합 $y=(y_1,y_2,y_3)$는 P1의 어느 행 payoff도 $z$ 이하로 만든다.
-$$
-\min_{y,z}\ z,\quad
-2y_1-y_2+y_3\le z,\quad -2y_1+3y_2\le z,\quad y_1-y_3\le z,
-$$
-$$y_1+y_2+y_3=1,\quad y_j\ge0.$$
-$y=(1/2,1/2,0)$을 대입하면 행별 payoff가 $(1/2,1/2,1/2)$이므로 $z=1/2$.
+#### Step 0. Payoff matrix / 누가 무엇을 극대화하는가
 
-**(c–d)** Maxmin = Minmax = $v^*=1/2$ (minimax theorem / LP strong duality), 균형의 P1 기대보수 $1/2$, P2 기대보수 $-1/2$.
+\[
+A=\begin{pmatrix}
+2&-1&1\\
+-2&3&0\\
+1&0&-1
+\end{pmatrix}.
+\]
+
+| P1 \ P2 | Column 1 | Column 2 | Column 3 |
+|---|---:|---:|---:|
+| Row 1 | 2 | -1 | 1 |
+| Row 2 | -2 | 3 | 0 |
+| Row 3 | 1 | 0 | -1 |
+
+P1 확률 \(\mathbf x=(x_1,x_2,x_3)\), P2 확률 \(\mathbf y=(y_1,y_2,y_3)\), 각각의 합은 1이고 모든 확률이 0 이상이다. 기대보수는
+
+\[
+E[u_1]=\mathbf x^\top A\mathbf y.
+\]
+
+여기서 \(x_i\)는 **P1의 행 선택 확률**, \(y_j\)는 **P2의 열 선택 확률**이다. P1은 보수의 **하한** \(v\)를 최대화하고 P2는 보수의 **상한** \(z\)를 최소화한다.
+
+#### (a) Player 1 maxmin LP — 모든 열에 대한 보험
+
+P2가 **1열을 확정** 선택할 때 P1의 기대보수는 첫 열에 각 행 확률을 곱하여
+
+\[
+\underbrace{2x_1}_{\text{Row 1}}+
+\underbrace{(-2)x_2}_{\text{Row 2}}+
+\underbrace{x_3}_{\text{Row 3}}
+=2x_1-2x_2+x_3.
+\]
+
+같은 원리로 2열은 \(-x_1+3x_2+0x_3\), 3열은 \(x_1+0x_2-x_3\). **보장값 \(v\)는 어느 열을 당해도 지켜야 하므로 모든 열 기대보수가 \(v\) 이상**이어야 한다.
+
+\[
+\begin{aligned}
+\max_{x_1,x_2,x_3,v}\quad &v\\
+\text{s.t.}\quad
+&2x_1-2x_2+x_3\ge v &&\text{(Col 1)}\\
+&-x_1+3x_2\ge v &&\text{(Col 2)}\\
+&x_1-x_3\ge v &&\text{(Col 3)}\\
+&x_1+x_2+x_3=1,\quad x_i\ge0.
+\end{aligned}
+\]
+
+**왜 \(\ge\) 인가?** \(v\)가 P1이 *최소한* 받아야 하는 보수이기 때문이다. \(\le\)로 놓으면 P1의 목적과 반대가 된다.
+
+**Step A1. 게임값의 상한을 먼저 증명한다.** 1열 보수를 \(C_1\), 2열 보수를 \(C_2\)라고 놓으면
+
+\[
+\begin{aligned}
+C_1+C_2
+&=(2x_1-2x_2+x_3)+(-x_1+3x_2)\\
+&=x_1+x_2+x_3=1.
+\end{aligned}
+\]
+
+두 제약에서 \(C_1\ge v,\ C_2\ge v\)이므로
+
+\[
+C_1+C_2\ge2v\Rightarrow
+\boxed{v\le\tfrac12}.
+\]
+
+이것은 모든 전략에 적용되는 **upper bound**다. 단지 \(v=1/2\)라고 추측한 것이 아니다.
+
+**Step A2. 이 상한에 실제로 도달하는 확률을 계산한다.** 3개 열의 기대보수를 모두 \(1/2\)로 만드는 후보를 찾는다.
+
+\[
+\begin{cases}
+2x_1-2x_2+x_3=1/2,\\
+-x_1+3x_2=1/2,\\
+x_1-x_3=1/2,\\
+x_1+x_2+x_3=1.
+\end{cases}
+\]
+
+세 번째 식에서 \(x_3=x_1-\tfrac12\). 첫 식에 대입하면
+
+\[
+2x_1-2x_2+x_1-\tfrac12=\tfrac12
+\Rightarrow 3x_1-2x_2=1
+\Rightarrow x_2=\frac{3x_1-1}{2}.
+\]
+
+확률합에 다시 대입한다.
+
+\[
+x_1+\frac{3x_1-1}{2}+(x_1-\tfrac12)=1,
+\]
+
+\[
+2x_1+3x_1-1+2x_1-1=2
+\Rightarrow7x_1=4
+\Rightarrow\boxed{x_1=\frac47}.
+\]
+
+따라서
+
+\[
+x_2=\frac{3(4/7)-1}{2}=\frac5{14},
+\qquad
+x_3=\frac47-\frac12=\frac1{14}.
+\]
+
+\[
+\boxed{\mathbf x^*=(4/7,5/14,1/14)}.
+\]
+
+**Step A3. 세 열 payoff를 직접 검산한다.**
+
+\[
+C_1=2(4/7)-2(5/14)+1/14
+=16/14-10/14+1/14=7/14=1/2.
+\]
+
+\[
+C_2=-4/7+3(5/14)
+=-8/14+15/14=7/14=1/2.
+\]
+
+\[
+C_3=4/7-1/14=8/14-1/14=7/14=1/2.
+\]
+
+**결론:** 모든 열을 상대로 \(1/2\)를 확보하고 위에서 \(v\le1/2\)를 증명했으므로 \(\boxed{v^*=1/2}\)이다.
+
+#### (b) Player 2 minmax LP — P1의 모든 행을 1/2 이하로 제한
+
+이제 P2는 열을 확률 \(\mathbf y\)로 섞는다. P1이 **1행을 확정** 택했을 때 예상 보수는 행 보수에 열 확률을 곱한
+
+\[
+R_1=2y_1-y_2+y_3.
+\]
+
+2행은 \(R_2=-2y_1+3y_2\), 3행은 \(R_3=y_1-y_3\). P2는 **P1의 이익을 어느 행에서도 \(z\)보다 커지지 않게** 제한한다.
+
+\[
+\begin{aligned}
+\min_{y_1,y_2,y_3,z}\quad &z\\
+\text{s.t.}\quad
+&2y_1-y_2+y_3\le z &&\text{(Row 1)}\\
+&-2y_1+3y_2\le z &&\text{(Row 2)}\\
+&y_1-y_3\le z &&\text{(Row 3)}\\
+&y_1+y_2+y_3=1,\quad y_j\ge0.
+\end{aligned}
+\]
+
+**왜 \(\le\) 인가?** P2에게 \(z\)는 상대 P1이 *최대로* 얻을 수 있는 payoff의 상한이기 때문이다.
+
+**Step B1. 세 행의 payoff를 \(z=1/2\)로 만든다.** 이 문제에서는
+
+\[
+\begin{cases}
+2y_1-y_2+y_3=1/2,\\
+-2y_1+3y_2=1/2,\\
+y_1-y_3=1/2,\\
+y_1+y_2+y_3=1.
+\end{cases}
+\]
+
+세 번째 식에서 \(y_3=y_1-1/2\). 첫 식을 정리:
+
+\[
+2y_1-y_2+(y_1-1/2)=1/2
+\Rightarrow 3y_1-y_2=1
+\Rightarrow y_2=3y_1-1.
+\]
+
+확률합에 대입:
+
+\[
+y_1+(3y_1-1)+(y_1-1/2)=1
+\Rightarrow5y_1=5/2
+\Rightarrow\boxed{y_1=1/2}.
+\]
+
+그러므로 \(y_2=1/2,\ y_3=0\). **2열은 절반 사용하고 3열은 아예 사용하지 않아도 균형을 만들 수 있다.**
+
+\[
+\boxed{\mathbf y^*=(1/2,1/2,0)}.
+\]
+
+**Step B2. 세 행의 기대보수를 직접 검산한다.**
+
+\[
+R_1=2(1/2)-(1/2)+0=1/2.
+\]
+
+\[
+R_2=-2(1/2)+3(1/2)=-1+3/2=1/2.
+\]
+
+\[
+R_3=(1/2)-0=1/2.
+\]
+
+따라서 P1이 어느 행으로 바꾸더라도 \(1/2\)를 초과하지 못한다. 이것은 \(z^*\le1/2\)를 보이고 (a)의 \(v^*\ge1/2\)와 합쳐 최적성을 확정한다.
+
+#### (c) 두 LP 사이의 관계 — Primal / dual / minimax
+
+\[
+\underbrace{\max_{\mathbf x}\min_{\mathbf y}\mathbf x^\top A\mathbf y}_{\text{P1 maxmin}}
+=
+\underbrace{\min_{\mathbf y}\max_{\mathbf x}\mathbf x^\top A\mathbf y}_{\text{P2 minmax}}
+=\boxed{\frac12}.
+\]
+
+**Maxmin**은 P1이 손해를 최소화하도록 보장보수를 최대화한다는 의미이며, **minmax**는 P2가 P1에게 줄 수밖에 없는 최고 보수를 최소화한다는 의미다. 두 LP는 적절히 변환된 primal–dual 관계이고 zero-sum minimax theorem 및 LP 강쌍대성에 의해 최적 목적함수가 같다.
+
+#### (d) NE와 게임값의 관계
+
+\(\mathbf x^*\)는 모든 P2 순수열을 상대로 \(1/2\) 보장. \(\mathbf y^*\)는 모든 P1 순수행을 상대로 \(1/2\) 제한. 그래서 어느 플레이어도 혼자 전략을 바꾸어 이득을 얻지 못한다.
+
+\[
+\boxed{\mathrm{NE}=(\mathbf x^*,\mathbf y^*)},\quad
+\boxed{E[u_1]=+1/2,\ E[u_2]=-1/2}.
+\]
+
+**시험에서 흔한 실수:** (1) Player 1은 열이 아닌 **행 확률**을 고른다. (2) \(\ge\) / \(\le\) 방향을 뒤집지 않는다. (3) \(\sum x_i=\sum y_j=1\)을 각각 기록한다. (4) P2의 objective \(z\)도 P1의 payoff 기준이므로 \(z=+1/2\), P2 자신의 payoff는 \(-1/2\)다. (5) minmax theorem의 증명과 임의의 숫자 대입을 구분한다.
 
 ### Exam Solution
-P1: $\max v$ s.t. $A^\top x\ge v\mathbf 1,\ \mathbf 1^\top x=1,\ x\ge0$.
-P2: $\min z$ s.t. $Ay\le z\mathbf 1,\ \mathbf 1^\top y=1,\ y\ge0$.
-$x=(4/7,5/14,1/14)$; $y=(1/2,1/2,0)$; $v=z=1/2$.
+
+**Step 1 — Maxmin**
+\[
+\max v:\; 2x_1-2x_2+x_3\ge v,\; -x_1+3x_2\ge v,\; x_1-x_3\ge v,\quad \sum_i x_i=1,\ x_i\ge0.
+\]
+
+**Step 2 — Upper bound**
+\[
+(2x_1-2x_2+x_3)+(-x_1+3x_2)=\sum_i x_i=1
+\Rightarrow 2v\le1.
+\]
+
+**Step 3 — Feasible optimal mix**
+\[
+x_3=x_1-\frac12,\quad x_2=\frac{3x_1-1}{2},\quad
+x_1+x_2+x_3=1
+\Rightarrow\boxed{\mathbf x=(4/7,5/14,1/14)}.
+\]
+
+**Step 4 — Minmax**
+\[
+\min z:\;2y_1-y_2+y_3\le z,\;-2y_1+3y_2\le z,\;y_1-y_3\le z,\quad \sum_j y_j=1,\ y_j\ge0.
+\]
+
+**Step 5 — Solve / verify**
+\[
+\mathbf y=(1/2,1/2,0),\quad
+A^\top \mathbf x=(1/2,1/2,1/2),\quad
+A\mathbf y=(1/2,1/2,1/2).
+\]
+
+\[
+\boxed{v=z=1/2,\quad E[u_1]=1/2,\quad E[u_2]=-1/2}.
+\]
 
 ## Q7. 3×2 게임 — LCP / Lemke–Howson / 혼합 NE
 

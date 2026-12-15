@@ -59,6 +59,31 @@ SOC \(=-2<0\), so it is a maximum.
 
 For efficiency, use \(v_1=.8,v_2=.6\). In the standard sealed-bid equilibrium, bids are .4 and .3, so the higher-value bidder wins. Sequentially, Bidder 2 observes .4 and matches because .6>.4; the lower-value bidder wins. This is allocative inefficiency. The sum of bidder payoffs falls from .4 to .2, but bidder payoff sum excludes seller revenue; allocation to the lower-value bidder is the clearest welfare diagnosis.
 
+### 추가 상세 풀이 · 왜 첫 번째 참가자의 낙찰확률이 \(b_1\)인가?
+
+Bidder 2는 Bidder 1의 입찰 \(b_1\)을 관찰한다. 물건을 사려면 최소한 \(b_1\)을 match해야 하므로 구매 순효용은 \(v_2-b_1\), 기권은 0이다. 따라서 \(v_2<b_1\)이면 기권한다.
+
+\[
+P(\text{Bidder 1 wins})=P(v_2<b_1).
+\]
+
+\(v_2\sim U[0,1]\)이므로 \(f(v_2)=1\)이고 \(0\le b_1\le1\)에서
+
+\[
+P(v_2<b_1)=\int_0^{b_1}1\,dv_2=[v_2]_0^{b_1}=b_1.
+\]
+
+\[
+EU_1=b_1(v_1-b_1)=v_1b_1-b_1^2.
+\]
+
+\[
+\frac{dEU_1}{db_1}=v_1-2b_1=0\Rightarrow \boxed{b_1^*=v_1/2}.
+\]
+
+경쟁적 배분이 효율적인지는 **winning bidder의 value가 최대인가**로 평가한다. \(v_1=.8,v_2=.6\)이면 Bidder 1의 \(b_1=.4\), Bidder 2는 .6>.4이므로 match해서 낙찰받는다. 낮은 가치 .6이 높은 가치 .8 대신 받으므로 allocative inefficiency다.
+
+
 ### Exam Solution
 \[
 \underbrace{v_2-b_1}_{\text{surplus from matching}}\ge0
@@ -211,6 +236,34 @@ Principal profit \(=50{,}000-23{,}300=26{,}700\); information loss:
 \]
 **Check the PDF's e=4 comparison:** expected revenue is 40,000; expected wage is \(\frac13(28,900)+\frac23(12,100)=17,700\); profit is 22,300, below 26,700.
 
+### 추가 상세 풀이 · IR과 IC를 별도의 제약으로 세우기
+
+원칙은 **IR = 계약을 받아들이는가**, **IC = 받아들인 뒤 목표 노력 \(e=6\)을 실제 택하는가**다. Agent 효용 \(U(w,e)=\sqrt w-e^2\)이고 outside option 114.
+
+고노력 6을 유도하려면
+\[
+IR_6:\quad \frac23\sqrt{w_H}+\frac13\sqrt{w_L}-36\ge114,
+\]
+\[
+IC_{6,4}:\quad \frac23\sqrt{w_H}+\frac13\sqrt{w_L}-36
+\ge\frac13\sqrt{w_H}+\frac23\sqrt{w_L}-16.
+\]
+
+IC를 이항하면
+\[
+\frac13(\sqrt{w_H}-\sqrt{w_L})\ge20
+\Rightarrow \sqrt{w_H}-\sqrt{w_L}\ge60.
+\]
+IR은 \(2\sqrt{w_H}+\sqrt{w_L}\ge450\). 모두 binding이라고 놓으면
+\[
+x-y=60,\quad2x+y=450
+\Rightarrow 3x=510\Rightarrow x=170,y=110.
+\]
+따라서 \(w_H=170^2=28900\), \(w_L=110^2=12100\), \(E[w\mid e=6]=\frac23(28900)+\frac13(12100)=23300\). Principal profit \(50000-23300=26700\). 완전정보에서는 \(27500\)이므로 정보비용 \(800\).
+
+**검산:** 고노력 Agent 기대효용 \(2(170)/3+110/3-36=114\); 저노력 효용 \(170/3+2(110)/3-16=114\). 두 노력이 무차별이므로 **weak IC**만 충족한다. 고노력을 *엄격하게* 유도하려면 조금 더 큰 임금격차가 필요하다.
+
+
 ### Exam Solution
 \[
 IR:\underbrace{\sqrt w-e^2}_{\text{Agent utility}}\ge\underbrace{114}_{\text{reservation utility}}
@@ -304,6 +357,34 @@ Principal's expected wage cost uses the Principal's .8/.2 beliefs:
 E_P[w]_{new}=.8(14)+.2(22/3)=38/3.
 \]
 Classroom benchmark cost is \(.8(13)+.2(8)=12\). The increase is \(38/3-12=2/3\), so Principal profit falls by \(2/3\) when expected revenue is unchanged. Under the Agent's beliefs, the old contract gives \(.7(13)+.3(8)-2=9.5<10\), so it violates the new IR condition.
+
+### 추가 상세 풀이 · Principal과 Agent가 서로 다른 확률을 사용하는 이유
+
+같은 \(e=2\)에 대해 Agent는 성공확률 .7, Principal은 .8이라고 믿는다. **Agent의 IC/IR에는 Agent의 주관확률**, 계약 비용을 계산하는 **Principal의 기대임금에는 Principal 확률**을 쓴다.
+
+\[
+IC:\quad(.7-.4)w_H+(.3-.6)w_L\ge2
+\Rightarrow .3(w_H-w_L)\ge2.
+\]
+
+\[
+IR:\quad.7w_H+.3w_L-2\ge10.
+\]
+
+두 제약이 binding이면 \(w_H-w_L=20/3\)와 \(7w_H+3w_L=120\). \(w_L=w_H-20/3\)을 넣어
+\[
+7w_H+3w_H-20=120\Rightarrow w_H=14,\quad w_L=22/3.
+\]
+Agent 관점의 기대효용을 다시 구하면
+\[
+.7(14)+.3(22/3)-2=9.8+2.2-2=10.
+\]
+Principal 관점의 기대 임금은
+\[
+.8(14)+.2(22/3)=\frac{38}{3}.
+\]
+기존 benchmark 12보다 \(2/3\) 비싸다. **Agent beliefs와 Principal beliefs를 혼합해서 하나의 확률로 계산하면 오답**이다.
+
 
 ### Exam Solution
 \[
@@ -402,6 +483,29 @@ Strict preference for Work requires
 \boxed{w_M>w+4e}.
 \]
 At equality the worker is indifferent, so Work remains a weak best response but is not strictly induced. The PDF averages over the other worker's effort states with 1/2 weights even though no such probability is stated in the question; the unilateral comparison above avoids that unsupported assumption and gives the same threshold.
+
+### 추가 상세 풀이 · Promotion tournament 확률 경우를 빠짐없이 계산
+
+두 사람이 Work할 때 가능한 결과는 네 개이고 각각 확률 \(1/4\): (H,H), (H,0), (0,H), (0,0). Worker1은 (H,0)에서 반드시 승진, (H,H)와 (0,0)에서 각각 반반 승진한다.
+\[
+P_1(Work,Work)=1/4+(1/2)(1/4+1/4)=1/2.
+\]
+둘 다 shirk이면 (0,0)만 발생해 \(P_1=1/2\). 본인 Work, 상대 Shirk이면 (H,0) 확률 1/2에서 승진, (0,0) 확률 1/2에서 반반 승진 → \(P_1=1/2+1/4=3/4\). 본인 Shirk, 상대 Work이면 \(P_1=1/4\).
+
+**둘 다 Work하려는 전략의 NE 조건은** 상대가 Work한다고 고정한 상태에서 내 Work와 Shirk를 비교한다.
+\[
+U(Work\mid Work)=\frac12w_M+\frac12w-e,
+\]
+\[
+U(Shirk\mid Work)=\frac14w_M+\frac34w.
+\]
+\[
+U(Work)-U(Shirk)=\frac14(w_M-w)-e.
+\]
+따라서 엄격한 노동유인 조건 \(\boxed{w_M-w>4e}\). 등호이면 Work가 weak best response이므로 NE는 될 수 있지만 강한 유도는 아니다.
+
+**원문 해설 중 불필요한 가정:** 상대 노력에 1/2 확률을 임의로 부여해 평균을 취할 필요가 없다. Nash 검증은 다른 플레이어의 전략을 **고정한 일방이탈** 비교다.
+
 
 ### Exam Solution
 \[

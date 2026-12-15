@@ -251,7 +251,15 @@ function getExtraSection(hw,q,mode){
   if(!part)return "해당 문제를 찾을 수 없습니다.";
   const examAt=part.search(/^### Exam Solution\s*$/m);
   if(mode==="exam")return examAt>=0?part.slice(examAt):"이 문제의 Exam Solution이 아직 없습니다.";
-  return examAt>=0?part.slice(0,examAt):part;
+  const full=examAt>=0?part.slice(0,examAt):part;
+  if(hw==="HW5"||hw==="HW6"){
+    const v=full.indexOf("### Line-by-line verification");
+    if(v>=0){
+      const first=full.indexOf("\n");
+      return full.slice(0,first)+"\n\n"+full.slice(v).replace("### Line-by-line verification","### 상세 풀이 · Line-by-line verification (2026-12-15)")+"\n\n### 기존 요약 및 문제 조건\n"+full.slice(first,v);
+    }
+  }
+  return full;
 }
 function renderLearn(){
   const p=loadProgress(),q=state.q,hw=state.homework;

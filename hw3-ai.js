@@ -157,37 +157,41 @@
   const ask = async (raw) => {
     const question = String(raw || "").trim();
     if (!question || send.disabled) return;
+    if ([...question].length > 2000) {
+      addMessage("assistant", "질문은 2,000자 이내로 입력해 주세요.");
+      return;
+    }
     const context = currentContext().slice(0, 14000);
     const part = $("hw3AiPart")?.selectedOptions?.[0]?.textContent || "문제 전체";
     const key = selectedQuestion + "|" + ($("hw3AiPart")?.value || "all");
     const history = sessions.get(key) || [];
     addMessage("user", question);
+    const previousHistory = history.slice(-10).map(({role, content}) => ({role, content}));
     history.push({role: "user", content: question});
     input.value = "";
     send.disabled = true;
     send.textContent = "답변 생성 중…";
-    const contextualQuestion = [
-      "당신은 IMEN582 Homework 3 전용 게임이론 튜터다.",
-      "아래 제공된 원문과 해설을 최우선 근거로 한국어로 답하라. 문제의 영문 용어와 수식 기호를 유지하라.",
-      "수식 유도는 중간 계산을 생략하지 말고 한 줄씩 전개하고 각 항의 출처와 의미를 설명하라. 자료에 없는 내용은 추측하지 말고 자료에서 확인되지 않는다고 밝혀라.",
-      "[학습 위치] " + (activeQuestion()?.title || "HW3") + " / " + part,
-      "[문제 원문 및 해설]\n" + context,
-      "[학생 질문]\n" + question
-    ].join("\n\n");
     const loading = addMessage("assistant", "선택한 HW3 항목의 원문과 해설을 확인하고 있습니다…");
     try {
       const response = await fetch(API_URL.replace(/\/$/, "") + "/api/ask", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
-          question: contextualQuestion,
-          history: history.slice(-10),
+          question,
+          context,
+          location: ((activeQuestion()?.title || "HW3") + " / " + part).slice(0, 500),
+          history: previousHistory,
           page: "hw3-problem-learning",
           source: "homework3_solution"
         })
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error("HTTP " + response.status + (data.detail ? " · " + data.detail : ""));
+      if (!response.ok) {
+        const detail = Array.isArray(data.detail)
+          ? data.detail.map(item => (item.loc || []).join(".") + ": " + (item.msg || "유효성 검사 실패")).join(" / ")
+          : typeof data.detail === "string" ? data.detail : data.detail ? JSON.stringify(data.detail) : "";
+        throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
+      }
       loading.remove();
       const answer = data.answer || data.response || "답변을 생성하지 못했습니다.";
       addMessage("assistant", answer, data.citations || data.sources || []);
@@ -195,7 +199,7 @@
       status.textContent = "AI 서버 연결됨";
     } catch (error) {
       loading.remove();
-      addMessage("assistant", "AI 답변 서버 연결 실패: " + error.message + " · S2D2 AI 백엔드 상태를 확인해야 합니다.");
+      addMessage("assistant", "AI 답변 처리 실패: " + error.message + " · 다시 시도해 주세요.");
       status.textContent = "AI 서버 응답 실패";
     } finally {
       sessions.set(key, history);

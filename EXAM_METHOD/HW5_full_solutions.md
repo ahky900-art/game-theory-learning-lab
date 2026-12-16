@@ -350,20 +350,133 @@ FOC_1:\ -16q_1+145-5.2q_{2f}-2.8q_{2r}=0
 (q_1^*,q_{2f}^*,q_{2r}^*)=(1423/240,2987/480,3047/480)
 \]
 
-## Q3. Public good with private costs
+## Q3. Public Goods Game · 공공재 게임 (Signaling Game과 비교)
 
-### Problem interpretation
-The public good gives benefit 4 to both players if either pays. A player who chooses Pay bears own cost \(c_i\); Free-ride bears no cost.
+### Line-by-line verification
 
-### (a) Common knowledge \(c_1=c_2=1\)
-| | P2 Pay | P2 Free |
-|---|---:|---:|
-| P1 Pay | (3,3) | (3,4) |
-| P1 Free | (4,3) | (0,0) |
-If opponent pays, Free is better; if opponent free-rides, Pay is better.
+#### (a) 문제 상황과 센서 게임의 연결
+
+**문제에서 주어진 조건** 두 사람이 동시에 공공재 제공에 비용을 낼지(Pay, P), 무임승차할지(Free-ride, F) 결정한다. 한 명이라도 지불하면 두 사람 모두 편익 4를 얻고, 지불한 사람만 비용 1을 부담한다. 아무도 지불하지 않으면 양쪽 보수는 0이다. 비용은 공통지식이다. 모든 NE를 구하라.
+
+**게임 분류** 정적·완전정보 게임(complete information). 상대의 행동을 모른 채 동시에 결정하지만 비용과 보수함수는 모두 알고 있다. Signaling Game은 Q4이다. Q3(b)는 비용 유형이 사적 정보인 정적 Bayesian Game이다.
+
+| Q3(a)의 문구 | 수식으로 전환 | 센서 게임에서 응용된 조건 |
+|---|---|---|
+| 두 사람이 동시에 지불 여부 선택 | \(a_i\in\{P,F\}\) | 공장 3곳이 설치 또는 미설치 동시 선택 |
+| 한 명이라도 지불하면 모두 편익 4 | 공공재 제공 지표 \(1_{\{n_P\ge1\}}\) | 센서 수에 따라 모든 공장의 손실이 감소 |
+| 지불한 사람만 비용 부담 | 비용 \(c_i1_{\{a_i=P\}}\) | 설치비 2, 5, 9만 원 |
+| 자신의 보수 최대화 | \(\max_{a_i} u_i\) | 자신의 설치비+예상손실 최소화 |
+| Find all Nash equilibria | 서로의 최적반응 찾기 | 순수 NE를 찾고 총비용 최소 조합과 비교 |
+
+[센서 게임 직접 풀기 →](./drills.html#4)
+
+#### (a-1) 문제 지문에서 payoff 식 도출
+
+1. 참여자는 Player 1과 Player 2. 각자 전략 P(지불), F(미지불)를 선택한다.
+2. \(n_P\)는 지불자 수다. \(n_P=0\)이면 공공재 편익은 0, \(n_P\ge1\)이면 각자 4다.
+3. \(1_{\{a_i=P\}}\)는 플레이어 \(i\)가 지불하면 1, 미지불하면 0인 지표다.
+4. 따라서 플레이어 \(i\)의 보수는 다음과 같다.
+
 \[
-\boxed{(Pay,Free),(Free,Pay)}
+u_i(a_i,a_{-i})=4\cdot1_{\{n_P\ge1\}}-1\cdot1_{\{a_i=P\}}.
 \]
+
+5. 둘 다 P이면 각자 편익 4 − 본인 부담 1 = 3. 보수는 (3,3).
+6. P1이 P, P2가 F이면 P1은 4−1=3, P2는 4−0=4. 보수는 (3,4).
+7. P1이 F, P2가 P이면 P1은 4−0=4, P2는 4−1=3. 보수는 (4,3).
+8. 둘 다 F이면 공공재가 만들어지지 않아 보수는 (0,0).
+
+| P1 ↓ / P2 → | P2 Pay | P2 Free |
+|---|---:|---:|
+| P1 Pay | (3,3) | (3,**4**) |
+| P1 Free | (**4**,3) | (0,0) |
+
+#### (a-2) 각 플레이어의 Best Response
+
+| 관찰할 상대의 선택을 고정 | 내가 Pay할 때의 보수 | 내가 Free할 때의 보수 | 나의 BR |
+|---|---:|---:|---|
+| P2가 P인 경우 · P1 입장 | 3 | 4 | P1은 F |
+| P2가 F인 경우 · P1 입장 | 3 | 0 | P1은 P |
+| P1이 P인 경우 · P2 입장 | 3 | 4 | P2는 F |
+| P1이 F인 경우 · P2 입장 | 3 | 0 | P2는 P |
+
+여기서 상대 행동을 고정한다는 것은 최적반응 계산을 위한 가정이다. 실제 게임에서 상대 행동을 먼저 관찰하는 것은 아니다.
+
+- (P,P)에서 P1이 혼자 F로 바꾸면 3→4. 따라서 NE가 아니다.
+- (P,F)에서 P1이 F로 바꾸면 3→0, P2가 P로 바꾸면 4→3. 누구도 일탈로 이득을 얻지 않는다. NE다.
+- (F,P)에서도 대칭적으로 P1은 4→3, P2는 3→0이므로 NE다.
+- (F,F)에서는 P1이나 P2가 혼자 P로 바꾸면 0→3. 따라서 NE가 아니다.
+
+\[
+\boxed{\text{Pure NE}=(P,F),(F,P)}
+\]
+
+#### (a-3) 모든 NE를 요구하므로 혼합균형도 확인
+
+\(r_1=\Pr(P1\text{ pays})\), \(r_2=\Pr(P2\text{ pays})\). 비용이 공개된 (a)의 혼합전략 확률이며 (b)의 유형 확률과 다르다.
+
+**P1 입장** P1이 P를 고르면 자기 보수는 P2와 무관하게 3이다. P1이 F를 고르면 P2가 P할 확률 \(r_2\)로 4, 아니면 0을 받는다.
+
+\[
+EU_1(P)=3,\qquad EU_1(F)=4r_2+0(1-r_2)=4r_2
+\]
+\[
+3=4r_2\ \Rightarrow\ r_2=3/4.
+\]
+
+**P2 입장** 같은 논리로 P2가 P를 고르면 3, F를 고르면 P1이 P할 확률 \(r_1\)에 따라 기대보수 \(4r_1\)을 얻는다.
+
+\[
+EU_2(P)=3,\qquad EU_2(F)=4r_1
+\]
+\[
+3=4r_1\ \Rightarrow\ r_1=3/4.
+\]
+
+각자 지불 확률 3/4, 미지불 확률 1/4인 혼합균형이 하나 더 있다. 한쪽이 순수전략이면 상대의 BR도 유일한 순수전략이므로 추가적인 부분혼합 균형은 없다. 혼합균형에서 P1과 P2의 기대보수는 각각 3이다.
+
+\[
+\boxed{(r_1,r_2)=(1,0),(0,1),(3/4,3/4)}
+\]
+
+#### 센서 게임과 공통 풀이 원리
+
+**핵심 식** 내가 비용을 지불할 때 내 편익이 얼마나 추가로 증가하는가? 내 추가 편익이 내 비용 이상이면 지불한다. 남에게 생기는 편익은 내 개인 보수 계산에 포함되지 않는다.
+
+| 다른 참여자의 기여 수 | HW5 Q3(a)에서 내 추가 편익 | 센서 게임에서 내 추가 손실 감소 |
+|---|---:|---:|
+| 0 | 4−0=4 | 12−6=6 |
+| 1 | 4−4=0 | 6−2=4 |
+| 2 | 해당 없음 (2인 게임) | 2−0=2 |
+
+공장 \(i\)의 설치비는 \(c_i\), 다른 공장의 센서 수는 \(m\), 센서가 \(n\)개일 때 공장당 예상손실은 \(L(n)\)이라 한다.
+
+\[
+C_i(\text{설치})=c_i+L(m+1),\qquad C_i(\text{미설치})=L(m)
+\]
+\[
+C_i(\text{설치})\le C_i(\text{미설치})
+\iff c_i\le L(m)-L(m+1).
+\]
+
+예를 들어 B공장(설치비 5)이 다른 설치자가 없을 때 설치하면 B의 비용은 5+6=11, 미설치하면 12다. 그런데 다른 공장 한 곳이 설치했다면 B의 설치 시 비용은 5+2=7, 미설치 시 비용은 6이다. 상대의 선택에 따라 B의 BR이 뒤집힌다. 이것이 게임이론 문제인 이유다.
+
+센서 문제의 총비용은 개별 설치비 합과 세 공장의 예상손실 합을 더해 구한다. 따라서 센서 게임에서는 NE와 전체 비용 최소화의 차이도 추가로 검토한다. [센서 게임의 상세 풀이 열기](./drills.html#4)
+
+#### 왜 Signaling Game이 아닌가? · Q3(a), Q3(b), Q4 비교
+
+| 구분 | Q3(a) 및 센서 | Q3(b) Bayesian | Q4 Signaling |
+|---|---|---|---|
+| 선택 순서 | 동시에 | 유형을 받은 뒤 동시에 | Sender 메시지 → Receiver 관찰 후 행동 |
+| 비용·유형 | 공개 | 자신의 비용만 앎 | Sender의 실제 유형을 Receiver는 모름 |
+| 상대 행동을 보고 대응? | 불가 | 불가 | 가능 |
+| 사용하는 확률 | 혼합전략 확률 (필요시) | 상대 유형의 사전확률 | 메시지 조건부 사후확률 |
+| 최적화 | 내 보수 / 내 비용의 BR | 유형별 내 기대보수의 BR | Receiver의 belief별 BR 및 Sender의 일탈 |
+| 균형 | NE | BNE | PBE |
+
+Q3(b)에서 저비용 유형은 Pay하고 고비용 유형은 Free하는 전략은 유형에 따라 다르지만 상대가 메시지를 관찰하고 대응할 기회가 없다. Q4에서는 Receiver가 L 또는 R을 관찰한 뒤 \(P(t_1\mid L)\), \(P(t_1\mid R)\)를 사용한다. 이 차이가 핵심이다.
+
+[실제 Signaling Game · HW5 Q4 보기](./?hw=5&q=4)
 
 ### (b) Private costs
 High cost \(c=3\) occurs with probability \(p\), low cost \(c=1\) with probability \(1-p\). Under the proposed strategy, only low-cost types pay, so opponent pays with probability \(1-p\).
@@ -382,36 +495,6 @@ High type free-rides if:
 \boxed{1/4\le p\le3/4}
 \]
 
-### Line-by-line verification
-
-If at least one player Pays, both receive benefit 4; a player who Pays bears their own cost \(c_i\). If both Free-ride, the good is not provided and payoff is 0.
-
-**(a) \(c_1=c_2=1\).** If the other player Pays, my Pay payoff is \(4-1=3\), while Free gives 4, so Free is better. If the other Free-rides, Pay gives 3 while Free gives 0, so Pay is better. The mutual best responses are \((Pay,Free)\) and \((Free,Pay)\).
-
-**(b) Private costs.** High cost 3 occurs with probability \(p\); low cost 1 occurs with probability \(1-p\). Under the proposed strategy, low types Pay and high types Free-ride. Thus the opponent Pays with probability \(1-p\).
-
-If I Pay, I receive 4 and pay \(c_i\), irrespective of the opponent's action:
-\[
-E[\pi_i(Pay)\mid c_i]=4-c_i.
-\]
-If I Free-ride, I receive 4 only when the opponent Pays:
-\[
-E[\pi_i(Free)]=4(1-p)+0\cdot p=4(1-p).
-\]
-Low type \(c_i=1\) must prefer Pay:
-\[
-3\ge4(1-p)\Rightarrow3\ge4-4p\Rightarrow p\ge1/4.
-\]
-High type \(c_i=3\) must prefer Free:
-\[
-4(1-p)\ge1\Rightarrow4-4p\ge1\Rightarrow p\le3/4.
-\]
-Together:
-\[
-\boxed{1/4\le p\le3/4}.
-\]
-At endpoints one type is indifferent; weak best responses are sufficient for Nash equilibrium. The PDF uses \(q\) for the probability the opponent Pays; under the proposed strategy \(q=1-p\).
-
 ### 추가 상세 풀이 · 비대칭 정보에서 행동별 payoff 비교
 
 제시한 후보 BNE는 저비용 \(c_L=1\) 유형은 Pay, 고비용 \(c_H=3\) 유형은 Free이다. 상대방이 Pay할 확률은 \(1-p\)이다.
@@ -425,9 +508,12 @@ At endpoints one type is indifferent; weak best responses are sufficient for Nas
 
 
 ### Exam Solution
+
+(a) \(u_i(P)=3\), \(u_i(F)=4\) if the opponent pays and \(0\) otherwise. Hence (Pay, Free) and (Free, Pay) are pure NE. Let \(r_i\) denote player \(i\)'s probability of paying. Indifference gives \(3=4r_2\) for P1 and \(3=4r_1\) for P2. The completely mixed NE is \(r_1=r_2=3/4\).
+
+(b)
 \[
-\underbrace{E[\pi(Pay)]}_{\text{benefit less own cost}}=4-c_i,\quad
-\underbrace{E[\pi(Free)]}_{\text{benefit if opponent pays}}=4(1-p)
+E[\pi_i(Pay)\mid c_i]=4-c_i,\quad E[\pi_i(Free)]=4(1-p)
 \]
 \[
 c=1:\ 3\ge4(1-p)\Rightarrow p\ge1/4

@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>새 문제 풀기 · IMEN582</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#19344c;font:16px/1.75 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:#102d48;color:white;padding:18px}header a{color:#cef3e9;margin-left:16px}main,header div{max-width:1080px;margin:auto}main{padding:18px}section{display:grid;grid-template-columns:245px 1fr;gap:20px}article,aside{padding:clamp(16px,3vw,32px);background:white;border:1px solid #dce5eb;border-radius:16px}h1,h2,p{margin:0 0 12px}button,input{font:inherit;padding:8px 12px;border:1px solid #bbd1dc;background:white;color:inherit;border-radius:9px;max-width:100%}button,summary{cursor:pointer;font-weight:650}button:hover,button.active,#check{background:#096960;color:white}nav button{display:block;text-align:left;width:100%;margin-bottom:7px;font-size:15px}a,summary,b{color:#096960}small{color:#526879}aside{margin-top:16px;background:#e6f5f1;padding:16px}details{margin:15px 0}li{padding:7px 0;border-bottom:1px solid #dfe8ed}input{width:145px}#result{display:block}mark{background:#fff0b8}article p{white-space:pre-line}footer{margin:22px 0} @media(max-width:760px){section{display:block}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{padding:6px;font-size:13px}h1{font-size:24px}h2{font-size:21px}}
+</style>
+<header><div>IMEN582 <a href="./">문제별 학습</a><a href="practice.html">기존 연습문제</a></div></header>
+<main><h1>새 문제 풀기</h1><p>한국어 창작 문제 6개 · 직접 풀고 나서 예일대 기출에 도전하세요. 원문과 공식 해설은 각 문제 아래에 있습니다.</p>
+<section><nav id="menu"></nav><article id="paper"></article></section><footer>외부 자료 · Open Yale Courses ECON 159, Ben Polak, 2007　<a href="https://oyc.yale.edu/economics/econ-159/exam-1">중간고사</a>　<a href="https://oyc.yale.edu/economics/econ-159/exam-2">기말고사</a></footer></main>
+<script>
+const D=[
+['공동 배송','두 회사가 같은 차를 부를까?','11','상대의 선택을 고정하고 내 두 보수를 비교한다. 이번에는 보수표를 운송비로 직접 만든다.',
+'포항의 두 업체 A와 B가 내일 화물을 각각 한 건씩 보낸다. 두 업체는 서로 연락할 수 없고 <mark>동시에</mark> 오전 또는 오후를 예약한다.\n같은 시간대를 고르면 합배송이 되어 각자 4만 원을 낸다. 시간이 다르면 각자 9만 원을 낸다. 여기에 A는 오후를 고르면 야근비 2만 원, B는 오전을 고르면 보관료 3만 원이 추가된다. 모두 자기 비용을 최소화한다.',
+'네 경우의 비용표를 만들고, 한 업체만 시간을 바꿔서 비용을 낮출 수 없는 조합을 모두 찾아라.','순수 내시균형의 개수',2,'같은 시간 → 기본비 4, 다른 시간 → 9. 비용이므로 작은 값이 최적반응이다.',
+['단위는 만 원이다. 순서는 항상 (A 비용, B 비용)이다.','둘 다 오전이면 (4, 4+3)=(4,7)이다.','A 오전, B 오후면 둘 다 추가비가 없어 (9,9)다.','A 오후, B 오전이면 (9+2,9+3)=(11,12)다.','둘 다 오후면 (4+2,4)=(6,4)다.','둘 다 오전일 때 A가 바꾸면 4→11, B가 바꾸면 7→9다. 누구도 바꾸지 않는다.','둘 다 오후일 때 A가 바꾸면 6→9, B가 바꾸면 4→12다. 역시 둘 다 유지한다.','다른 시간대라면 A가 B를 따라가 비용을 줄인다. 따라서 (오전,오전)과 (오후,오후) 두 개다.'],'중간 Q2',3,3,'파티 주최자와 손님의 동시 선택을 보수표로 옮겨 보자. 비용과 달리 보수가 큰 쪽을 고른다.'],
+['검수와 포장','검수는 얼마나 자주 해야 할까?','13','상대가 두 행동 사이에서 무차별하도록 내 확률을 정한다. 두 사람의 손익이 달라 확률도 따로 구한다.',
+'납품사는 매번 정품 포장 또는 간소 포장을 선택한다. 구매사는 포장 방식을 모른 채 검수 여부를 동시에 정한다. 양쪽 모두 기대 순이익을 최대화한다.\n납품사의 정품 포장 순이익은 항상 0이다. 간소 포장은 6만 원을 절약하지만 검수하면 반드시 적발되어 10만 원을 낸다. 벌금은 외부 기관이 받는다.\n구매사는 검수할 때마다 2만 원을 낸다. 간소 포장을 놓치면 8만 원을 잃고, 검수하면 그 손실을 완전히 막는다.',
+'양쪽이 두 행동을 모두 양의 확률로 택하는 혼합균형에서 검수 확률과 간소 포장 확률을 구하라.','검수 확률(%)',60,'검수 확률 p는 납품사의 기대이익에 들어간다. 간소 포장 확률 q는 구매사의 기대비용에 들어간다.',
+['간소 포장이 적발되면 6−10=−4, 통과하면 6이다.','간소 포장의 기대이익은 p(−4)+(1−p)6=6−10p다.','두 포장을 섞으려면 정품의 0과 같아야 한다. 6−10p=0이므로 p=0.6이다.','구매사가 검수하면 비용은 항상 2다. 검수하지 않으면 확률 q로 8을 잃는다.','2=8q를 풀면 q=0.25다. 따라서 검수 60%, 간소 포장 25%다.','검수가 60%보다 잦으면 간소 포장의 기대이익이 음수가 된다. 이 방향으로 식의 부호를 확인한다.'],'중간 Q2',3,3,'파티 참석 여부와 공연 고용 여부를 각각 어떤 확률로 섞을지 생각해 보자.'],
+['공동 매장','먼저 계약금을 낼까?','31','마지막 단계의 균형 보수를 앞 결정점에 넣는다. 마지막에 두 사람이 동시에 결정한다는 점이 다르다.',
+'A가 공동 매장을 제안할지 정한다. 제안하지 않으면 순이익은 (4,0)이다. 제안하면 B가 이를 보고 수락 또는 거절한다. 거절하면 (−1,2)다.\n수락하면 둘은 <mark>동시에</mark> 매장 운영 방식을 고른다. A는 상주 또는 위탁, B는 광고 또는 무광고를 택한다. 아래는 계약금까지 반영한 최종 순이익 (A,B)이며 단위는 백만 원이다.\n상주·광고 (7,3)　상주·무광고 (1,4)\n위탁·광고 (2,1)　위탁·무광고 (3,5)',
+'수락 후의 내시균형, B의 수락 여부, A의 최초 결정을 역순으로 구하라. 실제로 도달하지 않는 경우의 행동까지 적어라.','균형에서 A의 최종 이익(백만 원)',4,'수락 뒤 동시 선택 → 먼저 보수표의 최적반응을 찾는다. 그 뒤에만 역진귀납을 쓴다.',
+['B의 보수는 두 번째 숫자다. A가 상주하면 광고 3보다 무광고 4가 크다.','A가 위탁해도 B는 1보다 5가 크므로 무광고를 고른다.','무광고에 대해 A는 상주 1보다 위탁 3을 선호한다. 마지막 균형은 (위탁, 무광고)다.','이제 수락의 결과를 (3,5)로 바꿔 쓴다. B는 거절 2보다 수락 5를 택한다.','A는 제안하면 3, 안 하면 4다. 따라서 제안하지 않는다.','SPNE는 A의 (제안 안 함, 수락 시 위탁), B의 (제안 시 수락, 수락 후 무광고)다. 실제 결과는 (4,0)이다.'],'기말 Q2',3,3,'두 번의 순차 결정 뒤 동시 게임이 있다. 마지막 표부터 시작한다.'],
+['공동 설비','내가 센서를 달면 누가 이득일까?','53','자신의 기여로 줄어드는 손실과 설치비를 비교한다. 여기서는 각자의 비용이 공개되어 있다.',
+'세 공장이 한 배관을 공유한다. 각 공장은 센서를 한 개 설치하거나 설치하지 않으며 동시에 결정한다. A, B, C의 설치비는 각각 2, 5, 9만 원이다. 각자 자기 설치비만 낸다.\n센서가 전혀 없으면 각 공장의 예상 손실은 12만 원, 한 개면 6만 원, 두 개면 2만 원, 세 개면 0원이다. 설치하지 않은 공장도 똑같이 보호받는다.',
+'각자 설치비와 자기 예상 손실의 합을 최소화한다. 순수 내시균형과 세 공장의 총비용이 가장 작은 설치 조합을 각각 찾아라.','내시균형에서 설치하는 공장 수',1,'다른 공장의 설치 수 m을 고정한다. 내가 설치해 줄어드는 손실은 L(m)−L(m+1)이다.',
+['다른 공장이 0개 설치했으면 내 절감액은 12−6=6이다.','다른 공장이 1개면 6−2=4, 2개면 2−0=2다.','C는 최대 절감액 6보다 설치비 9가 크므로 항상 미설치다.','C가 빠지면 A의 절감액은 6 또는 4다. 둘 다 2보다 커서 A가 설치한다.','A만 설치한 상태에서 B의 추가 절감은 4다. 설치비 5보다 작아 B는 설치하지 않는다. 균형은 A만 설치다.','총비용은 같은 수라면 싼 공장부터 설치할 때 최소다. 0개는 36, A만은 2+3×6=20이다.','A와 B는 2+5+3×2=13, 전부는 2+5+9=16이다. 전체로는 두 곳이 최적이다.'],'중간 Q3',4,6,'여행자마다 예방 비용이 다르다. 미참여 인원에 본인이 들어가는 경우를 구분한다.'],
+['재계약','다음 달에도 거래할 확률은?','24','오늘 이탈과 미래 손실을 비교한다. 시간 할인에 계약이 살아남을 확률까지 곱한다.',
+'두 업체는 매월 동시에 공동 장비를 정비할지 결정한다. 두 곳 모두 정비하면 각자 6, 한 곳만 하면 정비한 곳은 0, 건너뛴 곳은 10, 둘 다 건너뛰면 각자 2를 번다. 행동은 월말에 공개된다.\n매월 말 독립적으로 확률 r로 계약이 한 달 더 이어진다. 종료 후 수익은 0이다. 다음 달 1원의 현재가치는 0.8원이다. 두 업체는 처음엔 정비하고 한 곳이라도 건너뛰면 다음 달부터 둘 다 영구히 정비하지 않기로 한다.',
+'이 전략이 부분게임완전균형이 되려면 재계약 확률이 최소 얼마여야 하는가? 처벌도 실제로 실행할 유인이 있는지 확인하라.','최소 재계약 확률(%)',62.5,'다음 달에 받을 확률 r × 시간 할인 0.8 → 유효 할인인자 d=0.8r.',
+['처벌 중 상대가 안 하면 나는 정비할 때 0, 안 할 때 2다. 처벌을 따르는 게 최적이다.','계속 정비하면 6+6d+6d²+…=6/(1−d)다.','오늘만 건너뛰면 지금 10을 받고 다음 달부터 2씩 받는다. 현재가치는 10+2d/(1−d)다.','준수 가치가 이탈 가치 이상이어야 한다. 양쪽에 양수 1−d를 곱하면 6≥10(1−d)+2d다.','6≥10−8d이므로 d≥0.5다. 이 값은 재계약 확률 자체가 아니다.','0.8r≥0.5에서 r≥0.625다. 경계에서 준수와 이탈 모두 12가 된다.'],'기말 Q3',4,5,'대출 관계가 끝날 가능성과 시간 할인을 함께 반영한다.'],
+['창고 입찰','내가 낼 금액은 누가 정할까?','61','낙찰 가치에서 실제 지불액을 뺀다. 순차 1가격 방식에서 동시 2가격 방식으로 바뀐다.',
+'냉장 창고 한 칸을 두 회사가 놓고 경쟁한다. A에게 사용 가치는 90만 원이다. B는 50만 원 또는 100만 원을 각각 1/2 확률로 써낸다. A는 이 확률만 알고 B의 실제 입찰액을 보기 전에 입찰한다.\n높은 금액을 쓴 쪽이 낙찰받되 <mark>상대의 입찰액만</mark> 낸다. 동점이면 A가 낙찰받는다. 탈락자는 아무것도 내지 않는다.',
+'A가 40, 90, 110만 원 중 하나를 쓸 수 있다. 각 선택의 기대 순이익을 계산해 가장 유리한 입찰액을 찾아라.','최적 입찰액(만 원)',90,'이길 때만 가치 90에서 B가 쓴 금액을 뺀다. 질 때의 보수는 0이다.',
+['40을 쓰면 50과 100에 모두 진다. 기대이익은 0이다.','90을 쓰면 B가 50일 때 50을 내므로 90−50=40을 번다.','B가 100이면 진다. 따라서 90 입찰의 기대이익은 0.5×40+0.5×0=20이다.','110을 쓰면 두 경우 모두 이긴다. B가 100이면 90−100=−10이다.','110의 기대이익은 0.5×40+0.5×(−10)=15다.','세 후보 중 90이 최대다. 입찰액을 자유롭게 고르면 50 이상 100 미만도 여기서는 같은 결과를 낸다.'],'기말 Q5',6,10,'두 집단의 밀봉 2가격 입찰에서 승자와 실제 지불액을 구별한다.']
+];
+const $=id=>document.getElementById(id);
+function render(){
+let i=Number(location.hash.slice(1))-1;if(!D[i])i=0;
+let [name,title,k,match,story,ask,unit,answer,hint,steps,exam,p,s,bridge]=D[i],mid=exam.startsWith('중'),url='https://oyc.yale.edu/sites/default/files/',pdf=url+(mid?'MidtermExam2007':'final_exam_2007')+'_0.pdf#page='+p,sol=url+(mid?'midterm':'final')+'_exam_2007_solutions_0.pdf#page='+s;
+$('menu').innerHTML=D.map((d,j)=>'<button class="'+(i===j?'active':'')+'" onclick="location.hash='+(j+1)+'">0'+(j+1)+'　'+d[0]+'</button>').join('');
+$('paper').innerHTML=`<small>0${i+1} / 06　·　<a href="./?hw=${k[0]}&q=${k[1]}">HW${k[0]} Q${k[1]} ↗</a></small><h2>${title}</h2><p><b>HW와 연결하기</b>　${match}</p><hr style="border:1px solid #edf2f5"><p>${story}</p><p><strong>${ask}</strong></p><form><label>${unit} <input type="number" required step="any" placeholder="숫자 입력"></label> <button id="check">채점</button><output id="result" aria-live="polite"></output></form><details><summary>힌트 · 어떤 말을 식으로 바꿀까?</summary>${hint}</details><button id="step">한 줄씩 보기</button> <button id="all">전체 풀이</button> <button id="hide">가리기</button><ol id="lines"></ol><aside><b>실제 기출 도전 · Yale ECON 159 ${exam}</b><p>${bridge}</p><a target="_blank" rel="noopener" href="${pdf}">영문 시험지 p.${p} ↗</a>　<a target="_blank" rel="noopener" href="${sol}">공식 해설 p.${s} ↗</a></aside>`;
+let n=0;function show(v){n=v;$('lines').innerHTML=steps.slice(0,v).map(x=>'<li>'+x+'</li>').join('');$('step').disabled=v===steps.length;$('step').textContent='한 줄씩 보기 '+v+'/'+steps.length}
+$('step').onclick=()=>show(n+1);$('all').onclick=()=>show(steps.length);$('hide').onclick=()=>show(0);show(0);
+document.querySelector('form').onsubmit=e=>{e.preventDefault();$('result').textContent=document.querySelector('input').valueAsNumber===answer?'입력한 값이 맞습니다. 나머지 질문도 풀이와 비교하세요.':'다시 계산해 보세요. 단위와 힌트를 확인하세요.'};
+}
+onhashchange=render;render();
+</script></html>

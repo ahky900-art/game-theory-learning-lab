@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>새 문제 풀기 · IMEN582</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#19344c;font:16px/1.75 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:#102d48;color:white;padding:18px}header a{color:#cef3e9;margin-left:16px}main,header div{max-width:1080px;margin:auto}main{padding:18px}section{display:grid;grid-template-columns:245px 1fr;gap:20px}article,aside{padding:clamp(16px,3vw,32px);background:white;border:1px solid #dce5eb;border-radius:16px}h1,h2,p{margin:0 0 12px}button,input{font:inherit;padding:8px 12px;border:1px solid #bbd1dc;background:white;color:inherit;border-radius:9px;max-width:100%}button,summary{cursor:pointer;font-weight:650}button:hover,button.active,#check{background:#096960;color:white}nav button{display:block;text-align:left;width:100%;margin-bottom:7px;font-size:15px}a,summary,b{color:#096960}small{color:#526879}aside{margin-top:16px;background:#e6f5f1;padding:16px}details{margin:15px 0}li{padding:7px 0;border-bottom:1px solid #dfe8ed}input{width:145px}#result{display:block}mark{background:#fff0b8}article p{white-space:pre-line}footer{margin:22px 0} @media(max-width:760px){section{display:block}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{padding:6px;font-size:13px}h1{font-size:24px}h2{font-size:21px}}
-</style>
+ .game-tree{margin:16px 0;background:#f8fbfd;border:1px solid #cddfe9;border-radius:12px;padding:12px}.game-tree h3{margin:0 0 8px;font-size:16px}.tree-scroll{overflow-x:auto;max-width:100%}.tree-scroll svg{display:block;width:100%;min-width:580px;height:auto}.game-tree .edge{stroke:#6b8395;stroke-width:1.7;fill:none}.game-tree .info{stroke:#087c72;stroke-width:2.2;stroke-dasharray:7 5}.game-tree .node{fill:white;stroke:#2b536d;stroke-width:1.7}.game-tree .node-b{fill:#e0f5ef;stroke:#087c72;stroke-width:1.7}.game-tree text{fill:#19344c;font-size:15px}.game-tree .payoff{font-weight:700}.game-tree .note{fill:#087065;font-weight:600;font-size:13px}.game-tree table{border-collapse:collapse;width:100%;max-width:430px;margin:10px auto;text-align:center}.game-tree th,.game-tree td{border:1px solid #cfdee7;padding:6px}.game-tree th{background:#eaf2f8}.game-tree p{font-size:14px;margin:8px 0}.tree-scroll:focus{outline:2px solid #087c72}</style>
 <header><div>IMEN582 <a href="./">문제별 학습</a><a href="practice.html">기존 연습문제</a></div></header>
 <main><p><a href="yale.html">Yale 중간고사 13문항 · 한영 문제와 풀이 →</a></p><h1>새 문제 풀기</h1><p>한국어 창작 문제 6개 · 직접 풀고 나서 예일대 기출에 도전하세요. 원문과 공식 해설은 각 문제 아래에 있습니다.</p>
 <section><nav id="menu"></nav><article id="paper"></article></section><footer>외부 자료 · Open Yale Courses ECON 159, Ben Polak, 2007　<a href="https://oyc.yale.edu/economics/econ-159/exam-1">중간고사</a>　<a href="https://oyc.yale.edu/economics/econ-159/exam-2">기말고사</a></footer></main>
@@ -18,7 +18,7 @@ const D=[
 ['공동 매장','먼저 계약금을 낼까?','31','마지막 단계의 균형 보수를 앞 결정점에 넣는다. 마지막에 두 사람이 동시에 결정한다는 점이 다르다.',
 'A가 공동 매장을 제안할지 정한다. 제안하지 않으면 순이익은 (4,0)이다. 제안하면 B가 이를 보고 수락 또는 거절한다. 거절하면 (−1,2)다.\n수락하면 둘은 <mark>동시에</mark> 매장 운영 방식을 고른다. A는 상주 또는 위탁, B는 광고 또는 무광고를 택한다. 아래는 계약금까지 반영한 최종 순이익 (A,B)이며 단위는 백만 원이다.\n상주·광고 (7,3)　상주·무광고 (1,4)\n위탁·광고 (2,1)　위탁·무광고 (3,5)',
 '수락 후의 내시균형, B의 수락 여부, A의 최초 결정을 역순으로 구하라. 실제로 도달하지 않는 경우의 행동까지 적어라.','균형에서 A의 최종 이익(백만 원)',4,'수락 뒤 동시 선택 → 먼저 보수표의 최적반응을 찾는다. 그 뒤에만 역진귀납을 쓴다.',
-['B의 보수는 두 번째 숫자다. A가 상주하면 광고 3보다 무광고 4가 크다.','A가 위탁해도 B는 1보다 5가 크므로 무광고를 고른다.','무광고에 대해 A는 상주 1보다 위탁 3을 선호한다. 마지막 균형은 (위탁, 무광고)다.','이제 수락의 결과를 (3,5)로 바꿔 쓴다. B는 거절 2보다 수락 5를 택한다.','A는 제안하면 3, 안 하면 4다. 따라서 제안하지 않는다.','SPNE는 A의 (제안 안 함, 수락 시 위탁), B의 (제안 시 수락, 수락 후 무광고)다. 실제 결과는 (4,0)이다.'],'기말 Q2',3,3,'두 번의 순차 결정 뒤 동시 게임이 있다. 마지막 표부터 시작한다.'],
+['부분게임은 전체 게임을 포함해 3개다. A의 최초 제안 결정, 제안 직후 B의 수락·거절 결정, 수락 직후 시작되는 동시게임이다. 뒤의 두 B 결정점은 동일 정보집합이라 각각에서 별도 부분게임을 시작할 수 없다.','먼저 수락 직후의 동시게임에서 A와 B의 최적반응을 구한다. B의 보수는 두 번째 숫자다. A가 상주하면 광고 3보다 무광고 4가 크다.','A가 위탁해도 B는 1보다 5가 크므로 무광고를 고른다.','무광고에 대해 A는 상주 1보다 위탁 3을 선호한다. 마지막 균형은 (위탁, 무광고)다.','수락 후 부분게임의 유일한 NE (위탁, 무광고)의 보수 (3,5)를 수락 가지 끝에 대입한다.','B가 거절할 때 B의 보수는 2, 수락할 때 B의 보수는 5이므로 B는 수락한다.','B의 수락을 예상하는 A의 제안 시 보수는 3이다. 미제안 시 A의 보수는 4다. 따라서 A는 제안하지 않는다.','SPNE는 A의 (제안 안 함, 수락 시 위탁), B의 (제안 시 수락, 수락 후 무광고)다. 실제 결과는 (4,0)이다.'],'기말 Q2',3,3,'두 번의 순차 결정 뒤 동시 게임이 있다. 마지막 표부터 시작한다.'],
 ['공동 설비','내가 센서를 달면 누가 이득일까?','53','자신의 기여로 줄어드는 손실과 설치비를 비교한다. 여기서는 각자의 비용이 공개되어 있다.',
 '세 공장이 한 배관을 공유한다. 각 공장은 센서를 한 개 설치하거나 설치하지 않으며 동시에 결정한다. A, B, C의 설치비는 각각 2, 5, 9만 원이다. 각자 자기 설치비만 낸다.\n센서가 전혀 없으면 각 공장의 예상 손실은 12만 원, 한 개면 6만 원, 두 개면 2만 원, 세 개면 0원이다. 설치하지 않은 공장도 똑같이 보호받는다.',
 '각자 설치비와 자기 예상 손실의 합을 최소화한다. 순수 내시균형과 세 공장의 총비용이 가장 작은 설치 조합을 각각 찾아라.','내시균형에서 설치하는 공장 수',1,'다른 공장의 설치 수 m을 고정한다. 내가 설치해 줄어드는 손실은 L(m)−L(m+1)이다.',
@@ -32,12 +32,39 @@ const D=[
 'A가 40, 90, 110만 원 중 하나를 쓸 수 있다. 각 선택에서 A의 기대 순이익을 계산해 가장 유리한 입찰액을 찾아라.','최적 입찰액(만 원)',90,'이길 때만 가치 90에서 B가 쓴 금액을 뺀다. 질 때의 보수는 0이다.',
 ['40을 쓰면 50과 100에 모두 진다. A의 기대이익은 0이다.','90을 쓰면 B가 50일 때 50을 내므로 90−50=40을 번다.','B가 100이면 진다. 따라서 90 입찰 시 A의 기대이익은 0.5×40+0.5×0=20이다.','110을 쓰면 두 경우 모두 이긴다. B가 100이면 90−100=−10이다.','110 입찰 시 A의 기대이익은 0.5×40+0.5×(−10)=15다.','세 후보 중 90이 최대다. 입찰액을 자유롭게 고르면 50 이상 100 미만도 여기서는 같은 결과를 낸다.'],'기말 Q5',6,10,'두 집단의 밀봉 2가격 입찰에서 승자와 실제 지불액을 구별한다.']
 ];
+const jointTree=`<div class="game-tree"><h3>게임트리 · 순차게임 안의 동시게임</h3><div class="tree-scroll" tabindex="0" aria-label="게임트리, 작은 화면에서는 좌우 스크롤">
+<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tree-title tree-desc">
+<title id="tree-title">공동 매장 제안 게임의 전체 게임트리</title>
+<desc id="tree-desc">A는 미제안 또는 제안, 제안 뒤 B는 거절 또는 수락. 수락 뒤 A의 상주와 위탁을 각각 가지로 그리되 B의 두 결정점은 같은 정보집합이다. B는 A의 운영 선택을 모르고 광고 여부를 고른다.</desc>
+<g class="edge">
+<path d="M270 35 L105 120 M270 35 L435 120 M435 120 L230 220 M435 120 L475 220 M475 220 L345 320 M475 220 L575 320 M345 320 L265 420 M345 320 L410 420 M575 320 L505 420 M575 320 L640 420"/>
+</g>
+<path class="info" d="M363 320 H557" fill="none"/>
+<text class="note" x="460" y="307" text-anchor="middle">동일 정보집합</text>
+<g text-anchor="middle">
+<text x="164" y="70">미제안</text><text x="371" y="70">제안</text>
+<text class="payoff" x="105" y="141">(4, 0)</text><text x="105" y="160" font-size="12">종료</text>
+<text x="312" y="160">거절</text><text x="488" y="167">수락</text>
+<text class="payoff" x="230" y="241">(−1, 2)</text>
+<text x="400" y="261">상주</text><text x="535" y="261">위탁</text>
+<text x="283" y="369">광고</text><text x="394" y="369">무광고</text><text x="521" y="369">광고</text><text x="632" y="369">무광고</text>
+<text class="payoff" x="265" y="441">(7, 3)</text><text class="payoff" x="410" y="441">(1, 4)</text><text class="payoff" x="505" y="441">(2, 1)</text><text class="payoff" x="640" y="441">(3, 5)</text>
+</g>
+<g text-anchor="middle" dominant-baseline="central">
+<circle class="node" cx="270" cy="35" r="18"/><text x="270" y="35">A</text>
+<circle class="node-b" cx="435" cy="120" r="18"/><text x="435" y="120">B</text>
+<circle class="node" cx="475" cy="220" r="18"/><text x="475" y="220">A</text>
+<circle class="node-b" cx="345" cy="320" r="18"/><text x="345" y="320">B</text>
+<circle class="node-b" cx="575" cy="320" r="18"/><text x="575" y="320">B</text>
+</g>
+<g fill="#6b8395"><circle cx="105" cy="120" r="3"/><circle cx="230" cy="220" r="3"/><circle cx="265" cy="420" r="3"/><circle cx="410" cy="420" r="3"/><circle cx="505" cy="420" r="3"/><circle cx="640" cy="420" r="3"/></g>
+</svg></div><p><b>점선의 의미</b>　수락 뒤 한쪽 행동을 먼저 그려도 B가 A의 상주·위탁을 관찰하는 것은 아니다. B의 두 결정점은 하나의 정보집합에 속하고 B는 두 경우에 같은 전략을 써야 한다.</p><p><b>수락 후 부분게임의 보수표</b>　각 칸의 첫 숫자는 A, 두 번째는 B의 순이익이다.</p><table aria-label="수락 후 동시게임 보수행렬"><tr><th>A ↓ / B →</th><th>광고</th><th>무광고</th></tr><tr><th>상주</th><td>(7, 3)</td><td>(1, 4)</td></tr><tr><th>위탁</th><td>(2, 1)</td><td>(3, 5)</td></tr></table></div>`;
 const $=id=>document.getElementById(id);
 function render(){
 let i=Number(location.hash.slice(1))-1;if(!D[i])i=0;
 let [name,title,k,match,story,ask,unit,answer,hint,steps,exam,p,s,bridge]=D[i],mid=exam.startsWith('중'),url='https://oyc.yale.edu/sites/default/files/',pdf=url+(mid?'MidtermExam2007':'final_exam_2007')+'_0.pdf#page='+p,sol=url+(mid?'midterm':'final')+'_exam_2007_solutions_0.pdf#page='+s;
 $('menu').innerHTML=D.map((d,j)=>'<button class="'+(i===j?'active':'')+'" onclick="location.hash='+(j+1)+'">0'+(j+1)+'　'+d[0]+'</button>').join('');
-$('paper').innerHTML=`<small>0${i+1} / 06　·　<a href="./?hw=${k[0]}&q=${k[1]}">HW${k[0]} Q${k[1]} ↗</a></small><h2>${title}</h2><p><b>HW와 연결하기</b>　${match}</p><hr style="border:1px solid #edf2f5"><p>${story}</p><p><strong>${ask}</strong></p><form><label>${unit} <input type="number" required step="any" placeholder="숫자 입력"></label> <button id="check">채점</button><output id="result" aria-live="polite"></output></form><details><summary>힌트 · 어떤 말을 식으로 바꿀까?</summary>${hint}</details><button id="step">한 줄씩 보기</button> <button id="all">전체 풀이</button> <button id="hide">가리기</button><ol id="lines"></ol><aside><b>실제 기출 도전 · Yale ECON 159 ${exam}</b><p>${bridge}</p>${mid?'<p><a href="yale.html#q'+exam.slice(-1)+'">이 기출의 한영 풀이 보기 →</a></p>':''}<a target="_blank" rel="noopener" href="${pdf}">영문 시험지 p.${p} ↗</a>　<a target="_blank" rel="noopener" href="${sol}">공식 해설 p.${s} ↗</a></aside>`;
+$('paper').innerHTML=`<small>0${i+1} / 06　·　<a href="./?hw=${k[0]}&q=${k[1]}">HW${k[0]} Q${k[1]} ↗</a></small><h2>${title}</h2><p><b>HW와 연결하기</b>　${match}</p><hr style="border:1px solid #edf2f5"><p>${story}</p>${i===2?jointTree:""}<p><strong>${ask}</strong></p><form><label>${unit} <input type="number" required step="any" placeholder="숫자 입력"></label> <button id="check">채점</button><output id="result" aria-live="polite"></output></form><details><summary>힌트 · 어떤 말을 식으로 바꿀까?</summary>${hint}</details><button id="step">한 줄씩 보기</button> <button id="all">전체 풀이</button> <button id="hide">가리기</button><ol id="lines"></ol><aside><b>실제 기출 도전 · Yale ECON 159 ${exam}</b><p>${bridge}</p>${mid?'<p><a href="yale.html#q'+exam.slice(-1)+'">이 기출의 한영 풀이 보기 →</a></p>':''}<a target="_blank" rel="noopener" href="${pdf}">영문 시험지 p.${p} ↗</a>　<a target="_blank" rel="noopener" href="${sol}">공식 해설 p.${s} ↗</a></aside>`;
 let n=0;function show(v){n=v;$('lines').innerHTML=steps.slice(0,v).map(x=>'<li>'+x+'</li>').join('');$('step').disabled=v===steps.length;$('step').textContent='한 줄씩 보기 '+v+'/'+steps.length}
 $('step').onclick=()=>show(n+1);$('all').onclick=()=>show(steps.length);$('hide').onclick=()=>show(0);show(0);
 document.querySelector('form').onsubmit=e=>{e.preventDefault();$('result').textContent=document.querySelector('input').valueAsNumber===answer?'입력한 값이 맞습니다. 나머지 질문도 풀이와 비교하세요.':'다시 계산해 보세요. 단위와 힌트를 확인하세요.'};

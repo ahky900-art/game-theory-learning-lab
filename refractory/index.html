@@ -1,15 +1,11 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>내화물 논문 분석 · IMEN582</title><link rel=stylesheet href=lab.css>
-<header><div class=wrap><a href="../">← 게임이론 대시보드</a>　 /　 RESEARCH LAB<h1>내화물 논문 분석</h1>래들의 벽 두께를 고르는 문제와 흑연화로의 온도를 추정하는 문제를 비교합니다.</div></header>
+<header><div class=wrap><a href="../">← 게임이론 대시보드</a>　 /　 RESEARCH LAB<h1>내화물 논문 분석</h1>설계할 때는 벽 두께를, 가동할 때는 조업 조건을 어떻게 고를까요?</div></header>
 <main><section><article><small>01　/　Sun et al.　·　2022　·　ANSYS</small><h2>래들 단열층은 왜 8.02 mm일까?</h2><p>라이닝 전체 두께가 0.17 mm 줄었는데도 철피 온도가 내려간 이유를 열저항으로 검산합니다. 저자가 두 번째 후보를 고른 근거도 살펴봅니다.</p><div class=tags><span>해설 62개</span><span>식 1~21</span><span>설계점 10개</span></div><a class=link href="ladle.html">래들 라이닝 분석 열기 →</a></article>
-<article><small>02　/　Galtung et al.　·　2026　·　COMSOL</small><h2>2D 온도 이력으로 3D를 복원할 수 있을까?</h2><p>흑연화로의 도가니 5개를 하나의 고리로 바꾸면 열이 이동하는 경로가 달라집니다. 과거 16시간의 정보로 오차를 줄이는 과정을 따라갑니다.</p><div class=tags><span>해설 59개</span><span>식 1~4</span><span>표 1~7</span></div><a class=link href="graphite.html">흑연화로 분석 열기 →</a></article></section>
-<article><h2>두 논문의 대리모델은 무엇을 대신 계산하나?</h2><div class=scroll><table class=compare><tr><th>비교 기준</th><th>래들 라이닝 설계</th><th>흑연화로 온도 복원</th></tr>
-<tr><td>입력</td><td>단열·영구·작업층 두께</td><td>시간에 따른 2D 온도 분포</td></tr>
-<tr><td>학습 자료</td><td>10개 두께 조합의 FEM 결과</td><td>35개 가열 계획의 2D·3D 계산 쌍</td></tr>
-<tr><td>방법</td><td>비모수 반응표면을 만든 뒤 유전알고리즘으로 후보 탐색</td><td>온도장을 POD로 압축한 뒤 시차 선형회귀와 LSTM 비교</td></tr>
-<tr><td>출력</td><td>최고온도·최대응력·질량과 후보 두께</td><td>5,451개 절점 × 61시점 온도</td></tr>
-<tr><td>검증</td><td>선택안 예측과 FEM 재해석의 온도 차이 2.33°C</td><td>운전 단위 5겹 교차검증에서 3D 대비 MAE 0.17°C</td></tr>
-<tr><td>빠진 조건</td><td>실제 용강 장입량, 마모, 수명, 정비비</td><td>다른 장입량, 단열재 열화, 실측 온도</td></tr></table></div>
-<div class=warn>두 오차의 정의가 다릅니다. 한 설계안의 최고온도 차이와 여러 시점·위치의 평균절대오차로 두 논문의 정확도 순위를 정할 수 없습니다.</div>
-<h3>후속 연구 제안　|　단일 설비의 확률적 정비 최적화</h3>
-<p>① 실제 잔존두께와 조업 이력으로 2D·3D 해석을 짝짓습니다. ② 2D로 누락되는 국부 고온부를 3D로 보정합니다. ③ 독립 정비 주기에서 손상과 보수 필요 여부를 검증합니다. ④ 안전 한계를 만족하는 보수 정책별 기대비용을 비교합니다.</p>
-<small>두 논문 모두 실제 설비의 수명 연장이나 정비비 절감을 직접 검증하지 않았습니다.</small></article></main></html>
+<article><small>02　/　Ma et al.　·　2026　·　Metals</small><h2>주석을 많이 회수하면서 벽돌을 덜 상하게 하려면?</h2><p>석탄량, 랜스 높이, 원료 배합이 제련로 벽에 미치는 영향을 살펴봅니다. 생산과 내화물 보호의 우선순위를 바꿔 추천안이 달라지는지 확인해 보세요.</p><div class=tags><span>상취 제련로</span><span>마그네시아–크롬 벽돌</span><span>조업 최적화</span></div><a class=link href="tin.html">주석 제련 논문 분석 열기 →</a></article></section>
+<article><h2>설계와 조업, 두 논문의 차이</h2><div class=scroll><table class=compare><tr><th>질문</th><th>① 용강 래들</th><th>② 주석 제련로</th></tr>
+<tr><td>무엇을 바꾸나?</td><td>단열·영구·작업층 두께</td><td>시간대별 석탄량·랜스 높이·원료 공급량</td></tr>
+<tr><td>무엇을 근거로?</td><td>ANSYS 가상 설계점 10개</td><td>실제 생산 주기별 기록, 표본 수 비공개</td></tr>
+<tr><td>무엇을 비교하나?</td><td>철피 온도·응력·질량</td><td>주석 회수율·석탄 소비 관련 손실·벽돌 열화 부담</td></tr>
+<tr><td>최종안 선정</td><td>후보 3개 중 저자가 선택</td><td>전문가 선호와 후보 간 차이를 반영해 순위 계산</td></tr>
+<tr><td>어디까지 검증했나?</td><td>선택안을 다시 해석</td><td>과거 데이터에서 추천 방법을 비교</td></tr></table></div>
+<div class=note><b>정비 연구로 이어지는 질문</b><br>같은 두께로 시공했을 때, 어떤 조업을 거친 구간이 다음 점검에서 더 많이 닳았을까요? 두 논문 모두 이 질문에 답할 부위별 실측 결과는 제시하지 않았습니다.</div></article></main></html>
